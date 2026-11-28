@@ -128,7 +128,19 @@ function footer(base) {
       <span>Not affiliated with NVIDIA, AMD, Intel, Microsoft or any game publisher. Trademarks belong to their owners.</span>
     </div>
   </div>
-</footer>`;
+</footer>
+<script>
+(function () {
+  // Gentle rise for content below the fold. Content is visible at rest; skipped for reduced motion.
+  if (!("IntersectionObserver" in window) || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  var io = new IntersectionObserver(function (es) {
+    es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.remove("pending"); io.unobserve(e.target); } });
+  }, { rootMargin: "0px 0px -8% 0px" });
+  document.querySelectorAll(".sec-head, .section .panel, .brand-card, .tool-card, .standard, .myth, .table-wrap, .calc, .faq details, .priority").forEach(function (el) {
+    if (el.getBoundingClientRect().top > innerHeight) { el.classList.add("reveal", "pending"); io.observe(el); }
+  });
+})();
+</script>`;
 }
 
 // ---------- main page ----------

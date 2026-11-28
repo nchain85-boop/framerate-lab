@@ -29,6 +29,12 @@
   --ip-accent: #ff7a33;
   --ip-good: #45d18a;
   --series-2: #2f6fb0;
+  /* vaporwave accents (dark zones only, plus small touches) */
+  --vw-pink: #ff4fd8;
+  --vw-cyan: #3ef0ff;
+  --vw-violet: #a78bfa;
+  --vw-sun: linear-gradient(180deg, #ffd166 0%, #ff8a3d 38%, #ff4fd8 72%, #a855f7 100%);
+  --vw-line: linear-gradient(90deg, var(--vw-cyan), var(--vw-pink) 45%, var(--ip-accent) 70%, var(--vw-violet));
   /* type */
   --font-display: "Archivo", "Segoe UI", system-ui, sans-serif;
   --font-body: "IBM Plex Sans", "Segoe UI", system-ui, sans-serif;
@@ -397,8 +403,8 @@ td .chip.mine { margin-left: 6px; vertical-align: 1px; }
 .chart-legend { display: flex; gap: 8px 18px; flex-wrap: wrap; align-items: center; font-size: .82rem; }
 .chart-legend span { display: inline-flex; gap: 7px; align-items: center; }
 .chart-legend .fine { margin-left: auto; }
-.k { width: 16px; height: 3px; border-radius: 2px; display: inline-block; }
-.k.band { height: 10px; background: color-mix(in srgb, var(--risk) 22%, transparent); }
+.sw { width: 16px; height: 3px; border-radius: 2px; display: inline-block; }
+.sw.band { height: 10px; background: color-mix(in srgb, var(--risk) 22%, transparent); }
 .cgrid { stroke: var(--line); stroke-width: 1; }
 .caxis { font-family: var(--font-mono); font-size: 10px; fill: var(--muted); }
 .cline { fill: none; stroke-width: 1.6; stroke-linejoin: round; stroke-linecap: round; }
@@ -444,5 +450,107 @@ footer.site .wrap { padding-block: 56px 36px; display: grid; gap: 40px; }
 .foot-grid a:hover { color: var(--ip-fg); }
 .foot-grid p { max-width: 38ch; margin-top: 12px; }
 .foot-base { border-top: 1px solid var(--ip-line); padding-top: 24px; display: flex; justify-content: space-between; gap: 12px 24px; flex-wrap: wrap; font-size: 0.82rem; }
+
+
+/* ==========================================================
+   Vaporwave layer: kept to the dark instrument zones and a few small touches.
+   Every animation is decorative and switched off by prefers-reduced-motion.
+   ========================================================== */
+
+/* header: neon line along the bottom edge */
+header.top { border-bottom-color: transparent; }
+header.top::after {
+  content: ""; position: absolute; left: 0; right: 0; bottom: -1px; height: 1px;
+  background: var(--vw-line); background-size: 200% 100%; opacity: .85;
+  animation: vw-slide 12s linear infinite;
+}
+@keyframes vw-slide { to { background-position: 200% 0; } }
+
+/* hero: glows + scanlines, perspective grid floor, retro sun */
+.hero::before {
+  background:
+    radial-gradient(55% 70% at 82% 18%, rgba(255, 79, 216, .20), transparent 62%),
+    radial-gradient(45% 60% at 10% 0%, rgba(62, 240, 255, .10), transparent 60%),
+    repeating-linear-gradient(180deg, rgba(255, 255, 255, .035) 0 1px, transparent 1px 3px);
+  mask-image: none; -webkit-mask-image: none; opacity: 1;
+}
+.hero::after {
+  content: ""; position: absolute; left: -30%; right: -30%; bottom: -2px; height: 46%;
+  pointer-events: none;
+  background:
+    linear-gradient(90deg, rgba(255, 79, 216, .5) 1px, transparent 1px) 0 0 / 64px 64px,
+    linear-gradient(180deg, rgba(62, 240, 255, .38) 1px, transparent 1px) 0 0 / 64px 64px;
+  transform: perspective(380px) rotateX(64deg);
+  transform-origin: 50% 100%;
+  mask-image: linear-gradient(180deg, transparent 0%, #000 55%);
+  -webkit-mask-image: linear-gradient(180deg, transparent 0%, #000 55%);
+  opacity: .5;
+  animation: vw-grid 3.2s linear infinite;
+}
+@keyframes vw-grid { to { background-position: 0 64px, 0 64px; } }
+.game-hero::after { height: 55%; opacity: .32; }
+.hero .wrap { z-index: 1; }
+
+/* retro sun behind the instrument (main hero only) */
+.hero:not(.game-hero) .wrap::after {
+  content: ""; position: absolute; z-index: -1; pointer-events: none;
+  width: min(440px, 70vw); aspect-ratio: 1; border-radius: 50%;
+  right: max(-40px, -3vw); top: 10px;
+  background: var(--vw-sun);
+  mask-image: linear-gradient(180deg, #000 30%, transparent 30% 33%, #000 33% 42%, transparent 42% 46%, #000 46% 55%, transparent 55% 60%, #000 60% 68%, transparent 68% 75%, #000 75% 82%, transparent 82% 90%, #000 90%);
+  -webkit-mask-image: linear-gradient(180deg, #000 30%, transparent 30% 33%, #000 33% 42%, transparent 42% 46%, #000 46% 55%, transparent 55% 60%, #000 60% 68%, transparent 68% 75%, #000 75% 82%, transparent 82% 90%, #000 90%);
+  filter: drop-shadow(0 0 40px rgba(255, 79, 216, .45));
+  opacity: .9;
+  animation: vw-rise 1.8s cubic-bezier(.2, .7, .2, 1) both;
+}
+@keyframes vw-rise { from { transform: translateY(60px); opacity: .2; } to { transform: none; opacity: .9; } }
+@media (max-width: 980px) { .hero:not(.game-hero) .wrap::after { top: auto; bottom: 12%; right: 50%; transform: translateX(50%); animation: none; width: min(300px, 70vw); opacity: .5; } }
+
+/* headline: sunset gradient on the highlighted phrase */
+.hero h1 em {
+  background: linear-gradient(92deg, #ff9a3d 0%, var(--vw-pink) 55%, var(--vw-violet) 100%);
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+  filter: drop-shadow(0 0 18px rgba(255, 79, 216, .25));
+}
+.hero .eyebrow { color: var(--vw-cyan); }
+.trust svg { color: var(--vw-cyan); }
+
+/* primary hero button: sunset sweep on hover */
+.btn-lg.primary { background-image: linear-gradient(92deg, var(--ip-accent), var(--ip-accent) 40%, var(--vw-pink) 70%, var(--vw-violet)); background-size: 250% 100%; background-position: 0 0; transition: background-position .5s ease, box-shadow .3s ease; }
+.btn-lg.primary:hover { background-position: 100% 0; box-shadow: 0 0 24px -4px rgba(255, 79, 216, .6); }
+
+/* instrument: neon gradient border, glowing trace, sweeping playhead */
+.instrument {
+  position: relative; z-index: 1;
+  border: 1px solid transparent;
+  background: linear-gradient(var(--ip-surface), var(--ip-surface)) padding-box,
+              linear-gradient(135deg, rgba(62, 240, 255, .7), rgba(255, 79, 216, .55) 50%, rgba(167, 139, 250, .5)) border-box;
+  box-shadow: 0 30px 80px -30px rgba(0, 0, 0, .8), 0 0 60px -20px rgba(255, 79, 216, .35);
+}
+.trace.after { filter: drop-shadow(0 0 4px rgba(255, 122, 51, .8)); }
+.playhead { stroke: var(--vw-cyan); stroke-width: 1; opacity: .7; animation: vw-scan 6s linear infinite; }
+.playhead-dot { fill: var(--vw-cyan); filter: drop-shadow(0 0 6px var(--vw-cyan)); animation: vw-scan 6s linear infinite; }
+@keyframes vw-scan { from { transform: translateX(0); } to { transform: translateX(var(--scan, 514px)); } }
+
+/* step badges: gradient ring */
+.sec-head .step {
+  border: 1.5px solid transparent;
+  background: linear-gradient(var(--surface), var(--surface)) padding-box,
+              linear-gradient(135deg, var(--vw-cyan), var(--vw-pink) 55%, var(--accent)) border-box;
+}
+
+/* brand cards: neon edge on hover */
+.brand-card:hover { border-color: transparent; background: linear-gradient(var(--bg), var(--bg)) padding-box, linear-gradient(120deg, var(--vw-cyan), var(--vw-pink), var(--accent)) border-box; box-shadow: 0 8px 24px -14px rgba(255, 79, 216, .55); }
+
+/* footer: gradient top edge and a faint grid */
+footer.site { position: relative; border-top: 0; background:
+  linear-gradient(180deg, transparent, var(--ip-bg) 70%),
+  linear-gradient(90deg, rgba(255, 79, 216, .06) 1px, transparent 1px) 0 0 / 48px 48px,
+  var(--ip-bg); }
+footer.site::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 1px; background: var(--vw-line); }
+
+/* scroll reveal: content is visible at rest; this only adds a gentle rise */
+.reveal { transition: transform .7s cubic-bezier(.2, .7, .2, 1), opacity .7s ease; }
+.reveal.pending { transform: translateY(18px); opacity: .35; }
 
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition: none !important; animation: none !important; } html { scroll-behavior: auto; } }

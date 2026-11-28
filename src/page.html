@@ -665,6 +665,7 @@
     g += '<text class="axis" x="' + L + '" y="' + (H - 6) + '">← older</text><text class="axis" x="' + (W - R) + '" y="' + (H - 6) + '" text-anchor="end">newer →</text>';
     g += '<path class="trace before" d="' + path(before) + '"/>';
     g += '<path class="trace after" id="ft-after-path" d="' + path(after) + '"/>';
+    g += '<line class="playhead" x1="' + L + '" x2="' + L + '" y1="' + T + '" y2="' + (H - B) + '" style="--scan:' + (W - L - R) + 'px"/>';
     svg.innerHTML = g;
     const ap = document.getElementById("ft-after-path");
     try { ap.style.setProperty("--len", Math.ceil(ap.getTotalLength())); } catch (e) {}

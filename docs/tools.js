@@ -222,7 +222,7 @@
     el.innerHTML = `
       <div class="verdict-card ${v.state}"><span class="label">${esc(sourceLabel)}</span><h3>${v.title}</h3><p>${v.text}</p></div>
       <div class="readout result-cells">${cells.join("")}</div>
-      <figure class="chart-card"><figcaption class="chart-legend"><span><i class="k s-cpu"></i>CPU</span><span><i class="k s-gpu"></i>GPU</span>${R.D.cpuTh || R.D.gpuTh ? '<span><i class="k band"></i>Thermal throttling</span>' : ""}<span class="fine">${mmss(R.dur)} · ${R.n} samples</span></figcaption>${chart}</figure>
+      <figure class="chart-card"><figcaption class="chart-legend"><span><i class="sw s-cpu"></i>CPU</span><span><i class="sw s-gpu"></i>GPU</span>${R.D.cpuTh || R.D.gpuTh ? '<span><i class="sw band"></i>Thermal throttling</span>' : ""}<span class="fine">${mmss(R.dur)} · ${R.n} samples</span></figcaption>${chart}</figure>
       <div class="advice"><h4>What to do</h4><ul>${advice(R).map((a) => `<li>${a}</li>`).join("")}</ul></div>`;
   }
 
@@ -326,7 +326,7 @@
         ${card("0.1% low FPS", A.low01, B.low01, 0, true)}
         ${card("Stutters", A.stutters, B.stutters, 0, false)}
       </div>
-      <figure class="chart-card"><figcaption class="chart-legend"><span><i class="k s-before"></i>Before · ${fmt(A.secs)} s, ${A.n} frames</span><span><i class="k s-after"></i>After · ${fmt(B.secs)} s, ${B.n} frames</span><span class="fine">Frame time (ms) across each run</span></figcaption>${chart}</figure>
+      <figure class="chart-card"><figcaption class="chart-legend"><span><i class="sw s-before"></i>Before · ${fmt(A.secs)} s, ${A.n} frames</span><span><i class="sw s-after"></i>After · ${fmt(B.secs)} s, ${B.n} frames</span><span class="fine">Frame time (ms) across each run</span></figcaption>${chart}</figure>
       <p class="fine">1% and 0.1% lows are the average FPS of the slowest 1% and 0.1% of frames. Stutters are frames that took over 2.5× the median frame time. For a fair comparison, record the same scene with the same settings and length, and run each a couple of times.</p>`;
   }
 

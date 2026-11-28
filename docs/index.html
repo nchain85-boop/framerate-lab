@@ -364,6 +364,18 @@
     </div>
   </div>
 </footer>
+<script>
+(function () {
+  // Gentle rise for content below the fold. Content is visible at rest; skipped for reduced motion.
+  if (!("IntersectionObserver" in window) || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  var io = new IntersectionObserver(function (es) {
+    es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.remove("pending"); io.unobserve(e.target); } });
+  }, { rootMargin: "0px 0px -8% 0px" });
+  document.querySelectorAll(".sec-head, .section .panel, .brand-card, .tool-card, .standard, .myth, .table-wrap, .calc, .faq details, .priority").forEach(function (el) {
+    if (el.getBoundingClientRect().top > innerHeight) { el.classList.add("reveal", "pending"); io.observe(el); }
+  });
+})();
+</script>
 <script src="data.js"></script>
 <script>
 (function () {
@@ -746,6 +758,7 @@
     g += '<text class="axis" x="' + L + '" y="' + (H - 6) + '">← older</text><text class="axis" x="' + (W - R) + '" y="' + (H - 6) + '" text-anchor="end">newer →</text>';
     g += '<path class="trace before" d="' + path(before) + '"/>';
     g += '<path class="trace after" id="ft-after-path" d="' + path(after) + '"/>';
+    g += '<line class="playhead" x1="' + L + '" x2="' + L + '" y1="' + T + '" y2="' + (H - B) + '" style="--scan:' + (W - L - R) + 'px"/>';
     svg.innerHTML = g;
     const ap = document.getElementById("ft-after-path");
     try { ap.style.setProperty("--len", Math.ceil(ap.getTotalLength())); } catch (e) {}
