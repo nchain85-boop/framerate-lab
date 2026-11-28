@@ -31,7 +31,6 @@ Each review lists what was checked, what changed and the sources used. Only chan
 - Intel Graphics Software has replaced Arc Control ([Intel](https://www.intel.com/content/www/us/en/support/articles/000100501.html)).
 - Frame cap formula `Hz − Hz²/3600` matches observed NVIDIA Reflex caps (59 @ 60 Hz, 116 @ 120 Hz, 138 @ 144 Hz, 224 @ 240 Hz) ([Blur Busters](https://www.blurbusters.com/gsync/gsync101-input-lag-tests-and-settings/14/)).
 - ASUS Armoury Crate operating modes; MSI Center User Scenario and GPU Switch; Lenovo Fn + Q.
-
 - Elden Ring ray tracing off, Grass and Shadows on Medium; Cyberpunk Cascaded Shadows Range on Medium; Minecraft Sodium recommendation.
 
 ### Not re-checked this round
