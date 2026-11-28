@@ -335,6 +335,22 @@ td .chip.mine { margin-left: 6px; vertical-align: 1px; }
 .standard svg { color: var(--accent-ink); }
 .standard p { color: var(--muted); font-size: 0.93rem; }
 
+.brand-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+@media (max-width: 900px) { .brand-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 460px) { .brand-grid { grid-template-columns: 1fr; } }
+.brand-card { display: grid; gap: 4px; padding: 16px 18px; border: 1px solid var(--line); border-radius: var(--radius-sm); background: var(--bg); color: var(--fg); text-decoration: none; min-width: 0; transition: border-color .15s, transform .15s; }
+.brand-card:hover { border-color: var(--accent); transform: translateY(-1px); }
+.brand-card b { font-family: var(--font-display); font-stretch: 108%; font-size: 1.02rem; display: flex; justify-content: space-between; gap: 8px; }
+.brand-card b::after { content: "→"; color: var(--accent-ink); font-family: var(--font-body); }
+.brand-card span { font-size: 0.84rem; color: var(--muted); }
+.priority-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+@media (max-width: 720px) { .priority-grid { grid-template-columns: 1fr; } }
+.priority { display: grid; gap: 10px; align-content: start; padding: 18px; border: 1px solid var(--line); border-radius: var(--radius-sm); background: var(--surface); }
+.priority dl { margin: 0; display: grid; gap: 8px; font-size: 0.9rem; }
+.priority dt { font-family: var(--font-mono); font-size: 0.68rem; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+.priority dd { margin: 0; font-weight: 600; }
+.tips { margin: 0; padding-left: 1.2em; display: grid; gap: 8px; }
+
 /* ---------- game page ---------- */
 .crumbs { font-size: 0.85rem; color: var(--ip-muted); display: flex; gap: 8px; flex-wrap: wrap; }
 .crumbs a { color: var(--ip-muted); text-decoration: none; }
@@ -361,7 +377,7 @@ td .chip.mine { margin-left: 6px; vertical-align: 1px; }
 /* ---------- footer ---------- */
 footer.site { background: var(--ip-bg); color: var(--ip-muted); border-top: 1px solid var(--ip-line); font-size: 0.9rem; }
 footer.site .wrap { padding-block: 56px 36px; display: grid; gap: 40px; }
-.foot-grid { display: grid; grid-template-columns: minmax(0, 1.4fr) repeat(3, minmax(0, 1fr)); gap: 32px; }
+.foot-grid { display: grid; grid-template-columns: minmax(0, 1.3fr) repeat(4, minmax(0, 1fr)); gap: 32px; }
 @media (max-width: 860px) { .foot-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } .foot-grid > :first-child { grid-column: 1 / -1; } }
 .foot-grid h4 { font-family: var(--font-mono); font-size: 0.7rem; letter-spacing: .09em; text-transform: uppercase; color: var(--ip-fg); font-weight: 600; margin-bottom: 12px; font-stretch: 100%; }
 .foot-grid ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }

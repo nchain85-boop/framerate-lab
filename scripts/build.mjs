@@ -14,7 +14,7 @@ const SITE = "https://nchain85-boop.github.io/framerate-lab/";
 const REPO = "https://github.com/nchain85-boop/framerate-lab";
 const ctx = {};
 vm.runInNewContext(readFileSync(src("data.js"), "utf8"), ctx);
-const { GAMES, REVIEWED } = ctx.FL;
+const { GAMES, REVIEWED, LAPTOPS } = ctx.FL;
 const reviewedText = new Date(REVIEWED + "T12:00:00Z").toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
 
 const esc = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
@@ -65,8 +65,8 @@ function header(base) {
       <a href="${h("hardware")}">Hardware</a>
       <a href="${h("checklist")}">Checklist</a>
       <a href="${h("games")}">Games</a>
+      <a href="${h("laptops")}">Laptops</a>
       <a href="${h("temps")}">Temperatures</a>
-      <a href="${h("tools")}">Tools</a>
       <a href="${h("standards")}">Our standards</a>
     </nav>
     <a class="hdr-cta" href="${h("hardware")}">Tune my machine</a>
@@ -109,6 +109,7 @@ function footer(base) {
         <p>Free, independent tuning guides for gaming laptops and desktops, personalised to your hardware.</p>
       </div>
       <div><h4>Game guides</h4><ul>${GAMES.map((g) => `<li><a href="${base}games/${g.slug}/">${esc(g.name)}</a></li>`).join("")}</ul></div>
+      <div><h4>Laptop guides</h4><ul>${LAPTOPS.map((l) => `<li><a href="${base}laptops/${l.slug}/">${esc(l.name)}</a></li>`).join("")}</ul></div>
       <div><h4>Tune</h4><ul>
         <li><a href="${h("hardware")}">Your hardware</a></li><li><a href="${h("checklist")}">Checklist</a></li>
         <li><a href="${h("frame-budget")}">Frame budget</a></li><li><a href="${h("temps")}">Temperatures</a></li><li><a href="${h("tools")}">Tools</a></li>
@@ -129,6 +130,7 @@ function footer(base) {
 
 // ---------- main page ----------
 rmSync(out("games"), { recursive: true, force: true });
+rmSync(out("laptops"), { recursive: true, force: true });
 mkdirSync(out(""), { recursive: true });
 const mainDesc = "Free personalised tuning for gaming laptops and desktops. Enter or detect your specs and get the Windows, driver, BIOS and in-game settings that matter for your exact hardware.";
 const mainLd = [
@@ -139,7 +141,8 @@ let page = readFileSync(src("page.html"), "utf8")
   .replace("<!--HEADER-->", header(""))
   .replace("<!--FOOTER-->", footer(""))
   .replace("<!--STANDARDS-->", standards())
-  .replace("<!--REVIEWED-->", reviewedText);
+  .replace("<!--REVIEWED-->", reviewedText)
+  .replace("<!--BRANDS-->", LAPTOPS.map((l) => `<a class="brand-card" href="laptops/${l.slug}/"><b>${esc(l.name)}</b><span>${esc(l.app)}</span></a>`).join("") + `<a class="brand-card" href="#checklist"><b>Brand not listed?</b><span>The checklist covers any laptop</span></a>`);
 writeFileSync(out("index.html"), head({ title: "Framerate Lab: tune your gaming laptop or PC", desc: mainDesc, path: "", base: "", jsonld: mainLd }) + "\n" + page + "\n</body>\n</html>\n");
 copyFileSync(src("styles.css"), out("styles.css"));
 copyFileSync(src("data.js"), out("data.js"));
@@ -236,6 +239,109 @@ ${footer(base)}
   writeFileSync(out(path + "index.html"), html);
 }
 
+
+// ---------- laptop brand pages ----------
+for (const l of LAPTOPS) {
+  const base = "../../";
+  const path = `laptops/${l.slug}/`;
+  const title = `${l.name} gaming laptop settings: performance mode, MUX switch and battery`;
+  const desc = `Where ${l.app} hides the performance modes, graphics (MUX) switch, battery charge limit and fan controls on ${l.lines} laptops, and what to pick for FPS, quiet or battery life.`;
+  const faq = [
+    [`Which performance mode should I use for gaming on ${/^(A|E|I|O|U|MSI|HP)/.test(l.short) ? "an" : "a"} ${l.short} laptop?`, `Plugged in, use ${l.perf.fps} in ${l.app} (${strip(l.perf.where)}). For lower noise, ${l.perf.quiet} with a frame cap is usually only a little slower. On battery, use ${l.perf.battery}.`],
+    [`How do I switch to the dedicated GPU only (MUX switch)?`, `Open ${strip(l.gpu.where)} and choose ${l.gpu.dgpu}. ${l.gpu.note} Switch back to ${l.gpu.hybrid} for better battery life.`],
+    [`How do I stop my ${l.short} laptop charging to 100%?`, `Look in ${strip(l.battery.where)} for ${l.battery.setting}. It helps the battery last longer if the laptop is plugged in most of the time.`]
+  ];
+  const others = LAPTOPS.filter((o) => o.id !== l.id);
+  const ld = [
+    { "@context": "https://schema.org", "@type": "Article", headline: title, description: desc, dateModified: REVIEWED, author: { "@type": "Organization", name: "Framerate Lab", url: SITE }, publisher: { "@type": "Organization", name: "Framerate Lab", url: SITE }, mainEntityOfPage: SITE + path, image: SITE + "og.png" },
+    { "@context": "https://schema.org", "@type": "FAQPage", mainEntity: faq.map(([q, a]) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: a } })) },
+    { "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: [
+      { "@type": "ListItem", position: 1, name: "Framerate Lab", item: SITE },
+      { "@type": "ListItem", position: 2, name: "Laptop guides", item: SITE + "#laptops" },
+      { "@type": "ListItem", position: 3, name: l.name, item: SITE + path } ] }
+  ];
+  const ref = [
+    ["Performance mode", l.perf.where, l.perf.modes],
+    ["Graphics mode (MUX)", l.gpu.where, l.gpu.modes],
+    ["Battery charge limit", l.battery.where, l.battery.setting],
+    ["Fans", l.app, l.fans],
+    ["Shortcut", "Keyboard", l.keys]
+  ];
+  const prio = [
+    ["Max FPS", "Plugged in", l.perf.fps, l.gpu.dgpu, "Frame cap just below refresh; game on a hard surface"],
+    ["Cool & quiet", "Plugged in", l.perf.quiet, l.gpu.hybrid, "Frame cap well below refresh (e.g. 90 on 144 Hz)"],
+    ["Battery", "Unplugged", l.perf.battery, l.gpu.hybrid, "60 Hz display, 30–60 FPS cap, upscaling on Performance"]
+  ];
+  const html = `${head({ title, desc, path, base, jsonld: ld })}
+${header(base)}
+<main id="main">
+  <section class="hero game-hero" aria-labelledby="l-title">
+    <div class="wrap">
+      <nav class="crumbs" aria-label="Breadcrumb"><a href="${base}">Framerate Lab</a><span aria-hidden="true">/</span><a href="${base}#laptops">Laptop guides</a><span aria-hidden="true">/</span><span>${esc(l.name)}</span></nav>
+      <span class="eyebrow">Laptop guide · ${esc(l.lines)}</span>
+      <h1 id="l-title">${esc(l.name)} gaming laptops: <em>where every setting lives</em></h1>
+      <p class="lede">${esc(l.appNote)} Here's where to find the settings that matter for games, and what to choose.</p>
+      <div class="meta-row"><span>Reviewed <b>${reviewedText}</b></span><span>App: <b>${esc(l.app)}</b></span></div>
+    </div>
+  </section>
+
+  <div class="section wrap">
+    <div class="article">
+      <div class="article-main">
+        <section aria-labelledby="ref">
+          <h2 id="ref">Quick reference</h2>
+          <div class="table-wrap game-table">
+            <table>
+              <thead><tr><th>Setting</th><th>Where to find it</th><th>Options</th></tr></thead>
+              <tbody>
+            ${ref.map((r) => `<tr><td>${r[0]}</td><td class="set">${esc(r[1])}</td><td>${esc(r[2])}</td></tr>`).join("\n            ")}
+              </tbody>
+            </table>
+          </div>
+        </section>
+        <section aria-labelledby="prio">
+          <h2 id="prio">What to choose</h2>
+          <div class="priority-grid">
+            ${prio.map((p) => `<div class="priority"><h3>${p[0]}</h3><dl><dt>Power</dt><dd>${p[1]}</dd><dt>Performance mode</dt><dd>${esc(p[2])}</dd><dt>Graphics mode</dt><dd>${esc(p[3])}</dd><dt>Also</dt><dd style="font-weight:400">${esc(p[4])}</dd></dl></div>`).join("\n            ")}
+          </div>
+        </section>
+        <section aria-labelledby="tips">
+          <h2 id="tips">${esc(l.short)}-specific tips</h2>
+          <ul class="tips">${l.tips.map((t) => `<li>${esc(t)}</li>`).join("")}</ul>
+          <p class="fine" style="margin-top:14px">Menu names vary between models and app versions. ${esc(l.gpu.note)}</p>
+        </section>
+        <section aria-labelledby="faq">
+          <h2 id="faq">Common questions</h2>
+          <div class="faq">
+            ${faq.map(([q, a]) => `<details><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join("\n            ")}
+          </div>
+        </section>
+      </div>
+      <aside class="aside-card" style="display:grid;gap:16px">
+        <div class="panel">
+          <span class="eyebrow">Full tune-up</span>
+          <h3>Your ${esc(l.short)} laptop, step by step</h3>
+          <p class="fine">Get a checklist with these menu paths built in, plus driver, Windows and game settings for your graphics card.</p>
+          <a class="btn primary" href="${base}?brand=${l.id}#hardware">Start my checklist <span aria-hidden="true">→</span></a>
+        </div>
+        <div class="panel">
+          <span class="label">Other laptop brands</span>
+          <div class="other-games">${others.map((o) => `<a href="${base}laptops/${o.slug}/"><span>${esc(o.name)}</span><span aria-hidden="true">→</span></a>`).join("")}</div>
+        </div>
+        <p class="fine">Menu moved on your model? <a href="${issueUrl(`Correction: ${l.name} guide`)}">Report it on GitHub</a>.</p>
+      </aside>
+    </div>
+  </div>
+${standards()}
+</main>
+${footer(base)}
+</body>
+</html>
+`;
+  mkdirSync(out(path), { recursive: true });
+  writeFileSync(out(path + "index.html"), html);
+}
+
 // ---------- 404 ----------
 writeFileSync(out("404.html"), `${head({ title: "Page not found · Framerate Lab", desc: "This page doesn't exist.", path: "404.html", base: "/framerate-lab/" })}
 ${header("/framerate-lab/")}
@@ -253,10 +359,10 @@ ${footer("/framerate-lab/")}
 `);
 
 // ---------- sitemap ----------
-const urls = ["", ...GAMES.map((g) => `games/${g.slug}/`)];
+const urls = ["", ...GAMES.map((g) => `games/${g.slug}/`), ...LAPTOPS.map((l) => `laptops/${l.slug}/`)];
 writeFileSync(out("sitemap.xml"), `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 ${urls.map((u) => `  <url><loc>${SITE}${u}</loc><lastmod>${REVIEWED}</lastmod></url>`).join("\n")}
 </urlset>
 `);
-console.log(`Built index + ${GAMES.length} game pages + 404 + sitemap (reviewed ${REVIEWED})`);
+console.log(`Built index + ${GAMES.length} game pages + ${LAPTOPS.length} laptop pages + 404 + sitemap (reviewed ${REVIEWED})`);

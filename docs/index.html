@@ -33,8 +33,8 @@
       <a href="#hardware">Hardware</a>
       <a href="#checklist">Checklist</a>
       <a href="#games">Games</a>
+      <a href="#laptops">Laptops</a>
       <a href="#temps">Temperatures</a>
-      <a href="#tools">Tools</a>
       <a href="#standards">Our standards</a>
     </nav>
     <a class="hdr-cta" href="#hardware">Tune my machine</a>
@@ -93,9 +93,10 @@
         <div class="f wide"><label for="hw-cpu">Processor</label><select id="hw-cpu"></select></div>
         <div class="f"><label for="hw-ram">RAM amount</label><select id="hw-ram"><option value="">Not set</option><option value="8">8 GB</option><option value="16">16 GB</option><option value="24">24 GB</option><option value="32">32 GB</option><option value="64">64 GB+</option></select></div>
         <div class="f"><label for="hw-ramtype">RAM type</label><select id="hw-ramtype"><option value="">Not set</option><option value="ddr4">DDR4</option><option value="ddr5">DDR5 / LPDDR5</option></select></div>
-        <div class="f wide"><label for="hw-ramspeed">RAM speed (MT/s)</label><input type="number" id="hw-ramspeed" min="1600" max="9000" step="1" placeholder="e.g. 6000" inputmode="numeric"><small>Find it in Task Manager → Performance → Memory → Speed</small></div>
+        <div class="f"><label for="hw-ramspeed">RAM speed (MT/s)</label><input type="number" id="hw-ramspeed" min="1600" max="9000" step="1" placeholder="e.g. 6000" inputmode="numeric"><small>Task Manager → Performance → Memory</small></div>
         <div class="f"><label for="hw-res">Display resolution</label><select id="hw-res"><option value="">Not set</option><option value="1080">1080p</option><option value="1440">1440p</option><option value="uw">Ultrawide 1440p</option><option value="4k">4K</option></select></div>
         <div class="f"><label for="hw-hz">Refresh rate</label><select id="hw-hz"></select></div>
+        <div class="f"><label for="hw-brand">Laptop brand</label><select id="hw-brand"></select></div>
       </div>
       <div class="readout" id="hw-readout" hidden></div>
     </section>
@@ -169,6 +170,17 @@
     <div class="panel" style="gap:22px">
       <div class="tabs" role="tablist" aria-label="Games" id="game-tabs"></div>
       <div role="tabpanel" id="game-panel" style="display:grid;gap:18px"></div>
+    </div>
+  </div>
+
+  <div class="band" id="laptops">
+    <div class="section wrap">
+      <div class="sec-head plain">
+        <span class="eyebrow">Laptop guides</span>
+        <h2>Find the settings in your laptop's app</h2>
+        <p>Every gaming laptop brand hides its performance modes, graphics switch and battery limit in a different place. Pick yours for exact menu paths.</p>
+      </div>
+      <div class="brand-grid"><a class="brand-card" href="laptops/asus-rog-tuf/"><b>ASUS ROG &amp; TUF</b><span>Armoury Crate</span></a><a class="brand-card" href="laptops/lenovo-legion-loq/"><b>Lenovo Legion &amp; LOQ</b><span>Legion Space or Lenovo Vantage</span></a><a class="brand-card" href="laptops/hp-omen-victus/"><b>HP OMEN &amp; Victus</b><span>OMEN Gaming Hub</span></a><a class="brand-card" href="laptops/dell-alienware/"><b>Dell Alienware</b><span>Alienware Command Center (AWCC)</span></a><a class="brand-card" href="laptops/msi/"><b>MSI</b><span>MSI Center</span></a><a class="brand-card" href="laptops/acer-predator-nitro/"><b>Acer Predator &amp; Nitro</b><span>PredatorSense or NitroSense</span></a><a class="brand-card" href="laptops/razer-blade/"><b>Razer Blade</b><span>Razer Synapse</span></a><a class="brand-card" href="#checklist"><b>Brand not listed?</b><span>The checklist covers any laptop</span></a></div>
     </div>
   </div>
 
@@ -274,7 +286,8 @@
         <a class="brand" href="./"><svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><rect x="1" y="1" width="24" height="24" rx="6" fill="none" stroke="currentColor" stroke-width="2"/><polyline points="5,17 9,12 13,15 17,8 21,10" fill="none" stroke="var(--ip-accent)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Framerate Lab</span></a>
         <p>Free, independent tuning guides for gaming laptops and desktops, personalised to your hardware.</p>
       </div>
-      <div><h4>Game guides</h4><ul><li><a href="games/cs2-best-settings/">Counter-Strike 2</a></li><li><a href="games/valorant-best-settings/">Valorant</a></li><li><a href="games/fortnite-best-settings/">Fortnite</a></li><li><a href="games/cyberpunk-2077-best-settings/">Cyberpunk 2077</a></li><li><a href="games/apex-legends-best-settings/">Apex Legends</a></li></ul></div>
+      <div><h4>Game guides</h4><ul><li><a href="games/cs2-best-settings/">Counter-Strike 2</a></li><li><a href="games/valorant-best-settings/">Valorant</a></li><li><a href="games/fortnite-best-settings/">Fortnite</a></li><li><a href="games/cyberpunk-2077-best-settings/">Cyberpunk 2077</a></li><li><a href="games/apex-legends-best-settings/">Apex Legends</a></li><li><a href="games/marvel-rivals-best-settings/">Marvel Rivals</a></li><li><a href="games/warzone-best-settings/">Call of Duty: Warzone</a></li><li><a href="games/elden-ring-best-settings/">Elden Ring</a></li><li><a href="games/minecraft-best-settings/">Minecraft</a></li></ul></div>
+      <div><h4>Laptop guides</h4><ul><li><a href="laptops/asus-rog-tuf/">ASUS ROG &amp; TUF</a></li><li><a href="laptops/lenovo-legion-loq/">Lenovo Legion &amp; LOQ</a></li><li><a href="laptops/hp-omen-victus/">HP OMEN &amp; Victus</a></li><li><a href="laptops/dell-alienware/">Dell Alienware</a></li><li><a href="laptops/msi/">MSI</a></li><li><a href="laptops/acer-predator-nitro/">Acer Predator &amp; Nitro</a></li><li><a href="laptops/razer-blade/">Razer Blade</a></li></ul></div>
       <div><h4>Tune</h4><ul>
         <li><a href="#hardware">Your hardware</a></li><li><a href="#checklist">Checklist</a></li>
         <li><a href="#frame-budget">Frame budget</a></li><li><a href="#temps">Temperatures</a></li><li><a href="#tools">Tools</a></li>
@@ -295,7 +308,7 @@
 <script>
 (function () {
   const { ITEMS, GROUPS, IMPACT, NAMES, GPUS, GPU_BY_ID, CPUS, CPU_BY_ID, HZ, TIERS, GAMES,
-    mine, capFor, isDlss, upName, upMode, rtAdvice, xmpNote, upscaleNote, targetNote, matchGpu } = window.FL;
+    mine, capFor, isDlss, upName, upMode, rtAdvice, xmpNote, upscaleNote, targetNote, matchGpu, LAPTOPS, LAPTOP_BY_ID } = window.FL;
 
   const store = {
     get(k, d) { try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch (e) { return d; } },
@@ -403,14 +416,15 @@
   $("#hw-hz").innerHTML = '<option value="">Not set</option>' + HZ.map((h) => '<option value="' + h + '">' + h + ' Hz</option>').join("");
   $("#hz").innerHTML = HZ.map((h) => '<option value="' + h + '"' + (h === 144 ? " selected" : "") + '>' + h + ' Hz</option>').join("");
 
-  const HW_FIELDS = ["hw-gpu", "hw-vram", "hw-cpu", "hw-ram", "hw-ramtype", "hw-ramspeed", "hw-res", "hw-hz", "hw-storage"];
+  const HW_FIELDS = ["hw-gpu", "hw-vram", "hw-cpu", "hw-ram", "hw-ramtype", "hw-ramspeed", "hw-res", "hw-hz", "hw-storage", "hw-brand"];
+  $("#hw-brand").innerHTML = '<option value="">Not set / desktop</option>' + LAPTOPS.map((l) => '<option value="' + l.id + '">' + l.name + '</option>').join("");
 
   function getSpec() {
     const gpu = GPU_BY_ID[val("hw-gpu")] || null, cpu = CPU_BY_ID[val("hw-cpu")] || null;
     const laptop = pick("device") === "laptop";
     const vramRaw = val("hw-vram");
     return {
-      gpu, cpu, laptop,
+      gpu, cpu, laptop, goal: pick("goal"), brand: laptop ? (LAPTOP_BY_ID[val("hw-brand")] || null) : null,
       vram: vramRaw === "" ? null : Number(vramRaw),
       ram: Number(val("hw-ram")) || null, ramType: val("hw-ramtype") || null, ramSpeed: Number(val("hw-ramspeed")) || null,
       res: val("hw-res") || null, hz: Number(val("hw-hz")) || null, storage: val("hw-storage") || null,
@@ -455,6 +469,7 @@
     if (c) document.getElementById("dev-" + c.p).checked = true;
     refreshAll();
   });
+  $("#hw-brand").addEventListener("change", () => { if (val("hw-brand")) $("#dev-laptop").checked = true; refreshAll(); });
   ["hw-vram", "hw-ram", "hw-ramtype", "hw-res", "hw-hz", "hw-storage"].forEach((id) => document.getElementById(id).addEventListener("change", refreshAll));
   $("#hw-ramspeed").addEventListener("change", () => {
     const n = Number(val("hw-ramspeed"));
@@ -524,6 +539,7 @@
   const savedHw = store.get("fl-hw", null);
   if (savedHw) HW_FIELDS.forEach((f) => { if (savedHw[f] != null) document.getElementById(f).value = savedHw[f]; });
   if (val("hw-hz")) $("#hz").value = val("hw-hz");
+  try { const qb = new URLSearchParams(location.search).get("brand"); if (qb && LAPTOP_BY_ID[qb]) { $("#hw-brand").value = qb; $("#dev-laptop").checked = true; saveHw(); } } catch (e) {}
 
   // restore profile
   const saved = store.get("fl-profile", null);

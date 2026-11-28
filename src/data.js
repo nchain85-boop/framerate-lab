@@ -63,12 +63,12 @@
       why: "Laptops have two GPUs. Windows sometimes runs a game on the weak integrated one.",
       devices: ["laptop"], gpus: "*", goals: ["fps", "quiet"],
       steps: ["<b>Settings → System → Display → Graphics</b>.", "Find the game (or <b>Add desktop app</b> and pick its .exe), then set <b>GPU preference → High performance</b>.", "Confirm in Task Manager → Performance that GPU 1 (dedicated) is busy while you play."] },
-    { id: "mux", group: "machine", title: "Switch to dGPU-only (MUX) mode", impact: "high", risk: "safe",
+    { id: "mux", extra: (S) => S.brand ? "On your " + S.brand.short + " laptop: <b>" + S.brand.gpu.where + "</b> → <b>" + S.brand.gpu.dgpu + "</b>. " + S.brand.gpu.note : "", group: "machine", title: "Switch to dGPU-only (MUX) mode", impact: "high", risk: "safe",
       why: "Bypassing the integrated GPU removes a copy step and usually adds 5–15% FPS on the built-in screen.",
       devices: ["laptop"], gpus: ["nvidia", "amd"], goals: ["fps"],
       steps: ["Open your laptop's control app: Armoury Crate (ASUS), Legion Space / Vantage (Lenovo), OMEN Gaming Hub (HP), Alienware Command Center (Dell), MSI Center (MSI), Control Center (many others).", "Find <b>GPU mode</b> / <b>Display mode</b> and choose <b>Ultimate</b>, <b>Discrete</b> or <b>dGPU</b>. Restart when asked.", "If you see <b>Advanced Optimus</b> or <b>Auto</b>, that switches for you, which also works."],
       note: "Switch back to Hybrid/Optimus when you're on battery; dGPU-only mode drains the battery much faster." },
-    { id: "vendor-mode", extra: (S) => S.gpu && S.gpu.t > 0 ? "Laptop " + S.gpu.n + " performance depends on its power limit (TGP), which varies a lot between models. In Turbo mode, the GPU Power reading in HWiNFO should come close to the maximum your laptop maker lists." : "", group: "machine", title: "Choose the right performance profile", impact: "high", risk: "safe",
+    { id: "vendor-mode", extra: (S) => (S.brand ? "On your " + S.brand.short + " laptop, open <b>" + S.brand.perf.where + "</b> and choose <b>" + S.brand.perf[S.goal] + "</b>. " + brandLink(S) + " " : "") + (S.gpu && S.gpu.t > 0 ? "Laptop " + S.gpu.n + " performance depends on its power limit (TGP), which varies a lot between models. In its fastest mode, the GPU Power reading in HWiNFO should come close to the maximum your laptop maker lists." : ""), group: "machine", title: "Choose the right performance profile", impact: "high", risk: "safe",
       why: "The laptop maker's profile sets CPU/GPU power limits and the fan curve, which matters more than any Windows setting.",
       devices: ["laptop"], gpus: "*", goals: "*",
       steps: ["In the same control app, pick a profile:", "Max FPS: <b>Turbo</b> / <b>Performance</b> (plugged in only).", "Cool &amp; quiet: <b>Balanced</b> or <b>Silent</b>, paired with a frame cap.", "Battery: <b>Silent</b> / <b>Eco</b> / <b>Quiet</b>."] },
@@ -84,11 +84,11 @@
         amd: ["Adrenalin → <b>Gaming → Graphics</b> → set <b>Radeon Chill</b> with a max of 30–60 FPS.", "Drop the display to 60 Hz in <b>Settings → System → Display → Advanced display</b>.", "Use FSR in Performance mode to cut GPU load further."],
         intel: ["Use the game's own frame limiter, or RTSS, at 30–60 FPS.", "Drop the display to 60 Hz in <b>Settings → System → Display → Advanced display</b>.", "Use XeSS in Performance mode to cut GPU load further."]
       } },
-    { id: "hybrid-battery", group: "machine", title: "Use Hybrid / Eco GPU mode on battery", impact: "high", risk: "safe",
+    { id: "hybrid-battery", extra: (S) => S.brand ? "On your " + S.brand.short + " laptop: <b>" + S.brand.gpu.where + "</b> → <b>" + S.brand.gpu.hybrid + "</b>." : "", group: "machine", title: "Use Hybrid / Eco GPU mode on battery", impact: "high", risk: "safe",
       why: "Lets the dedicated GPU shut off fully when you're not gaming, saving several watts.",
       devices: ["laptop"], gpus: "*", goals: ["battery"],
       steps: ["In your laptop's control app, set GPU mode to <b>Hybrid</b>, <b>Optimus</b>, <b>Standard</b> or <b>Eco</b>.", "Light or older games run fine on the integrated GPU and last far longer."] },
-    { id: "charge-limit", group: "machine", title: "Set a battery charge limit if you're always plugged in", impact: "low", risk: "safe",
+    { id: "charge-limit", extra: (S) => S.brand ? "On your " + S.brand.short + " laptop, look in <b>" + S.brand.battery.where + "</b> for " + S.brand.battery.setting + ". " + brandLink(S) : "", group: "machine", title: "Set a battery charge limit if you're always plugged in", impact: "low", risk: "safe",
       why: "Sitting at 100% while hot wears the battery. Most makers let you cap it at 60–80%.",
       devices: ["laptop"], gpus: "*", goals: "*",
       steps: ["Look for <b>Battery Health Charging</b> / <b>Conservation mode</b> / <b>Battery Care</b> in your control app.", "Turn it off before a trip so you get a full charge."] },
@@ -237,6 +237,7 @@
 
 
   const mine = (t) => ({ t });
+  const brandLink = (S) => '<a href="laptops/' + S.brand.slug + '/">Full ' + S.brand.short + ' guide</a>.';
   const capFor = (hz) => Math.floor(hz - (hz * hz) / 3600);
   const isDlss = (g) => /^rtx/.test(g.g);
   const upName = (g) => isDlss(g) ? "DLSS" : /^arc|igpu-intel/.test(g.g) ? "XeSS" : "FSR";
@@ -430,10 +431,164 @@
         ["Model / Effects Detail", "Medium / Low", "Effects on Low keeps abilities and smoke cheaper."],
         ["NVIDIA Reflex", "Enabled + Boost", "Lowers input lag.", "nvidia"],
         ["Frame cap (launch option)", (S) => S.hz ? mine("+fps_max " + capFor(S.hz)) : "+fps_max just below refresh", "Set it in Steam or EA app launch options."]
+      ] },
+    { id: "rivals", slug: "marvel-rivals-best-settings", short: "Marvel Rivals", genre: "Hero shooter",
+      where: "Settings → Display and Graphics",
+      intro: "Marvel Rivals is built on Unreal Engine 5, so its lighting and reflection options can cost more FPS than the game's visuals suggest. In busy team fights, steady frame times matter more than detail.",
+      faq: [
+        ["Why does my FPS drop so much in team fights?", "Ability effects, destruction and many players on screen load both the CPU and GPU at once. Lowering Effects Quality and Shadow Quality helps most, and a frame cap keeps the drops from feeling as sharp."],
+        ["Should I use frame generation in Marvel Rivals?", "Not for competitive play. It adds input latency, which matters more in a fast shooter than extra smoothness. Use upscaling instead."],
+        ["Which upscaler should I pick?", "DLSS on NVIDIA RTX cards, XeSS on Intel Arc and FSR on AMD or older cards, at Quality or Balanced. All beat lowering the resolution directly."]
+      ],
+      name: "Marvel Rivals", bound: "GPU",
+      summary: "Unreal Engine 5 hero shooter. Lumen lighting, reflections and ability effects are the main costs; competitive players keep them low for clarity.",
+      rows: [
+        ["Display Mode", "Fullscreen", "Gives the lowest latency and the most consistent frame pacing."],
+        ["Super Resolution", (S) => S.gpu ? mine(upName(S.gpu) + " " + upMode(S)) : "DLSS / FSR / XeSS Quality", "Better image than lowering resolution, for a large FPS gain."],
+        ["Frame Generation", "Off", "Adds input latency in a fast competitive game."],
+        ["Global Illumination", "Lowest option", "Lumen global illumination is one of the most expensive settings."],
+        ["Reflection Quality", "Low", "High reflection settings are costly and hard to notice in fights."],
+        ["Shadow Quality", "Low", "Large FPS gain, especially in open maps."],
+        ["Effects Quality", "Low", "Cheaper and clearer ability visuals in team fights."],
+        ["Texture Quality", (S) => !S.vram ? "Medium on 8 GB, High on 10 GB+" : mine(S.vram >= 10 ? "High" : S.vram >= 8 ? "Medium" : "Low"), "Exceeding VRAM causes stutter rather than lower average FPS."],
+        ["NVIDIA Reflex", "On + Boost", "Lowers input lag.", "nvidia"],
+        ["V-Sync", "Off", "Use a driver-level cap with VRR instead (see Frame budget)."]
+      ] },
+    { id: "warzone", slug: "warzone-best-settings", short: "Warzone", genre: "Battle royale",
+      where: "Settings → Graphics (Display, Quality and View tabs)",
+      intro: "Call of Duty: Warzone has one of the longest graphics menus on PC. A handful of options decide most of your frame rate and stutter, and several popular 'max FPS' recommendations hurt visibility for little gain.",
+      faq: [
+        ["Why does Warzone stutter after an update?", "The game installs shaders in the background after updates and driver changes. Let the shader installation finish from the main menu before you judge performance."],
+        ["What should VRAM Scale Target be?", "Around 80–90%. Higher values let the game use almost all your video memory, which can cause stutter or crashes when other apps also need some."],
+        ["Should I turn off On-Demand Texture Streaming?", "Yes for most players. It downloads higher-quality textures while you play, which uses bandwidth and storage and can cause hitches."]
+      ],
+      name: "Call of Duty: Warzone", bound: "Both",
+      summary: "Large-map battle royale that loads both CPU and GPU. Shadows, reflections and texture streaming are where most FPS and stutter come from.",
+      rows: [
+        ["Display Mode", "Fullscreen Exclusive", "Lowest latency and best frame pacing."],
+        ["NVIDIA Reflex Low Latency", "On + Boost", "Lowers input lag.", "nvidia"],
+        ["Upscaling / Sharpening", (S) => S.gpu ? mine(upName(S.gpu) + " " + upMode(S)) : "DLSS / FSR / XeSS Quality", "The biggest single FPS gain with little visible loss."],
+        ["VRAM Scale Target", "80–90", "Leaves headroom so the game doesn't run out of video memory."],
+        ["Texture Resolution", (S) => !S.vram ? "Normal on 8 GB, High on 12 GB+" : mine(S.vram >= 12 ? "High" : S.vram >= 8 ? "Normal" : "Low"), "Too high for your VRAM causes stutter."],
+        ["On-Demand Texture Streaming", "Off", "Avoids hitches from downloading textures mid-match."],
+        ["Shadow Quality / Spot Shadows", "Low", "Large FPS gain on every map."],
+        ["Screen Space Reflections", "Off", "Costly and adds little in play."],
+        ["Ambient Occlusion", "Off", "Costs FPS and darkens areas where players hide."],
+        ["Volumetric Quality", "Low", "Expensive and adds haze that hides players."],
+        ["Custom Frame Rate Limit", (S) => S.hz ? mine(capFor(S.hz) + " FPS") : "Just below your refresh rate", "Keeps G-SYNC/FreeSync engaged and frame pacing steady."]
+      ] },
+    { id: "eldenring", slug: "elden-ring-best-settings", short: "Elden Ring", genre: "Action RPG",
+      where: "System → Graphics → Quality Settings",
+      intro: "Elden Ring is locked to 60 FPS, so the aim is a locked 60 with as few stutters as possible rather than a higher number. A few settings cost far more than they show on screen.",
+      faq: [
+        ["Can I unlock the frame rate above 60 in Elden Ring?", "Not officially. Third-party unlockers require playing offline with Easy Anti-Cheat disabled, and the game's timing is built around 60 FPS. Most players are better off making 60 steady."],
+        ["Why does Elden Ring stutter even on a fast PC?", "Some stutter comes from shader compilation and loading new areas, which settings can't fully remove. Keeping the game on an SSD, updating your graphics driver and turning ray tracing off reduce it."],
+        ["Is ray tracing worth it in Elden Ring?", "Rarely. It costs a lot of performance and adds to stutter, while the visual change is subtle in most areas."]
+      ],
+      name: "Elden Ring", bound: "GPU",
+      summary: "Capped at 60 FPS, so the goal is a stable 60 with few stutters. Ray tracing, grass and shadows are the biggest costs.",
+      rows: [
+        ["Screen Mode", "Fullscreen", "Most consistent frame pacing."],
+        ["Auto-detect Best Rendering Settings", "Off", "Lets you set each option yourself."],
+        ["Ray Tracing Quality", "Off", "Large cost and more stutter for a subtle change."],
+        ["Texture Quality", (S) => !S.vram ? "High on 8 GB+" : mine(S.vram >= 8 ? "High" : S.vram >= 6 ? "Medium" : "Low"), "Little FPS cost if it fits your VRAM."],
+        ["Shadow Quality", (S) => S.tier != null && S.tier >= 4 ? mine("High") : "Medium", "One of the heavier options; High looks only slightly better."],
+        ["Grass Quality", (S) => S.tier != null && S.tier >= 4 ? mine("High") : "Medium", "Dense grass is expensive in open-world areas."],
+        ["Global Illumination Quality", "Medium", "Large cost at High and Maximum."],
+        ["Volumetric Quality", "Medium", "Fog and light shafts are costly at higher settings."],
+        ["Anti-Aliasing Quality", "High", "Cheap and removes shimmer."],
+        ["Motion Blur", "Off", "Personal preference; off keeps the image clearer."]
+      ] },
+    { id: "minecraft", slug: "minecraft-best-settings", short: "Minecraft", genre: "Sandbox",
+      where: "Options → Video Settings (Java Edition)",
+      intro: "Minecraft Java Edition is limited by the CPU and by how many chunks it has to load, not by your graphics card. Render distance matters more than any other setting, and a performance mod helps more than all the rest combined.",
+      faq: [
+        ["Which mod gives the most FPS in Minecraft Java?", "Sodium, which runs on the Fabric mod loader, rewrites the rendering engine and gives large FPS gains on most PCs. It's widely used and works alongside most other Fabric mods."],
+        ["How much RAM should I give Minecraft?", "About 4 GB for vanilla or light mods, and 6–8 GB for large modpacks. Giving it much more can cause longer garbage-collection pauses, which show up as stutter."],
+        ["Minecraft runs badly on my gaming laptop. Why?", "Java Edition often runs on the integrated graphics. In Settings → System → Display → Graphics, add javaw.exe from your Java install and set it to High performance."]
+      ],
+      name: "Minecraft", bound: "CPU",
+      summary: "Java Edition is CPU-limited. Render distance and a performance mod like Sodium matter far more than graphics options.",
+      rows: [
+        ["Render Distance", (S) => S.tier == null ? "12 chunks" : mine(S.tier === 0 ? "6–8 chunks" : S.tier === 1 ? "8–10 chunks" : S.tier === 2 ? "12 chunks" : S.tier === 3 ? "16 chunks" : "16–24 chunks"), "The biggest single factor in FPS and stutter."],
+        ["Simulation Distance", "8 chunks", "Lower than render distance reduces CPU load."],
+        ["Graphics", "Fast", "Cheaper leaves and transparency."],
+        ["Max Framerate", (S) => S.hz ? mine(S.hz + " fps") : "Your refresh rate", "Unlimited wastes power and heat for frames you can't see."],
+        ["VSync", "Off", "Use Max Framerate instead for lower latency."],
+        ["Clouds", "Fast or Off", "Fancy clouds cost noticeable FPS."],
+        ["Biome Blend", "Off or 3x3", "Higher values slow chunk loading."],
+        ["Entity Shadows", "Off", "Small gain in busy areas."],
+        ["Particles", "Decreased", "Helps in farms and explosions."],
+        ["Performance mod", "Sodium (Fabric)", "Large FPS gains on most PCs."],
+        ["Allocated RAM", "4 GB (6–8 GB for modpacks)", "Set in the launcher under Installations → More options."]
       ] }
   ];
 
+
+  // ---------- laptop brands ----------
+  // Menu names vary by model and app version; wording below says "on some models" where that applies.
+  const LAPTOPS = [
+    { id: "asus", slug: "asus-rog-tuf", name: "ASUS ROG & TUF", short: "ASUS", lines: "ROG Strix, Zephyrus, Flow and TUF Gaming",
+      app: "Armoury Crate", appNote: "Preinstalled on ROG and TUF laptops. G-Helper is a popular lightweight, unofficial alternative that controls the same settings.",
+      perf: { where: "Armoury Crate → Home → Operating Mode", modes: "Silent, Performance, Turbo and Manual (plus Windows default)", fps: "Turbo", quiet: "Performance or Silent", battery: "Silent" },
+      gpu: { where: "Armoury Crate → Home → GPU Mode", modes: "Eco (dedicated GPU off), Standard (hybrid), Optimized (switches automatically) and Ultimate (dedicated GPU only)", dgpu: "Ultimate", hybrid: "Optimized or Standard", note: "Switching to or from Ultimate needs a restart. Not every model has Ultimate." },
+      battery: { where: "Armoury Crate → Device → Battery Care (MyASUS on some models)", setting: "Battery Care: 60%, 80% or full charge" },
+      fans: "Manual mode lets you set fan curves and CPU/GPU power limits on most ROG models.",
+      keys: "Fn + F5 cycles operating modes on most ROG and TUF models.",
+      tips: ["Keep Armoury Crate and the ASUS System Control Interface driver up to date. Mode switching depends on both.", "If Armoury Crate stops working properly, ASUS's Armoury Crate Uninstall Tool removes it cleanly before you reinstall."] },
+    { id: "lenovo", slug: "lenovo-legion-loq", name: "Lenovo Legion & LOQ", short: "Lenovo", lines: "Legion 5, Legion 7, Legion Pro and LOQ",
+      app: "Legion Space or Lenovo Vantage", appNote: "Newer Legion and LOQ models use Legion Space; older ones use Lenovo Vantage. Both control the same hardware settings.",
+      perf: { where: "Legion Space → Performance, or Vantage → Device → Power → Thermal Mode", modes: "Quiet (blue light), Balanced (white), Performance (red) and Custom (purple), shown by the power button light", fps: "Performance", quiet: "Balanced or Quiet", battery: "Quiet" },
+      gpu: { where: "Legion Space or Vantage → GPU Working Mode (Hybrid Mode on older versions)", modes: "Hybrid (switching), Hybrid-Auto on some models, and dGPU only (Hybrid Mode off)", dgpu: "dGPU only (Hybrid Mode off)", hybrid: "Hybrid or Hybrid-Auto", note: "Changing the GPU mode needs a restart." },
+      battery: { where: "Legion Space or Vantage → Power → Conservation Mode", setting: "Conservation Mode, which holds the charge at roughly 60–80% depending on the model" },
+      fans: "Custom mode lets you set power limits and fan curves on supported models.",
+      keys: "Fn + Q cycles thermal modes.",
+      tips: ["On many models Performance and Custom modes are only available while plugged in.", "Rapid Charge and Conservation Mode can't be on at the same time. Turn Conservation Mode off before a trip so the battery fills."] },
+    { id: "hp", slug: "hp-omen-victus", name: "HP OMEN & Victus", short: "HP", lines: "OMEN 16, OMEN Transcend, OMEN Max and Victus",
+      app: "OMEN Gaming Hub", appNote: "Preinstalled on OMEN and Victus laptops and updated through the Microsoft Store.",
+      perf: { where: "OMEN Gaming Hub → Performance Control", modes: "Eco, Balanced and Performance (Unleashed on some newer models)", fps: "Performance or Unleashed", quiet: "Balanced", battery: "Eco" },
+      gpu: { where: "OMEN Gaming Hub → Performance Control → Graphics switcher (supported models only)", modes: "Hybrid and Discrete (Advanced Optimus on some models)", dgpu: "Discrete", hybrid: "Hybrid", note: "Needs a restart. Not every Victus model has a graphics switcher." },
+      battery: { where: "the BIOS or HP's power settings, depending on the model", setting: "HP's battery care or Adaptive Battery Optimizer setting" },
+      fans: "Performance Control offers a Max fan option on many models.",
+      keys: "The OMEN key opens OMEN Gaming Hub on OMEN models.",
+      tips: ["Keep OMEN Gaming Hub updated from the Microsoft Store. Most mode-switching bugs are fixed there.", "OMEN and Victus laptops draw much of their air from underneath, so a hard surface or stand matters."] },
+    { id: "alienware", slug: "dell-alienware", name: "Dell Alienware", short: "Alienware", lines: "Alienware m16, m18, x16 and Alienware 16/18 Area-51",
+      app: "Alienware Command Center (AWCC)", appNote: "Preinstalled on Alienware laptops. Recent versions reorganised the menus, so names below may differ slightly on yours.",
+      perf: { where: "Alienware Command Center → Modes (or Thermal)", modes: "Quiet, Balanced, Performance, Full Speed or Overdrive, and Custom (names vary by model and AWCC version)", fps: "Performance, or Overdrive where offered", quiet: "Quiet or Balanced", battery: "Quiet or Battery Stretch" },
+      gpu: { where: "Alienware Command Center, or the BIOS on many models", modes: "Hybrid (Optimus or Advanced Optimus) and Discrete", dgpu: "Discrete", hybrid: "Hybrid", note: "On many models the switch is in the BIOS rather than the app. Changing it needs a restart." },
+      battery: { where: "the BIOS or Dell's power settings", setting: "Battery charging mode set to Primarily AC Use" },
+      fans: "Custom mode lets you adjust fan speeds and power settings.",
+      keys: "Some models have a Stealth Mode shortcut that drops to a quiet, low-power profile; check your model's manual.",
+      tips: ["Update the BIOS through Dell SupportAssist or Dell's support site. Many fan and power fixes arrive that way.", "If modes stop applying, reinstall Alienware Command Center from Dell's support page for your exact model."] },
+    { id: "msi", slug: "msi", name: "MSI", short: "MSI", lines: "Raider, Vector, Stealth, Crosshair, Pulse, Katana and Cyborg",
+      app: "MSI Center", appNote: "Replaced Dragon Center on older models. Install the version from MSI's support page for your exact model.",
+      perf: { where: "MSI Center → Features → User Scenario", modes: "Extreme Performance, Balanced, Silent and Super Battery", fps: "Extreme Performance", quiet: "Balanced or Silent", battery: "Super Battery" },
+      gpu: { where: "MSI Center → Features → GPU Switch", modes: "MSHybrid Graphics Mode and Discrete Graphics Mode", dgpu: "Discrete Graphics Mode", hybrid: "MSHybrid Graphics Mode", note: "Needs a restart. Not every model has a GPU switch." },
+      battery: { where: "MSI Center → Features → Battery Master", setting: "Battery Master: Best for Battery (about 50–60%), Balanced (about 70–80%) or Best for Mobility (100%)" },
+      fans: "Extreme Performance lets you choose Auto, Advanced (custom curve) or Cooler Boost fan modes.",
+      keys: "The Cooler Boost key, marked with a fan icon on many models, runs the fans at full speed.",
+      tips: ["Cooler Boost is loud but useful for checking whether a laptop is being held back by heat.", "Use Super Battery only when unplugged. It caps performance hard."] },
+    { id: "acer", slug: "acer-predator-nitro", name: "Acer Predator & Nitro", short: "Acer", lines: "Predator Helios, Predator Triton and Nitro",
+      app: "PredatorSense or NitroSense", appNote: "Predator models use PredatorSense and Nitro models use NitroSense. Both are on Acer's support site and the Microsoft Store.",
+      perf: { where: "PredatorSense or NitroSense → Mode / Power", modes: "Quiet, Default (Balanced), Performance or Extreme, and Turbo (names vary by model)", fps: "Turbo, or Performance where Turbo isn't offered", quiet: "Quiet or Default", battery: "Quiet" },
+      gpu: { where: "PredatorSense or the BIOS, on models with a MUX switch", modes: "Hybrid (Optimus) and Discrete", dgpu: "Discrete", hybrid: "Hybrid", note: "Only some models have a MUX switch. Changing it needs a restart." },
+      battery: { where: "PredatorSense, NitroSense or Acer Care Center", setting: "the battery charge limit (80%) option" },
+      fans: "Custom fan speeds plus a maximum fan option (CoolBoost on some models).",
+      keys: "Many Predator models have a Turbo key; Nitro models have a NitroSense key.",
+      tips: ["Turbo mode is designed for plugged-in use and gets loud. Performance is often within a few FPS and much quieter.", "Clean the vents every few months; thin Predator Triton models are especially sensitive to dust."] },
+    { id: "razer", slug: "razer-blade", name: "Razer Blade", short: "Razer", lines: "Blade 14, Blade 16 and Blade 18",
+      app: "Razer Synapse", appNote: "Synapse controls performance modes, GPU mode, fans and battery on Blade laptops.",
+      perf: { where: "Razer Synapse → System → Performance", modes: "Silent, Balanced, Performance and Custom (CPU and GPU boost levels) on most models", fps: "Performance, or Custom with CPU and GPU boost raised", quiet: "Balanced or Silent", battery: "Silent" },
+      gpu: { where: "Razer Synapse → System → Performance → GPU Mode", modes: "Optimus (hybrid) and Discrete (Advanced Optimus on some models)", dgpu: "Discrete", hybrid: "Optimus", note: "Needs a restart on models without Advanced Optimus." },
+      battery: { where: "Razer Synapse → System → Battery", setting: "Battery Health Optimizer, which lets you set a charge limit such as 80%" },
+      fans: "Manual fan speed control in Synapse.",
+      keys: "Blade laptops have no dedicated mode key; change modes in Synapse.",
+      tips: ["Blades are thin, so they're especially sensitive to the surface they sit on. Lifting the back a little helps.", "Turn on Battery Health Optimizer if your Blade spends most of its time plugged in."] }
+  ];
+  const LAPTOP_BY_ID = {};
+  LAPTOPS.forEach((l) => { LAPTOP_BY_ID[l.id] = l; });
+
   const REVIEWED = "2026-11-28";
-  root.FL = { REVIEWED, ITEMS, GROUPS, IMPACT, NAMES, GPUS, GPU_BY_ID, CPUS, CPU_BY_ID, HZ, TIERS, GAMES,
+  root.FL = { REVIEWED, LAPTOPS, LAPTOP_BY_ID, ITEMS, GROUPS, IMPACT, NAMES, GPUS, GPU_BY_ID, CPUS, CPU_BY_ID, HZ, TIERS, GAMES,
     mine, capFor, isDlss, upName, upMode, rtAdvice, xmpNote, upscaleNote, targetNote, matchGpu };
 })(typeof window !== "undefined" ? window : globalThis);
