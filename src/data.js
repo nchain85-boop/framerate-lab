@@ -338,12 +338,13 @@
       name: "Counter-Strike 2", bound: "CPU",
       summary: "Competitive shooter where high, stable FPS and visibility matter more than looks. Most players run low detail with a few exceptions that help spotting.",
       rows: [
+        ["Display Mode", "Fullscreen", "Lowest latency, especially if you play below native resolution."],
         ["Boost Player Contrast", "Enabled", "Makes player models stand out from the background."],
         ["Wait for Vertical Sync", "Disabled", "Use a driver-level cap with VRR instead (see Frame budget)."],
-        ["Multisampling Anti-Aliasing", (S) => S.tier === 0 ? mine("None or 2x MSAA") : "4x MSAA", "Cheap in CS2 and removes shimmer on edges at range."],
+        ["Anti-Aliasing Mode", (S) => S.tier != null && S.tier <= 1 ? mine("CMAA2") : "CMAA2 or 4x MSAA", "CMAA2 is the cheapest; MSAA is sharper on distant edges if you have FPS to spare."],
         ["Shader / Particle Detail", "Low", "Smoke and effects are clearer and cheaper on Low."],
         ["Texture Filtering", "Anisotropic 16x", "Almost free on any modern GPU."],
-        ["Ambient Occlusion", "Disabled", "Costs FPS and darkens corners where players hide."],
+        ["Ambient Occlusion", "Disabled or Medium", "Small FPS cost; many players keep Medium for depth around corners and objects."],
         ["FidelityFX Super Resolution", (S) => S.tier != null && S.tier <= 1 ? mine("Balanced") : "Disabled (Highest Quality)", (S) => S.tier != null && S.tier <= 1 ? "Your GPU benefits from upscaling here. Balanced is a fair trade for steadier FPS." : "Upscaling blurs distant heads; only use it on very weak GPUs."],
         ["NVIDIA Reflex Low Latency", "Enabled + Boost", "Lowers input lag.", "nvidia"],
         ["Max Frames Per Second", (S) => S.hz ? mine(capFor(S.hz) + " (with G-SYNC/FreeSync) or 0") : "Just below refresh, or 0 (uncapped)", "Capped with VRR feels smoother; uncapped gives the lowest latency on a fast CPU."]
@@ -372,14 +373,14 @@
       where: "Settings → Video and Graphics",
       intro: "Fortnite's Unreal Engine 5 features can make it one of the most demanding games on PC, or one of the lightest. The rendering mode and a handful of Lumen and Nanite options decide which.",
       faq: [
-        ["DirectX 11, DirectX 12 or Performance mode?", "DirectX 12 on any modern graphics card. Performance mode is for weak laptops and integrated graphics: it cuts visual quality a lot but can double the frame rate."],
+        ["DirectX 12 or Performance mode?", "For competitive play, Performance mode. Epic's own competitive guide uses it: it runs on DirectX 12 but turns off most rendering features to lighten the load on CPU and GPU. For the best visuals on a strong card, use DirectX 12 with Nanite and Lumen instead."],
         ["Why does Fortnite stutter after an update?", "The game recompiles shaders after updates and driver changes. Stutter usually fades after a few matches. Avoid judging a settings change until it does."],
         ["Do Lumen and Nanite matter for competitive play?", "No. They improve lighting and geometry detail but cost a lot of FPS. Competitive players turn off Global Illumination, Reflections and Nanite."]
       ],
       name: "Fortnite", bound: "Both",
-      summary: "Can be very light or very heavy depending on settings. Lumen and Nanite look great but cost a lot of FPS; competitive players turn them off.",
+      summary: "Can be very light or very heavy depending on rendering mode. Competitive players use Performance mode; the DirectX 12 options below apply if you choose DirectX 12 for better visuals.",
       rows: [
-        ["Rendering Mode", (S) => S.tier == null ? "DirectX 12 (Performance mode on low-end laptops)" : S.tier <= 1 ? mine("Performance mode") : mine("DirectX 12"), "Performance mode gives a big FPS boost on weak hardware at the cost of visuals."],
+        ["Rendering Mode", (S) => S.tier == null ? "Performance (competitive) or DirectX 12 (visuals)" : S.tier <= 1 ? mine("Performance") : mine("Performance for competitive, DirectX 12 for visuals"), "Epic's competitive guide uses Performance mode. The settings below apply in DirectX 12 mode."],
         ["Nanite Virtualized Geometry", "Off (competitive)", "High GPU cost; detail mostly not needed for play."],
         ["Global Illumination / Reflections", "Off", "These enable Lumen, the most expensive settings in the game."],
         ["Shadows", "Off", "Large FPS gain and fewer dark areas."],
@@ -402,8 +403,8 @@
         ["Resolution Scaling", (S) => S.gpu ? mine(upName(S.gpu) + " " + upMode(S)) : "DLSS / FSR / XeSS Quality", "The biggest single FPS gain with little visible loss."],
         ["Frame Generation", (S) => !S.gpu ? "On if base FPS is 50+" : S.tier === 0 ? mine("Off") : mine(S.gpu.g === "rtx50" ? "DLSS Multi Frame Generation" : S.gpu.g === "rtx40" ? "DLSS Frame Generation" : "FSR Frame Generation"), (S) => S.gpu && S.gpu.g === "rtx50" ? "Pick the lowest multiplier that reaches your refresh rate. Higher ones only make sense on 165 Hz+ screens with a base of 60+ FPS." : "Adds smoothness; adds latency if your base FPS is under about 50."],
         ["Texture Quality", (S) => !S.vram ? "High on 10 GB+, Medium on 8 GB" : mine(S.vram >= 10 ? "High" : S.vram >= 8 ? "Medium (High at 1080p)" : "Low or Medium"), "Exceeding VRAM causes stutter rather than lower average FPS."],
-        ["Screen Space Reflections", "Medium or High", "Psycho and Ultra cost a lot of FPS."],
-        ["Volumetric Fog Resolution", "Medium", "Expensive at High and Ultra."],
+        ["Screen Space Reflections", "Low or Medium", "One of the most expensive settings; dropping it gains roughly 10–15%."],
+        ["Volumetric Fog Resolution", "Low or Medium", "The next most expensive setting; Low gains roughly 10–15% with little visible change."],
         ["Volumetric Cloud Quality", "Medium", "Hard to tell apart from High in play."],
         ["Cascaded Shadows Range", "Medium", "Distant shadow detail is rarely noticeable."],
         ["Crowd Density", (S) => S.cpu ? mine(S.cpu.t <= 1 ? "Low" : "Medium") : "Medium", "Reduces CPU load in busy city areas."],
@@ -482,7 +483,7 @@
       where: "System → Graphics → Quality Settings",
       intro: "Elden Ring is locked to 60 FPS, so the aim is a locked 60 with as few stutters as possible rather than a higher number. A few settings cost far more than they show on screen.",
       faq: [
-        ["Can I unlock the frame rate above 60 in Elden Ring?", "Not officially. Third-party unlockers require playing offline with Easy Anti-Cheat disabled, and the game's timing is built around 60 FPS. Most players are better off making 60 steady."],
+        ["Can I unlock the frame rate above 60 in Elden Ring?", "Not officially. Third-party unlockers require playing offline with Easy Anti-Cheat disabled, and the game's engine is built around 60 FPS: above it, water physics and some hitboxes are known to behave incorrectly. Most players are better off making 60 steady."],
         ["Why does Elden Ring stutter even on a fast PC?", "Some stutter comes from shader compilation and loading new areas, which settings can't fully remove. Keeping the game on an SSD, updating your graphics driver and turning ray tracing off reduce it."],
         ["Is ray tracing worth it in Elden Ring?", "Rarely. It costs a lot of performance and adds to stutter, while the visual change is subtle in most areas."]
       ],
@@ -495,7 +496,7 @@
         ["Texture Quality", (S) => !S.vram ? "High on 8 GB+" : mine(S.vram >= 8 ? "High" : S.vram >= 6 ? "Medium" : "Low"), "Little FPS cost if it fits your VRAM."],
         ["Shadow Quality", (S) => S.tier != null && S.tier >= 4 ? mine("High") : "Medium", "One of the heavier options; High looks only slightly better."],
         ["Grass Quality", (S) => S.tier != null && S.tier >= 4 ? mine("High") : "Medium", "Dense grass is expensive in open-world areas."],
-        ["Global Illumination Quality", "Medium", "Large cost at High and Maximum."],
+        ["Global Illumination Quality", "High", "Lowering it gains little in testing."],
         ["Volumetric Quality", "Medium", "Fog and light shafts are costly at higher settings."],
         ["Anti-Aliasing Quality", "High", "Cheap and removes shimmer."],
         ["Motion Blur", "Off", "Personal preference; off keeps the image clearer."]
@@ -505,14 +506,14 @@
       intro: "Minecraft Java Edition is limited by the CPU and by how many chunks it has to load, not by your graphics card. Render distance matters more than any other setting, and a performance mod helps more than all the rest combined.",
       faq: [
         ["Which mod gives the most FPS in Minecraft Java?", "Sodium, which runs on the Fabric mod loader, rewrites the rendering engine and gives large FPS gains on most PCs. It's widely used and works alongside most other Fabric mods."],
-        ["How much RAM should I give Minecraft?", "About 4 GB for vanilla or light mods, and 6–8 GB for large modpacks. Giving it much more can cause longer garbage-collection pauses, which show up as stutter."],
+        ["How much RAM should I give Minecraft?", "About 4–6 GB for vanilla or light mods, and 6–8 GB for large modpacks. The launcher's 2 GB default is often too little for recent versions, but giving it much more than you need can cause longer garbage-collection pauses, which show up as stutter."],
         ["Minecraft runs badly on my gaming laptop. Why?", "Java Edition often runs on the integrated graphics. In Settings → System → Display → Graphics, add javaw.exe from your Java install and set it to High performance."]
       ],
       name: "Minecraft", bound: "CPU",
       summary: "Java Edition is CPU-limited. Render distance and a performance mod like Sodium matter far more than graphics options.",
       rows: [
         ["Render Distance", (S) => S.tier == null ? "12 chunks" : mine(S.tier === 0 ? "6–8 chunks" : S.tier === 1 ? "8–10 chunks" : S.tier === 2 ? "12 chunks" : S.tier === 3 ? "16 chunks" : "16–24 chunks"), "The biggest single factor in FPS and stutter."],
-        ["Simulation Distance", "8 chunks", "Lower than render distance reduces CPU load."],
+        ["Simulation Distance", "6–8 chunks", "Controls mob AI and redstone; lower values reduce CPU load."],
         ["Graphics", "Fast", "Cheaper leaves and transparency."],
         ["Max Framerate", (S) => S.hz ? mine(S.hz + " fps") : "Your refresh rate", "Unlimited wastes power and heat for frames you can't see."],
         ["VSync", "Off", "Use Max Framerate instead for lower latency."],
@@ -521,7 +522,7 @@
         ["Entity Shadows", "Off", "Small gain in busy areas."],
         ["Particles", "Decreased", "Helps in farms and explosions."],
         ["Performance mod", "Sodium (Fabric)", "Large FPS gains on most PCs."],
-        ["Allocated RAM", "4 GB (6–8 GB for modpacks)", "Set in the launcher under Installations → More options."]
+        ["Allocated RAM", "4–6 GB (6–8 GB for large modpacks)", "Set in the launcher under Installations → More options. Much more can cause stutter."]
       ] }
   ];
 

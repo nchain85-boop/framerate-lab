@@ -62,12 +62,13 @@
             <table>
               <thead><tr><th>Setting</th><th>Set to</th><th>Why</th></tr></thead>
               <tbody>
+            <tr><td>Display Mode</td><td class="set">Fullscreen</td><td>Lowest latency, especially if you play below native resolution.</td></tr>
             <tr><td>Boost Player Contrast</td><td class="set">Enabled</td><td>Makes player models stand out from the background.</td></tr>
             <tr><td>Wait for Vertical Sync</td><td class="set">Disabled</td><td>Use a driver-level cap with VRR instead (see Frame budget).</td></tr>
-            <tr><td>Multisampling Anti-Aliasing</td><td class="set">4x MSAA</td><td>Cheap in CS2 and removes shimmer on edges at range.</td></tr>
+            <tr><td>Anti-Aliasing Mode</td><td class="set">CMAA2 or 4x MSAA</td><td>CMAA2 is the cheapest; MSAA is sharper on distant edges if you have FPS to spare.</td></tr>
             <tr><td>Shader / Particle Detail</td><td class="set">Low</td><td>Smoke and effects are clearer and cheaper on Low.</td></tr>
             <tr><td>Texture Filtering</td><td class="set">Anisotropic 16x</td><td>Almost free on any modern GPU.</td></tr>
-            <tr><td>Ambient Occlusion</td><td class="set">Disabled</td><td>Costs FPS and darkens corners where players hide.</td></tr>
+            <tr><td>Ambient Occlusion</td><td class="set">Disabled or Medium</td><td>Small FPS cost; many players keep Medium for depth around corners and objects.</td></tr>
             <tr><td>FidelityFX Super Resolution</td><td class="set">Disabled (Highest Quality)</td><td>Upscaling blurs distant heads; only use it on very weak GPUs.</td></tr>
             <tr><td>NVIDIA Reflex Low Latency <span class="chip">NVIDIA only</span></td><td class="set">Enabled + Boost</td><td>Lowers input lag.</td></tr>
             <tr><td>Max Frames Per Second</td><td class="set">Just below refresh, or 0 (uncapped)</td><td>Capped with VRR feels smoother; uncapped gives the lowest latency on a fast CPU.</td></tr>

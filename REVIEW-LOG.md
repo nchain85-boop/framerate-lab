@@ -21,11 +21,18 @@ Each review lists what was checked, what changed and the sources used. Only chan
 | Warzone | VRAM Scale Target 80–90; On-Demand Texture Streaming Off | 70–80; Minimal | [setup.gg](https://www.setup.gg/game/warzone/best-settings/), [Beebom](https://beebom.com/call-of-duty-black-ops-7-pc-settings/amp/) |
 | Marvel Rivals | GI lowest; Reflections Low | SSGI Low; Screen Space Reflections or Off | [Kotaku](https://kotaku.com/marvel-rivals-pc-windows-steam-frame-rate-settings-1851736768), [Dexerto](https://dexerto.com/gaming/best-marvel-rivals-pc-settings-for-higher-fps-3000204) |
 | Valorant | Multithreaded Rendering On | On for CPUs with 8+ threads; added Experimental Sharpening Off | [Riot Games](https://support.riotgames.com/en-us/valorant/support-tools/multithreaded-rendering), [PC Gamer](https://www.pcgamer.com/valorant-settings/) |
+| CS2 | 4x MSAA; Ambient Occlusion Disabled ("darkens corners") | CMAA2 or 4x MSAA; AO Disabled or Medium; added Fullscreen | [esports.gg](https://esports.gg/guides/counter-strike-2/best-cs2-video-settings), [SteamDB](https://steamdb.com/en/cs2/cs2-best-settings-for-competitive), [Hotspawn](https://www.hotspawn.com/counter-strike/guide/best-cs2-video-settings) |
+| Fortnite | DirectX 12 for most PCs, Performance mode for low-end | Performance mode for competitive play (Epic's own guide; now runs on DX12), DirectX 12 for visuals | [Epic Games](https://store.epicgames.com/news/fortnite-on-pc-best-settings-for-competitive-play-in-2026), [Fortnite](https://fortnite.com/news/drop-into-the-next-generation-of-fortnite-battle-royale-powered-by-unreal-engine-5-1) |
+| Cyberpunk 2077 | SSR Medium or High; Volumetric Fog Medium | Both Low or Medium (each ~10–15% FPS) | [PC Gamer](https://www.pcgamer.com/the-best-settings-for-cyberpunk-2077), [PCWorld](https://www.pcworld.com/article/3601049/best-cyberpunk-2077-pc-performance-settings.html) |
+| Elden Ring | Global Illumination Medium | High (lowering gains little); unlocker side effects added to FAQ | [Digital Trends](https://qa2.www.digitaltrends.com/?p=3007052), [GGRecon](https://www.ggrecon.com/guides/elden-ring-best-settings-for-max-fps/) |
+| Minecraft | Simulation Distance 8; RAM 4 GB | 6–8 chunks; 4–6 GB (6–8 for large modpacks) | [Online Tech Tips](https://www.online-tech-tips.com/minecraft-performance-optimization-guide/), [Modrinth: Sodium](https://modrinth.com/project/sodium) |
 
 ### Confirmed, no change
 - Intel Graphics Software has replaced Arc Control ([Intel](https://www.intel.com/content/www/us/en/support/articles/000100501.html)).
 - Frame cap formula `Hz − Hz²/3600` matches observed NVIDIA Reflex caps (59 @ 60 Hz, 116 @ 120 Hz, 138 @ 144 Hz, 224 @ 240 Hz) ([Blur Busters](https://www.blurbusters.com/gsync/gsync101-input-lag-tests-and-settings/14/)).
 - ASUS Armoury Crate operating modes; MSI Center User Scenario and GPU Switch; Lenovo Fn + Q.
 
+- Elden Ring ray tracing off, Grass and Shadows on Medium; Cyberpunk Cascaded Shadows Range on Medium; Minecraft Sodium recommendation.
+
 ### Not re-checked this round
-CS2, Fortnite, Cyberpunk 2077, Elden Ring and Minecraft settings; HP and ASUS battery charge-limit menus; Alienware and Acer graphics switch locations (already worded as varying by model).
+HP and ASUS battery charge-limit menus; Alienware and Acer graphics switch locations (already worded as varying by model). Cyberpunk 2077 Crowd Density has no published performance figures; the recommendation stays at Medium. Game settings are checked against several independent guides because publishers rarely document their menus.
