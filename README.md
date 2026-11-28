@@ -8,14 +8,18 @@ Live site: https://nchain85-boop.github.io/framerate-lab/
 
 | Path | What it is |
 | --- | --- |
-| `src/page.html` | The page itself: markup, styles and script in one file. Edit this. |
-| `scripts/build.mjs` | Wraps `src/page.html` in a full HTML document with SEO and social tags. |
-| `docs/` | The built site that GitHub Pages serves. Don't edit `docs/index.html` by hand. |
+| `src/data.js` | All content: checklist items, the GPU/CPU database, game guides and the reviewed date (`REVIEWED`). Most edits happen here. |
+| `src/page.html` | Main page markup and the interactive script. |
+| `src/styles.css` | Shared styles for every page. |
+| `scripts/build.mjs` | Builds `docs/`: the main page, one page per game (with FAQ and article structured data), 404 and sitemap. |
+| `docs/` | The built site GitHub Pages serves. Don't edit it by hand; rebuild instead. |
+
+To add a game, add an entry to `GAMES` in `src/data.js` and rebuild. Its page, footer link and sitemap entry are generated automatically. When you review the guides, update `REVIEWED`.
 
 ## Making a change
 
 ```sh
-# edit src/page.html, then:
+# edit files in src/, then:
 node scripts/build.mjs
 git add -A && git commit -m "Describe the change" && git push
 ```

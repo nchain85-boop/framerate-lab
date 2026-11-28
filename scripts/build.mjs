@@ -1,52 +1,262 @@
-// Wraps src/page.html (the page body, also used for the Claude preview) into a full
-// HTML document for GitHub Pages, written to docs/index.html.
-import { readFileSync, writeFileSync } from "node:fs";
+// Builds the static site into docs/ for GitHub Pages.
+//   src/page.html  main page body (markup + app script), with <!--HEADER--> etc. markers
+//   src/styles.css shared styles
+//   src/data.js    checklist items, hardware database and game guides (shared with the browser)
+// Run: node scripts/build.mjs
+import { readFileSync, writeFileSync, mkdirSync, copyFileSync, rmSync, existsSync } from "node:fs";
+import vm from "node:vm";
+
+const root = new URL("..", import.meta.url);
+const src = (p) => new URL("src/" + p, root);
+const out = (p) => new URL("docs/" + p, root);
 
 const SITE = "https://nchain85-boop.github.io/framerate-lab/";
-const TITLE = "Framerate Lab: tune your gaming laptop or PC";
-const DESC = "Free personalised checklists for gaming laptops and desktops. Enter your specs or detect them, and get the Windows, driver, BIOS and in-game settings that matter for your hardware.";
+const REPO = "https://github.com/nchain85-boop/framerate-lab";
+const ctx = {};
+vm.runInNewContext(readFileSync(src("data.js"), "utf8"), ctx);
+const { GAMES, REVIEWED } = ctx.FL;
+const reviewedText = new Date(REVIEWED + "T12:00:00Z").toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
 
-let body = readFileSync(new URL("../src/page.html", import.meta.url), "utf8");
-// Head-only tags move into <head>; everything else stays in <body>.
-const headTags = [];
-body = body.replace(/^<title>.*?<\/title>\n|^<meta [^>]*>\n|^<link [^>]*>\n/gm, (m) => {
-  if (!m.startsWith("<title>") && !m.includes("claude:")) headTags.push(m.trim());
-  return "";
-});
-const style = body.match(/<style>[\s\S]*?<\/style>/)[0];
-body = body.replace(style, "").trim();
+const esc = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+const strip = (s) => String(s).replace(/<[^>]+>/g, "");
+const issueUrl = (title) => REPO + "/issues/new?title=" + encodeURIComponent(title);
 
-const html = `<!doctype html>
+const FONTS = "https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,500..800&family=IBM+Plex+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap";
+
+function head({ title, desc, path, base, jsonld = [] }) {
+  const url = SITE + path;
+  return `<!doctype html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>${TITLE}</title>
-<meta name="description" content="${DESC}">
-<link rel="canonical" href="${SITE}">
-<link rel="icon" href="favicon.svg" type="image/svg+xml">
-<meta name="theme-color" content="#d9480f">
+<title>${esc(title)}</title>
+<meta name="description" content="${esc(desc)}">
+<link rel="canonical" href="${url}">
+<link rel="icon" href="${base}favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#0a0d12">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Framerate Lab">
-<meta property="og:description" content="${DESC}">
-<meta property="og:url" content="${SITE}">
+<meta property="og:site_name" content="Framerate Lab">
+<meta property="og:title" content="${esc(title)}">
+<meta property="og:description" content="${esc(desc)}">
+<meta property="og:url" content="${url}">
 <meta property="og:image" content="${SITE}og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-${headTags.filter((t) => !t.startsWith('<meta name="description"')).join("\n")}
-<style>
-:root { color-scheme: light; padding-top: env(safe-area-inset-top, 0px); padding-bottom: env(safe-area-inset-bottom, 0px); }
-body { margin: 0; }
-img { max-width: 100%; }
-[hidden] { display: none !important; }
-</style>
-${style}
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="${FONTS}">
+<link rel="stylesheet" href="${base}styles.css">
+${jsonld.map((j) => `<script type="application/ld+json">${JSON.stringify(j)}</script>`).join("\n")}
 </head>
-<body>
-${body}
+<body>`;
+}
+
+const LOGO = `<svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><rect x="1" y="1" width="24" height="24" rx="6" fill="none" stroke="currentColor" stroke-width="2"/><polyline points="5,17 9,12 13,15 17,8 21,10" fill="none" stroke="var(--ip-accent)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+
+function header(base) {
+  const h = (id) => (base ? base : "") + "#" + id;
+  return `<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="${base || "./"}" aria-label="Framerate Lab home">${LOGO}<span class="brand-name">Framerate Lab</span></a>
+    <nav class="main" aria-label="Main">
+      <a href="${h("hardware")}">Hardware</a>
+      <a href="${h("checklist")}">Checklist</a>
+      <a href="${h("games")}">Games</a>
+      <a href="${h("temps")}">Temperatures</a>
+      <a href="${h("tools")}">Tools</a>
+      <a href="${h("standards")}">Our standards</a>
+    </nav>
+    <a class="hdr-cta" href="${h("hardware")}">Tune my machine</a>
+  </div>
+</header>`;
+}
+
+const ICONS = {
+  risk: `<svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l9 16H3z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M12 10v4M12 16.5v.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>`,
+  date: `<svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M3.5 10h17M8 3v4M16 3v4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>`,
+  indep: `<svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M6 18L18 6" stroke="currentColor" stroke-width="1.8"/></svg>`,
+  open: `<svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5M14 4l-4 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>`
+};
+
+function standards() {
+  return `  <div class="band" id="standards">
+    <div class="section wrap">
+      <div class="sec-head plain">
+        <span class="eyebrow">Our standards</span>
+        <h2>How this guide stays trustworthy</h2>
+        <p>Bad tuning advice can cost you stability or hardware. These are the rules every recommendation here follows.</p>
+      </div>
+      <div class="standards">
+        <div class="standard">${ICONS.risk}<h3>Every change labelled by risk</h3><p>Safe, Moderate or Advanced, with what to do if something goes wrong. Advanced tweaks stay hidden until you ask for them.</p></div>
+        <div class="standard">${ICONS.date}<h3>Reviewed and dated</h3><p>Each guide shows when it was last reviewed, currently ${reviewedText}. Settings paths are written for Windows 11 and current driver apps.</p></div>
+        <div class="standard">${ICONS.indep}<h3>Independent</h3><p>No ads, sponsors or affiliate links, and no tracking. Not affiliated with NVIDIA, AMD, Intel, Microsoft or any game publisher.</p></div>
+        <div class="standard">${ICONS.open}<h3>Open and correctable</h3><p>All advice is public on GitHub. If a menu has moved or something is wrong, <a href="${issueUrl("Correction: ")}">report it</a> and it gets fixed.</p></div>
+      </div>
+    </div>
+  </div>`;
+}
+
+function footer(base) {
+  const h = (id) => (base ? base : "") + "#" + id;
+  return `<footer class="site">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <a class="brand" href="${base || "./"}">${LOGO}<span>Framerate Lab</span></a>
+        <p>Free, independent tuning guides for gaming laptops and desktops, personalised to your hardware.</p>
+      </div>
+      <div><h4>Game guides</h4><ul>${GAMES.map((g) => `<li><a href="${base}games/${g.slug}/">${esc(g.name)}</a></li>`).join("")}</ul></div>
+      <div><h4>Tune</h4><ul>
+        <li><a href="${h("hardware")}">Your hardware</a></li><li><a href="${h("checklist")}">Checklist</a></li>
+        <li><a href="${h("frame-budget")}">Frame budget</a></li><li><a href="${h("temps")}">Temperatures</a></li><li><a href="${h("tools")}">Tools</a></li>
+      </ul></div>
+      <div><h4>Project</h4><ul>
+        <li><a href="${h("standards")}">Our standards</a></li>
+        <li><a href="${issueUrl("Correction: ")}">Report an error</a></li>
+        <li><a href="${REPO}">Source on GitHub</a></li>
+      </ul></div>
+    </div>
+    <div class="foot-base">
+      <span>Last reviewed ${reviewedText}. Nothing you enter leaves your browser.</span>
+      <span>Not affiliated with NVIDIA, AMD, Intel, Microsoft or any game publisher. Trademarks belong to their owners.</span>
+    </div>
+  </div>
+</footer>`;
+}
+
+// ---------- main page ----------
+rmSync(out("games"), { recursive: true, force: true });
+mkdirSync(out(""), { recursive: true });
+const mainDesc = "Free personalised tuning for gaming laptops and desktops. Enter or detect your specs and get the Windows, driver, BIOS and in-game settings that matter for your exact hardware.";
+const mainLd = [
+  { "@context": "https://schema.org", "@type": "WebSite", name: "Framerate Lab", url: SITE, description: mainDesc },
+  { "@context": "https://schema.org", "@type": "WebApplication", name: "Framerate Lab", url: SITE, applicationCategory: "UtilitiesApplication", operatingSystem: "Windows", offers: { "@type": "Offer", price: "0", priceCurrency: "USD" }, dateModified: REVIEWED }
+];
+let page = readFileSync(src("page.html"), "utf8")
+  .replace("<!--HEADER-->", header(""))
+  .replace("<!--FOOTER-->", footer(""))
+  .replace("<!--STANDARDS-->", standards())
+  .replace("<!--REVIEWED-->", reviewedText);
+writeFileSync(out("index.html"), head({ title: "Framerate Lab: tune your gaming laptop or PC", desc: mainDesc, path: "", base: "", jsonld: mainLd }) + "\n" + page + "\n</body>\n</html>\n");
+copyFileSync(src("styles.css"), out("styles.css"));
+copyFileSync(src("data.js"), out("data.js"));
+
+// ---------- game pages ----------
+const S0 = {}; // no hardware: default recommendations
+const val = (v) => (typeof v === "function" ? v(S0) : v);
+const txt = (v) => { const r = val(v); return typeof r === "object" ? r.t : r; };
+
+for (const g of GAMES) {
+  const base = "../../";
+  const path = `games/${g.slug}/`;
+  const title = `${g.name} best settings for FPS and low input lag`;
+  const desc = `The ${g.name} settings that matter for FPS, frame pacing and visibility, with what each one does. Reviewed ${reviewedText}. Personalise them for your GPU, VRAM and monitor.`;
+  const others = GAMES.filter((o) => o.id !== g.id);
+  const boundText = g.bound === "Both" ? "Can be CPU or GPU-limited" : `Usually ${g.bound}-limited`;
+  const ld = [
+    { "@context": "https://schema.org", "@type": "Article", headline: title, description: desc, dateModified: REVIEWED, author: { "@type": "Organization", name: "Framerate Lab", url: SITE }, publisher: { "@type": "Organization", name: "Framerate Lab", url: SITE }, mainEntityOfPage: SITE + path, image: SITE + "og.png" },
+    { "@context": "https://schema.org", "@type": "FAQPage", mainEntity: g.faq.map(([q, a]) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: a } })) },
+    { "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: [
+      { "@type": "ListItem", position: 1, name: "Framerate Lab", item: SITE },
+      { "@type": "ListItem", position: 2, name: "Game guides", item: SITE + "#games" },
+      { "@type": "ListItem", position: 3, name: g.name, item: SITE + path } ] }
+  ];
+  const rows = g.rows.map((r) => `<tr><td>${r[0]}${r[3] === "nvidia" ? ' <span class="chip">NVIDIA only</span>' : ""}</td><td class="set">${txt(r[1])}</td><td>${txt(r[2])}</td></tr>`).join("\n            ");
+  const html = `${head({ title, desc, path, base, jsonld: ld })}
+${header(base)}
+<main id="main">
+  <section class="hero game-hero" aria-labelledby="g-title">
+    <div class="wrap">
+      <nav class="crumbs" aria-label="Breadcrumb"><a href="${base}">Framerate Lab</a><span aria-hidden="true">/</span><a href="${base}#games">Game guides</a><span aria-hidden="true">/</span><span>${esc(g.name)}</span></nav>
+      <span class="eyebrow">${esc(g.genre)} · Settings guide</span>
+      <h1 id="g-title">${esc(g.name)} best settings <em>for FPS and low input lag</em></h1>
+      <p class="lede">${g.intro}</p>
+      <div class="meta-row"><span>Reviewed <b>${reviewedText}</b></span><span><b>${boundText}</b></span><span>In game: <b>${esc(g.where)}</b></span></div>
+    </div>
+  </section>
+
+  <div class="section wrap">
+    <div class="article">
+      <div class="article-main">
+        <section aria-labelledby="rec">
+          <h2 id="rec">Recommended settings</h2>
+          <p class="fine" style="margin-bottom:14px">${g.summary} These are starting points for most PCs; <a href="${base}?game=${g.id}#games">personalise them</a> to see values for your graphics card, VRAM and monitor.</p>
+          <div class="table-wrap game-table">
+            <table>
+              <thead><tr><th>Setting</th><th>Set to</th><th>Why</th></tr></thead>
+              <tbody>
+            ${rows}
+              </tbody>
+            </table>
+          </div>
+        </section>
+        <section aria-labelledby="first">
+          <h2 id="first">Before you change anything</h2>
+          <div class="panel" style="box-shadow:none">
+            <ol style="margin:0;padding-left:1.2em;display:grid;gap:8px">
+              <li>Turn on an FPS and frame-time overlay: the NVIDIA app, AMD Adrenalin or MSI Afterburner with RTSS.</li>
+              <li>Play the same busy section for a minute and note the average FPS, the 1% low and GPU usage.</li>
+              <li>If GPU usage stays below about 90% while FPS is low, the CPU is the limit. Graphics settings will barely help; RAM speed (XMP/EXPO), background apps and a frame cap will.</li>
+              <li>Change one setting at a time and compare against your first run.</li>
+            </ol>
+          </div>
+        </section>
+        <section aria-labelledby="faq">
+          <h2 id="faq">Common questions</h2>
+          <div class="faq">
+            ${g.faq.map(([q, a]) => `<details><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join("\n            ")}
+          </div>
+        </section>
+      </div>
+      <aside class="aside-card" style="display:grid;gap:16px">
+        <div class="panel">
+          <span class="eyebrow">Make it specific</span>
+          <h3>Settings for your exact PC</h3>
+          <p class="fine">Add or detect your graphics card, VRAM and monitor, and these values update to match. It runs in your browser; nothing is uploaded.</p>
+          <a class="btn primary" href="${base}?game=${g.id}#hardware">Personalise this guide <span aria-hidden="true">→</span></a>
+        </div>
+        <div class="panel">
+          <span class="label">More game guides</span>
+          <div class="other-games">${others.map((o) => `<a href="${base}games/${o.slug}/"><span>${esc(o.name)}</span><span aria-hidden="true">→</span></a>`).join("")}</div>
+        </div>
+        <p class="fine">Spotted a setting that's moved or renamed? <a href="${issueUrl(`Correction: ${g.name} guide`)}">Report it on GitHub</a>.</p>
+      </aside>
+    </div>
+  </div>
+${standards()}
+</main>
+${footer(base)}
 </body>
 </html>
 `;
-writeFileSync(new URL("../docs/index.html", import.meta.url), html);
-console.log("docs/index.html", html.length, "bytes");
+  mkdirSync(out(path), { recursive: true });
+  writeFileSync(out(path + "index.html"), html);
+}
+
+// ---------- 404 ----------
+writeFileSync(out("404.html"), `${head({ title: "Page not found · Framerate Lab", desc: "This page doesn't exist.", path: "404.html", base: "/framerate-lab/" })}
+${header("/framerate-lab/")}
+<main id="main">
+  <section class="hero game-hero"><div class="wrap">
+    <span class="eyebrow">404</span>
+    <h1>This page dropped a frame.</h1>
+    <p class="lede">It may have moved. Start from the tune-up checklist or pick a game guide below.</p>
+    <div class="cta-row"><a class="btn-lg primary" href="/framerate-lab/">Go to Framerate Lab</a></div>
+  </div></section>
+</main>
+${footer("/framerate-lab/")}
+</body>
+</html>
+`);
+
+// ---------- sitemap ----------
+const urls = ["", ...GAMES.map((g) => `games/${g.slug}/`)];
+writeFileSync(out("sitemap.xml"), `<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+${urls.map((u) => `  <url><loc>${SITE}${u}</loc><lastmod>${REVIEWED}</lastmod></url>`).join("\n")}
+</urlset>
+`);
+console.log(`Built index + ${GAMES.length} game pages + 404 + sitemap (reviewed ${REVIEWED})`);
