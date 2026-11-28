@@ -1,0 +1,1159 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Framerate Lab: tune your gaming laptop or PC</title>
+<meta name="description" content="Free personalised checklists for gaming laptops and desktops. Enter your specs or detect them, and get the Windows, driver, BIOS and in-game settings that matter for your hardware.">
+<link rel="canonical" href="https://nchain85-boop.github.io/framerate-lab/">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#d9480f">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Framerate Lab">
+<meta property="og:description" content="Free personalised checklists for gaming laptops and desktops. Enter your specs or detect them, and get the Windows, driver, BIOS and in-game settings that matter for your hardware.">
+<meta property="og:url" content="https://nchain85-boop.github.io/framerate-lab/">
+<meta property="og:image" content="https://nchain85-boop.github.io/framerate-lab/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap">
+<style>
+:root { color-scheme: light; padding-top: env(safe-area-inset-top, 0px); padding-bottom: env(safe-area-inset-bottom, 0px); }
+body { margin: 0; }
+img { max-width: 100%; }
+[hidden] { display: none !important; }
+</style>
+<style>
+/* Layout: sticky top bar; tool-first hero (profile panel left, live checklist right); reference bands below. */
+:root {
+  --bg: #eef1f4;
+  --surface: #ffffff;
+  --surface-2: #e3e8ee;
+  --fg: #141a22;
+  --muted: #56606d;
+  --line: #cfd6de;
+  --accent: #d9480f;      /* thermal orange */
+  --accent-fg: #ffffff;
+  --accent-soft: #fde4d6;
+  --ok: #1f8a4c;
+  --warn: #b7791f;
+  --risk: #c0392b;
+  --font-display: "Chakra Petch", "Segoe UI", system-ui, sans-serif;
+  --font-body: "IBM Plex Sans", "Segoe UI", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, "Cascadia Mono", Consolas, monospace;
+  --radius: 6px;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0f1318; --surface: #171d24; --surface-2: #202833; --fg: #e6ebf0; --muted: #94a0ad;
+    --line: #2c3642; --accent: #ff7a3d; --accent-fg: #170a03; --accent-soft: #3a1f12;
+    --ok: #4cc583; --warn: #e3b04b; --risk: #ff6b5b; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0f1318; --surface: #171d24; --surface-2: #202833; --fg: #e6ebf0; --muted: #94a0ad;
+  --line: #2c3642; --accent: #ff7a3d; --accent-fg: #170a03; --accent-soft: #3a1f12;
+  --ok: #4cc583; --warn: #e3b04b; --risk: #ff6b5b; color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+body {
+  background: var(--bg); color: var(--fg);
+  font-family: var(--font-body); font-size: 15px; line-height: 1.55;
+}
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 10; background: var(--surface); }
+.wrap {
+  max-width: 1160px; margin: 0 auto;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+h1, h2, h3 { font-family: var(--font-display); line-height: 1.15; text-wrap: balance; margin: 0; }
+h1 { font-size: clamp(2rem, 4.5vw, 3.1rem); font-weight: 700; letter-spacing: -0.01em; }
+h2 { font-size: 1.6rem; font-weight: 600; }
+h3 { font-size: 1.05rem; font-weight: 600; }
+p { margin: 0; }
+a { color: var(--accent); }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.mono { font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
+.label { font-family: var(--font-mono); font-size: 0.72rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+
+/* top bar */
+header.top {
+  position: sticky; top: env(safe-area-inset-top, 0px); z-index: 5;
+  background: var(--surface); border-bottom: 1px solid var(--line);
+}
+header.top .wrap { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-block: 12px; flex-wrap: wrap; }
+.brand { display: flex; align-items: center; gap: 10px; font-family: var(--font-display); font-weight: 700; font-size: 1.15rem; text-decoration: none; color: var(--fg); }
+.brand svg { flex: none; }
+nav { display: flex; gap: 18px; flex-wrap: wrap; }
+nav a { color: var(--muted); text-decoration: none; font-size: 0.9rem; font-weight: 500; white-space: nowrap; }
+[id] { scroll-margin-top: calc(env(safe-area-inset-top, 0px) + 80px); }
+@media (max-width: 640px) {
+  header.top .wrap { flex-wrap: nowrap; padding-block: 10px; }
+  nav { flex-wrap: nowrap; overflow-x: auto; gap: 14px; scrollbar-width: none; mask-image: linear-gradient(90deg, #000 85%, transparent); }
+  nav::-webkit-scrollbar { display: none; }
+  .brand { font-size: 1rem; }
+  .brand-name { display: none; }
+}
+nav a:hover { color: var(--fg); }
+
+/* hero */
+.hero { padding-block: 44px 28px; display: grid; gap: 14px; }
+.hero p.lede { max-width: 62ch; color: var(--muted); font-size: 1.05rem; }
+.hero .osd {
+  display: inline-flex; gap: 14px; flex-wrap: wrap; align-self: start; justify-self: start;
+  font-family: var(--font-mono); font-size: 0.78rem; padding: 6px 10px; border-radius: var(--radius);
+  background: var(--surface); border: 1px solid var(--line); color: var(--muted);
+}
+.osd b { color: var(--fg); font-weight: 600; }
+.osd .hot { color: var(--accent); }
+
+/* tool */
+.tool { display: grid; grid-template-columns: 320px 1fr; gap: 24px; align-items: start; padding-bottom: 56px; }
+@media (max-width: 860px) { .tool { grid-template-columns: 1fr; } }
+.panel {
+  background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
+  padding: 20px; display: grid; gap: 18px; min-width: 0;
+}
+.profile { position: sticky; top: calc(env(safe-area-inset-top, 0px) + 72px); }
+@media (max-width: 860px) { .profile { position: static; } }
+fieldset { border: 0; padding: 0; margin: 0; display: grid; gap: 8px; }
+legend { padding: 0; margin-bottom: 8px; }
+.seg { display: grid; grid-template-columns: repeat(auto-fit, minmax(84px, 1fr)); gap: 6px; }
+.seg input { position: absolute; opacity: 0; pointer-events: none; }
+.seg label {
+  display: grid; gap: 2px; padding: 9px 10px; border: 1px solid var(--line); border-radius: var(--radius);
+  cursor: pointer; font-weight: 500; font-size: 0.92rem; background: var(--bg); text-align: center;
+}
+.seg label small { font-size: 0.72rem; color: var(--muted); font-weight: 400; }
+.seg input:checked + label { border-color: var(--accent); background: var(--accent-soft); box-shadow: inset 0 0 0 1px var(--accent); }
+.seg input:focus-visible + label { outline: 2px solid var(--accent); outline-offset: 2px; }
+.seg input:disabled + label { opacity: 0.4; cursor: not-allowed; }
+.toggle { display: flex; align-items: center; gap: 10px; font-size: 0.9rem; cursor: pointer; }
+.toggle input { width: 18px; height: 18px; accent-color: var(--accent); }
+
+.meter { display: grid; gap: 8px; }
+.meter .row { display: flex; justify-content: space-between; align-items: baseline; }
+.meter .num { font-family: var(--font-mono); font-size: 1.6rem; font-weight: 600; font-variant-numeric: tabular-nums; }
+.bar { height: 8px; border-radius: 4px; background: var(--surface-2); overflow: hidden; }
+.bar i { display: block; height: 100%; width: 0; background: var(--accent); transition: width .3s ease; }
+.btn {
+  font: inherit; font-weight: 500; font-size: 0.88rem; padding: 8px 12px; border-radius: var(--radius);
+  border: 1px solid var(--line); background: var(--bg); color: var(--fg); cursor: pointer;
+}
+.btn:hover { border-color: var(--muted); }
+
+.list-head { display: flex; justify-content: space-between; align-items: end; gap: 12px; flex-wrap: wrap; }
+.legend { display: flex; gap: 12px; flex-wrap: wrap; font-size: 0.78rem; color: var(--muted); }
+.legend span { display: inline-flex; align-items: center; gap: 6px; }
+.dot { width: 8px; height: 8px; border-radius: 50%; display: inline-block; }
+.dot.safe { background: var(--ok); } .dot.moderate { background: var(--warn); } .dot.advanced { background: var(--risk); }
+
+.group { display: grid; gap: 10px; }
+.group h3 { display: flex; align-items: baseline; gap: 10px; padding-top: 6px; }
+.group h3 .label { font-weight: 400; }
+.item {
+  border: 1px solid var(--line); border-left: 3px solid var(--ok); border-radius: var(--radius);
+  background: var(--bg); min-width: 0;
+}
+.item.moderate { border-left-color: var(--warn); }
+.item.advanced { border-left-color: var(--risk); }
+.item.done { opacity: 0.6; }
+.item.done .t { text-decoration: line-through; text-decoration-color: var(--muted); }
+.item summary {
+  list-style: none; display: grid; grid-template-columns: auto 1fr auto; gap: 12px; align-items: center;
+  padding: 12px 14px; cursor: pointer;
+}
+.item summary::-webkit-details-marker { display: none; }
+.item summary input { width: 18px; height: 18px; accent-color: var(--ok); margin: 0; cursor: pointer; }
+.item .t { font-weight: 600; }
+.item .why { font-size: 0.86rem; color: var(--muted); }
+.chips { display: flex; gap: 6px; flex-wrap: wrap; justify-content: end; }
+.chip { font-family: var(--font-mono); font-size: 0.68rem; letter-spacing: 0.04em; text-transform: uppercase; padding: 2px 6px; border-radius: 3px; background: var(--surface-2); color: var(--muted); white-space: nowrap; }
+.chip.high { background: var(--accent-soft); color: var(--accent); }
+.item .body { padding: 0 14px 14px 44px; display: grid; gap: 8px; font-size: 0.92rem; }
+.item ol { margin: 0; padding-left: 1.2em; display: grid; gap: 4px; }
+.item .note { font-size: 0.84rem; color: var(--muted); border-top: 1px dashed var(--line); padding-top: 8px; }
+kbd, code { font-family: var(--font-mono); font-size: 0.82em; background: var(--surface-2); padding: 1px 5px; border-radius: 3px; }
+@media (max-width: 520px) {
+  .item summary { grid-template-columns: auto 1fr; }
+  .chips { grid-column: 2; justify-content: start; }
+  .item .body { padding-left: 14px; }
+}
+
+/* reference bands */
+section.band { border-top: 1px solid var(--line); background: var(--surface); }
+section.band.alt { background: var(--bg); }
+section.band .wrap { padding-block: 48px; display: grid; gap: 22px; }
+.band .intro { max-width: 64ch; color: var(--muted); }
+.cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 20px; }
+
+.calc { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr); gap: 24px; align-items: start; }
+@media (max-width: 760px) { .calc { grid-template-columns: 1fr; } }
+.calc-out { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1px; background: var(--line); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; }
+.calc-out div { background: var(--surface); padding: 16px; display: grid; gap: 4px; }
+.calc-out .num { font-family: var(--font-mono); font-size: 1.7rem; font-weight: 600; font-variant-numeric: tabular-nums; }
+.calc-out .num small { font-size: 0.8rem; color: var(--muted); font-weight: 400; }
+@media (max-width: 460px) { .calc-out { grid-template-columns: 1fr; } }
+select { font: inherit; padding: 8px 10px; border-radius: var(--radius); border: 1px solid var(--line); background: var(--bg); color: var(--fg); width: 100%; }
+
+.table-wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); }
+table { border-collapse: collapse; width: 100%; min-width: 560px; font-size: 0.9rem; }
+th, td { text-align: left; padding: 10px 14px; border-bottom: 1px solid var(--line); vertical-align: top; }
+th { font-family: var(--font-mono); font-size: 0.72rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); font-weight: 400; background: var(--surface-2); }
+tr:last-child td { border-bottom: 0; }
+td.mono { white-space: nowrap; }
+.ok { color: var(--ok); } .warn { color: var(--warn); } .bad { color: var(--risk); }
+
+.tool-card { display: grid; gap: 6px; padding: 16px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--bg); min-width: 0; }
+.tool-card .label { color: var(--accent); }
+.tool-card p { font-size: 0.9rem; color: var(--muted); }
+
+.myths { display: grid; gap: 12px; }
+.myth { display: grid; grid-template-columns: 110px 1fr; gap: 14px; padding: 14px 0; border-bottom: 1px solid var(--line); }
+.myth:last-child { border-bottom: 0; }
+.myth .verdict { font-family: var(--font-mono); font-size: 0.75rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.06em; }
+@media (max-width: 520px) { .myth { grid-template-columns: 1fr; gap: 4px; } }
+
+.hw-wrap { padding-bottom: 24px; }
+.hw { gap: 16px; }
+.hw-head { display: flex; justify-content: space-between; align-items: end; gap: 12px 20px; flex-wrap: wrap; }
+.hw-head p { color: var(--muted); font-size: 0.9rem; max-width: 62ch; }
+.hw-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+.btn.primary { background: var(--accent); border-color: var(--accent); color: var(--accent-fg); }
+.btn.primary:hover { filter: brightness(1.08); border-color: var(--accent); }
+.hw-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px 14px; align-items: start; }
+@media (max-width: 900px) { .hw-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.hw-grid .f { display: grid; gap: 4px; min-width: 0; }
+.hw-grid .f.wide { grid-column: span 2; }
+
+.hw-grid label { font-size: 0.8rem; font-weight: 600; }
+.hw-grid small { font-size: 0.74rem; color: var(--muted); }
+input[type="number"] { font: inherit; padding: 8px 10px; border-radius: var(--radius); border: 1px solid var(--line); background: var(--bg); color: var(--fg); width: 100%; }
+#hw-status { font-size: 0.85rem; color: var(--muted); }
+#hw-status b { color: var(--fg); }
+.readout { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1px; background: var(--line); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; }
+.readout div { background: var(--bg); padding: 12px 14px; display: grid; gap: 3px; align-content: start; }
+.readout b { font-family: var(--font-display); font-size: 1rem; }
+.readout span:last-child { font-size: 0.82rem; color: var(--muted); }
+.readout .warn-text { color: var(--warn); }
+.chip.mine { background: var(--accent); color: var(--accent-fg); }
+.mine-note { font-size: 0.88rem; background: var(--accent-soft); border-radius: var(--radius); padding: 8px 10px; }
+td .chip.mine { margin-left: 6px; vertical-align: 1px; }
+.tabs { display: flex; gap: 6px; flex-wrap: wrap; }
+.tab { font: inherit; font-family: var(--font-display); font-weight: 600; font-size: 0.95rem; padding: 8px 14px; border-radius: var(--radius); border: 1px solid var(--line); background: var(--bg); color: var(--fg); cursor: pointer; }
+.tab[aria-selected="true"] { border-color: var(--accent); background: var(--accent-soft); box-shadow: inset 0 0 0 1px var(--accent); }
+.game-head { display: flex; gap: 10px 24px; flex-wrap: wrap; align-items: baseline; }
+.game-head p { max-width: 70ch; color: var(--muted); font-size: 0.92rem; }
+.bound { font-family: var(--font-mono); font-size: 0.75rem; padding: 3px 8px; border-radius: 3px; background: var(--surface-2); white-space: nowrap; }
+.bound b { color: var(--accent); }
+td.set { font-weight: 600; }
+@media (max-width: 600px) {
+  .game-table table { min-width: 0; }
+  .game-table thead { display: none; }
+  .game-table tr { display: grid; grid-template-columns: 1fr auto; gap: 2px 12px; padding: 12px 14px; border-bottom: 1px solid var(--line); }
+  .game-table tr:last-child { border-bottom: 0; }
+  .game-table td { padding: 0; border: 0; }
+  .game-table td.set { text-align: right; }
+  .game-table td:last-child { grid-column: 1 / -1; color: var(--muted); font-size: 0.85rem; }
+}
+.share { font-size: 0.82rem; color: var(--muted); display: grid; gap: 4px; }
+.share code { word-break: break-all; }
+footer { border-top: 1px solid var(--line); }
+footer .wrap { padding-block: 28px; color: var(--muted); font-size: 0.85rem; display: grid; gap: 6px; }
+
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#top" aria-label="Framerate Lab home">
+      <svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true">
+        <rect x="1" y="1" width="24" height="24" rx="5" fill="none" stroke="currentColor" stroke-width="2"/>
+        <polyline points="5,17 9,12 13,15 17,8 21,10" fill="none" stroke="var(--accent)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      <span class="brand-name">Framerate Lab</span>
+    </a>
+    <nav aria-label="Sections">
+      <a href="#hardware">Your hardware</a>
+      <a href="#checklist">Checklist</a>
+      <a href="#games">Games</a>
+      <a href="#frame-budget">Frame budget</a>
+      <a href="#temps">Temperatures</a>
+      <a href="#tools">Tools</a>
+      <a href="#myths">Myths</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+  <div class="wrap hero">
+    <div class="osd" aria-hidden="true">
+      <span>FPS <b>141</b></span><span>1% LOW <b>118</b></span><span>GPU <b class="hot">74°C</b></span><span>FRAMETIME <b>7.1 ms</b></span>
+    </div>
+    <h1>Get the frames your hardware already paid for.</h1>
+    <p class="lede">Add your specs, or let the page detect them, and tell us what you care about. You get a checklist of the Windows, driver, BIOS and in-game settings that matter for that machine, ordered by impact and marked by risk. Tick items off as you go; your progress stays in this browser.</p>
+  </div>
+
+  <div class="wrap hw-wrap" id="hardware">
+    <section class="panel hw" aria-labelledby="hw-title">
+      <div class="hw-head">
+        <div style="display:grid;gap:4px">
+          <span class="label">Optional · makes every tip specific</span>
+          <h2 id="hw-title">Your hardware</h2>
+          <p>Detection runs in your browser and nothing is sent anywhere. It can read your graphics card and display; add your CPU and RAM yourself.</p>
+        </div>
+        <div class="hw-actions">
+          <button class="btn primary" id="hw-detect" type="button">Detect my hardware</button>
+          <button class="btn" id="hw-clear" type="button">Clear specs</button>
+        </div>
+      </div>
+      <p id="hw-status" aria-live="polite">No specs added yet. The checklist below shows general advice for your machine type.</p>
+      <div class="hw-grid">
+        <div class="f wide"><label for="hw-gpu">Graphics card</label><select id="hw-gpu"></select></div>
+        <div class="f"><label for="hw-vram">Video memory (VRAM)</label><select id="hw-vram"></select></div>
+        <div class="f"><label for="hw-storage">Games installed on</label><select id="hw-storage"><option value="">Not set</option><option value="nvme">NVMe SSD</option><option value="sata">SATA SSD</option><option value="hdd">Hard drive (HDD)</option></select></div>
+        <div class="f wide"><label for="hw-cpu">Processor</label><select id="hw-cpu"></select></div>
+        <div class="f"><label for="hw-ram">RAM amount</label><select id="hw-ram"><option value="">Not set</option><option value="8">8 GB</option><option value="16">16 GB</option><option value="24">24 GB</option><option value="32">32 GB</option><option value="64">64 GB+</option></select></div>
+        <div class="f"><label for="hw-ramtype">RAM type</label><select id="hw-ramtype"><option value="">Not set</option><option value="ddr4">DDR4</option><option value="ddr5">DDR5 / LPDDR5</option></select></div>
+        <div class="f wide"><label for="hw-ramspeed">RAM speed (MT/s)</label><input type="number" id="hw-ramspeed" min="1600" max="9000" step="1" placeholder="e.g. 6000" inputmode="numeric"><small>Task Manager → Performance → Memory → Speed</small></div>
+        <div class="f"><label for="hw-res">Display resolution</label><select id="hw-res"><option value="">Not set</option><option value="1080">1080p</option><option value="1440">1440p</option><option value="uw">Ultrawide 1440p</option><option value="4k">4K (3840×2160)</option></select></div>
+        <div class="f"><label for="hw-hz">Refresh rate</label><select id="hw-hz"></select></div>
+      </div>
+      <div class="readout" id="hw-readout" hidden></div>
+    </section>
+  </div>
+
+  <div class="wrap tool" id="checklist">
+    <aside class="panel profile" aria-label="Your setup">
+      <fieldset>
+        <legend class="label">Machine</legend>
+        <div class="seg">
+          <input type="radio" name="device" id="dev-laptop" value="laptop" checked><label for="dev-laptop">Laptop<small>portable</small></label>
+          <input type="radio" name="device" id="dev-desktop" value="desktop"><label for="dev-desktop">Desktop<small>tower</small></label>
+        </div>
+      </fieldset>
+      <fieldset>
+        <legend class="label">Graphics card</legend>
+        <div class="seg">
+          <input type="radio" name="gpu" id="gpu-nvidia" value="nvidia" checked><label for="gpu-nvidia">NVIDIA<small>GeForce RTX/GTX</small></label>
+          <input type="radio" name="gpu" id="gpu-amd" value="amd"><label for="gpu-amd">AMD<small>Radeon RX</small></label>
+          <input type="radio" name="gpu" id="gpu-intel" value="intel"><label for="gpu-intel">Intel<small>Arc</small></label>
+        </div>
+      </fieldset>
+      <fieldset>
+        <legend class="label">Priority</legend>
+        <div class="seg">
+          <input type="radio" name="goal" id="goal-fps" value="fps" checked><label for="goal-fps">Max FPS<small>performance</small></label>
+          <input type="radio" name="goal" id="goal-quiet" value="quiet"><label for="goal-quiet">Cool &amp; quiet<small>thermals</small></label>
+          <input type="radio" name="goal" id="goal-battery" value="battery"><label for="goal-battery">Battery<small>unplugged</small></label>
+        </div>
+      </fieldset>
+      <label class="toggle" for="show-advanced"><input type="checkbox" id="show-advanced"> Include advanced tweaks (BIOS, undervolting)</label>
+      <div class="meter" aria-live="polite">
+        <div class="row"><span class="label">Progress</span><span class="num" id="progress-num">0 / 0</span></div>
+        <div class="bar"><i id="progress-bar"></i></div>
+      </div>
+      <p class="share">This page's address now includes your setup, so you can bookmark or share it. <span>Setup code: <code id="setup-code">laptop-nvidia-fps</code></span></p>
+      <button class="btn" id="reset" type="button">Clear ticks for this setup</button>
+    </aside>
+
+    <div class="panel" style="gap:22px">
+      <div class="list-head">
+        <div style="display:grid;gap:4px">
+          <span class="label" id="profile-label">Laptop · NVIDIA · Max FPS</span>
+          <h2 id="list-title">Your tune-up checklist</h2>
+        </div>
+        <div class="legend" aria-label="Risk key">
+          <span><i class="dot safe"></i>Safe</span>
+          <span><i class="dot moderate"></i>Moderate</span>
+          <span><i class="dot advanced"></i>Advanced</span>
+        </div>
+      </div>
+      <div id="list" style="display:grid;gap:22px"></div>
+    </div>
+  </div>
+
+  <section class="band" id="frame-budget">
+    <div class="wrap">
+      <div style="display:grid;gap:8px">
+        <span class="label">Reference</span>
+        <h2>Frame budget</h2>
+        <p class="intro">Your monitor's refresh rate sets how long each frame can take. Capping a few FPS below that keeps adaptive sync (G-SYNC / FreeSync) engaged and stops frames piling up in the queue, which cuts input lag and evens out frame pacing.</p>
+      </div>
+      <div class="calc">
+        <div style="display:grid;gap:8px">
+          <label class="label" for="hz">Monitor refresh rate</label>
+          <select id="hz"></select>
+          <p style="font-size:0.85rem;color:var(--muted)">The suggested cap uses <code>Hz − Hz²/3600</code>, close to what NVIDIA Reflex applies automatically when VRR is on. Set it in your driver panel, RTSS or the game's own limiter.</p>
+        </div>
+        <div class="calc-out">
+          <div><span class="label">Frame budget</span><span class="num" id="budget">6.94 <small>ms</small></span></div>
+          <div><span class="label">Suggested cap</span><span class="num" id="cap">138 <small>fps</small></span></div>
+          <div><span class="label">Capped frametime</span><span class="num" id="captime">7.25 <small>ms</small></span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band alt" id="games">
+    <div class="wrap">
+      <div style="display:grid;gap:8px">
+        <span class="label">Game guides</span>
+        <h2>Settings for popular games</h2>
+        <p class="intro">Start from these, then adjust one setting at a time while watching the FPS overlay. First check what limits you: if GPU usage sits below about 90% while FPS is low, you're CPU-bound, and lowering graphics settings won't help much.</p>
+      </div>
+      <div class="tabs" role="tablist" aria-label="Games" id="game-tabs"></div>
+      <div role="tabpanel" id="game-panel" style="display:grid;gap:16px"></div>
+    </div>
+  </section>
+
+  <section class="band" id="temps">
+    <div class="wrap">
+      <div style="display:grid;gap:8px">
+        <span class="label">Reference</span>
+        <h2>What temperatures are normal?</h2>
+        <p class="intro">Read these during a 15-minute gaming session with HWiNFO, not at the desktop. Laptops are designed to run hotter than desktops, and many CPUs boost until they hit a set limit, so a high reading on its own isn't a fault. Sustained throttling (clocks dropping while temps sit at the limit) is.</p>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Sensor</th><th>Comfortable</th><th>Warm, still in spec</th><th>Investigate</th><th>What to check</th></tr></thead>
+          <tbody>
+            <tr><td>CPU package (desktop)</td><td class="mono ok">&lt; 80 °C</td><td class="mono warn">80–90 °C</td><td class="mono bad">95 °C+ / throttling</td><td>Cooler mounting, paste, case airflow, PBO or PL settings</td></tr>
+            <tr><td>CPU package (laptop)</td><td class="mono ok">&lt; 85 °C</td><td class="mono warn">85–95 °C</td><td class="mono bad">Pinned at 100 °C</td><td>Blocked vents, dust, performance mode, surface it sits on</td></tr>
+            <tr><td>GPU core</td><td class="mono ok">&lt; 75 °C</td><td class="mono warn">75–85 °C</td><td class="mono bad">87 °C+</td><td>Fan curve, case intake, frame cap, undervolt</td></tr>
+            <tr><td>GPU hotspot / junction</td><td class="mono ok">&lt; 90 °C</td><td class="mono warn">90–100 °C</td><td class="mono bad">Gap to core &gt; 25 °C</td><td>Large core-to-hotspot gap can mean poor paste contact</td></tr>
+            <tr><td>NVMe SSD</td><td class="mono ok">&lt; 60 °C</td><td class="mono warn">60–70 °C</td><td class="mono bad">75 °C+</td><td>Heatsink, airflow over the M.2 slot</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section class="band alt" id="tools">
+    <div class="wrap">
+      <div style="display:grid;gap:8px">
+        <span class="label">Toolkit</span>
+        <h2>Free tools worth having</h2>
+        <p class="intro">Download these from the developers' own sites. Avoid "PC booster" and registry-cleaner apps; they rarely help games and some bundle adware.</p>
+      </div>
+      <div class="cols">
+        <div class="tool-card"><span class="label">Monitoring</span><h3>HWiNFO</h3><p>Every temperature, clock, power and throttling flag your hardware reports. Use the Sensors-only mode.</p></div>
+        <div class="tool-card"><span class="label">Overlay &amp; cap</span><h3>MSI Afterburner + RTSS</h3><p>On-screen FPS and frametime graph, GPU fan curves, undervolt curve editor and a precise frame limiter. Works on any brand of card.</p></div>
+        <div class="tool-card"><span class="label">Benchmark</span><h3>CapFrameX</h3><p>Records runs and reports average FPS, 1% and 0.1% lows so you can prove a tweak helped instead of guessing.</p></div>
+        <div class="tool-card"><span class="label">Stress test</span><h3>OCCT / 3DMark</h3><p>Checks stability after XMP/EXPO, undervolting or a new cooler. Run before you trust a change in a long session.</p></div>
+        <div class="tool-card"><span class="label">Clean install</span><h3>DDU</h3><p>Display Driver Uninstaller fully removes a GPU driver. Only needed when switching brands or chasing driver bugs.</p></div>
+        <div class="tool-card"><span class="label">Storage</span><h3>CrystalDiskInfo</h3><p>Shows SSD health and temperature. A drive near the end of its life can cause stutter and long load times.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" id="myths">
+    <div class="wrap">
+      <div style="display:grid;gap:8px">
+        <span class="label">Before you tweak</span>
+        <h2>Common advice, checked</h2>
+      </div>
+      <div class="myths">
+        <div class="myth"><span class="verdict bad">Skip it</span><div><b>Registry "FPS boost" packs and debloat scripts.</b> Gains are usually within measurement noise, and some break Windows Update, the Store or anti-cheat. If you try one, make a restore point first.</div></div>
+        <div class="myth"><span class="verdict warn">It depends</span><div><b>Turning off Memory Integrity (Core Isolation).</b> It can add a few percent in some games, but it's a real security feature. Leave it on unless you've measured a gain that matters to you.</div></div>
+        <div class="myth"><span class="verdict ok">Worth it</span><div><b>Enabling XMP or EXPO on a desktop.</b> Without it, most RAM kits run at a slow fallback speed. This is one of the biggest free gains on a new build.</div></div>
+        <div class="myth"><span class="verdict ok">Worth it</span><div><b>Plugging the monitor into the graphics card.</b> On a desktop with a dedicated GPU, a cable in the motherboard port makes games run on the integrated graphics, or not at all.</div></div>
+        <div class="myth"><span class="verdict warn">It depends</span><div><b>Disabling V-Sync everywhere.</b> With a VRR monitor, a frame cap below refresh plus driver V-Sync on is the usual low-lag, tear-free setup. Without VRR, competitive players often leave it off and accept tearing.</div></div>
+        <div class="myth"><span class="verdict bad">Skip it</span><div><b>Setting the game to "Realtime" priority in Task Manager.</b> It can starve input, audio and the driver of CPU time and cause stutter or freezes.</div></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span><b>Framerate Lab</b> · Settings paths are for Windows 11 and current driver apps; menu names shift between versions.</span>
+    <span>Changes marked Advanced can make a system unstable. Note your original values first, change one thing at a time, and test.</span>
+  </div>
+</footer>
+
+<script>
+(function () {
+  // Each item: devices, gpus, goals = where it applies ("*" = all). steps can be an array or an object keyed by gpu.
+  const ITEMS = [
+    // ---------- Essentials ----------
+    { id: "driver", group: "essentials", title: "Update your graphics driver", impact: "high", risk: "safe",
+      why: "New drivers often carry game-specific fixes and performance profiles for recent releases.",
+      devices: "*", gpus: "*", goals: "*",
+      steps: {
+        nvidia: ["Open the <b>NVIDIA app</b> (replaced GeForce Experience).", "Go to <b>Drivers</b> and install the latest Game Ready driver.", "Laptop: if the install fails, get the driver from your laptop maker's support page instead."],
+        amd: ["Open <b>AMD Software: Adrenalin Edition</b>.", "Check for updates on the Home tab and install the recommended driver.", "Laptop: some AMD laptops need the maker's driver package; check their support page if Adrenalin refuses."],
+        intel: ["Open <b>Intel Graphics Software</b> (or Arc Control on older installs).", "Install the latest driver. Arc cards gain a lot from updates, especially in older DirectX 9/11 games."]
+      } },
+    { id: "refresh", extra: (S) => S.hz > 60 ? "Your screen supports <b>" + S.hz + " Hz</b>. Make sure Windows shows " + S.hz + " Hz, not 60." : "", group: "essentials", title: "Run your display at its full refresh rate", impact: "high", risk: "safe",
+      why: "A 144 Hz or 165 Hz screen often ships set to 60 Hz. Fixing it is the single most visible change.",
+      devices: "*", gpus: "*", goals: ["fps", "quiet"],
+      steps: ["<b>Settings → System → Display → Advanced display</b>.", "Choose the highest value under <b>Choose a refresh rate</b>.", "Desktop: use DisplayPort, or HDMI 2.1 for high-refresh TVs. Old HDMI cables can cap you at 60 Hz."] },
+    { id: "monitor-port", group: "essentials", title: "Plug the monitor into the graphics card", impact: "high", risk: "safe",
+      why: "Ports on the motherboard use the CPU's integrated graphics, not your GPU.",
+      devices: ["desktop"], gpus: "*", goals: "*",
+      steps: ["Look at the back of the PC. The display cable should go into the horizontal row of ports lower down (the GPU), not the vertical cluster near USB ports.", "If you moved it, restart and check Task Manager → Performance shows load on the dedicated GPU while gaming."] },
+    { id: "power-plug", group: "essentials", title: "Game plugged in", impact: "high", risk: "safe",
+      why: "On battery, most gaming laptops cut GPU power by half or more to protect battery and runtime.",
+      devices: ["laptop"], gpus: "*", goals: ["fps", "quiet"],
+      steps: ["Use the original charger. A USB-C charger with lower wattage can cause the laptop to drain the battery under load.", "Check the charger wattage matches what the laptop shipped with."] },
+    { id: "power-mode", group: "essentials", title: "Set the Windows power mode", impact: "med", risk: "safe",
+      why: "Power mode tells Windows how hard to push the CPU and how fast to ramp up clocks.",
+      devices: "*", gpus: "*", goals: "*",
+      steps: ["<b>Settings → System → Power &amp; battery → Power mode</b>.", "Max FPS: <b>Best performance</b> when plugged in.", "Cool &amp; quiet: <b>Balanced</b>.", "Battery: <b>Best power efficiency</b> when on battery."] },
+    { id: "game-mode", group: "essentials", title: "Check Game Mode is on", impact: "low", risk: "safe",
+      why: "It deprioritises background work and stops Windows Update installing drivers mid-game.",
+      devices: "*", gpus: "*", goals: "*",
+      steps: ["<b>Settings → Gaming → Game Mode</b> → On (it's on by default, but some tools turn it off)."] },
+    { id: "startup", group: "essentials", title: "Trim startup apps", impact: "med", risk: "safe",
+      why: "Launchers, RGB suites and chat apps that start with Windows take RAM and CPU time in the background.",
+      devices: "*", gpus: "*", goals: "*",
+      steps: ["Press <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>Esc</kbd> → <b>Startup apps</b>.", "Disable anything with High impact you don't need the moment you log in.", "Keep your audio driver, GPU software and antivirus enabled."] },
+    { id: "storage", extra: (S) => S.storage === "hdd" ? "Your games are on a hard drive. Moving them to any SSD removes most load-time stutter, and a 1 TB NVMe drive is an inexpensive upgrade." : S.storage === "sata" ? "A SATA SSD is fine for nearly every game today; NVMe mainly shortens load times." : "", group: "essentials", title: "Install games on an SSD and keep it 15% free", impact: (S) => S.storage === "hdd" ? "high" : "med", risk: "safe",
+      why: "Modern games stream textures constantly. A full or spinning drive causes stutter and slow loads.",
+      devices: "*", gpus: "*", goals: ["fps"],
+      steps: ["Move the games you play most to the NVMe SSD (Steam: <b>Settings → Storage → Move</b>).", "Leave around 15% of the drive free so it can maintain its speed."] },
+
+    { id: "ram-upgrade", group: "essentials", title: "Upgrade to 16 GB of RAM or more", impact: "high", risk: "safe",
+      why: "8 GB isn't enough for most games released since 2020 alongside Windows, a browser and Discord. You'll see stutter as Windows swaps to disk.",
+      devices: "*", gpus: "*", goals: "*", when: (S) => S.ram && S.ram <= 8,
+      steps: ["Buy a <b>matched pair</b> of sticks (2×8 GB or 2×16 GB), so memory runs in dual channel.", "Laptop: look up your exact model first. Many thin laptops have RAM soldered to the board and can't be upgraded.", "Match the type (DDR4 or DDR5) and speed your system supports."] },
+    { id: "intel-microcode", group: "essentials", title: "Install the Intel 13th/14th gen stability fix", impact: "high", risk: "moderate",
+      why: "Intel found these desktop CPUs can request too much voltage, which causes crashes and can permanently degrade the chip. The fix is microcode 0x12B or newer, delivered by a BIOS update.",
+      devices: ["desktop"], gpus: "*", goals: "*", when: (S) => S.cpu && S.cpu.raptor,
+      steps: ["Open HWiNFO → your CPU → check <b>Microcode Update Revision</b>. If it's below <code>12B</code>, update.", "Download the latest BIOS for your exact motherboard from the maker's site and flash it with the board's built-in tool.", "After updating, choose the <b>Intel Default Settings</b> power profile in the BIOS if offered.", "Already getting crashes such as \"out of video memory\" during shader compilation? Intel extended the warranty on these chips; contact Intel support."] },
+    { id: "x3d-dual", group: "essentials", title: "Keep AMD's chipset driver and Game Bar up to date", impact: "high", risk: "safe",
+      why: "Only one of your CPU's two chiplets has the 3D V-Cache. During games Windows parks the other one, which depends on the chipset driver, Game Mode and Xbox Game Bar recognising the game.",
+      devices: ["desktop"], gpus: "*", goals: "*", when: (S) => S.cpu && S.cpu.dual,
+      steps: ["Install the latest <b>AMD Chipset Driver</b> from AMD's site (not the motherboard's older copy).", "Keep <b>Game Mode</b> on and leave the <b>Xbox Game Bar</b> app installed and updated.", "In the BIOS, leave <b>CPPC Preferred Cores</b> on Auto or Driver.", "If a game runs badly, check Task Manager: half the cores should sit nearly idle while it runs."] },
+    { id: "igpu", group: "essentials", title: "Set realistic targets for integrated graphics", impact: "high", risk: "safe",
+      why: "Integrated graphics share system RAM, so memory speed and dual channel matter more than any setting.",
+      devices: "*", gpus: "*", goals: "*", when: (S) => S.tier === 0,
+      steps: ["Make sure RAM runs in dual channel (two sticks, or soldered dual-channel memory). Single channel can halve integrated graphics performance.", "Play at 1080p with FSR or XeSS on Performance, or set the game to 720p–900p.", "Esports titles (CS2, Valorant, Fortnite Performance mode) run well. For heavier games, aim for a steady 30–60 FPS with a cap.", "AMD: some BIOS or vendor apps let you raise <b>UMA Frame Buffer Size</b> to 4 GB, which helps games that check VRAM."] },
+
+    // ---------- Laptop-specific ----------
+    { id: "dgpu-app", group: "machine", title: "Make the game use the dedicated GPU", impact: "high", risk: "safe",
+      why: "Laptops have two GPUs. Windows sometimes runs a game on the weak integrated one.",
+      devices: ["laptop"], gpus: "*", goals: ["fps", "quiet"],
+      steps: ["<b>Settings → System → Display → Graphics</b>.", "Find the game (or <b>Add desktop app</b> and pick its .exe), then set <b>GPU preference → High performance</b>.", "Confirm in Task Manager → Performance that GPU 1 (dedicated) is busy while you play."] },
+    { id: "mux", group: "machine", title: "Switch to dGPU-only (MUX) mode", impact: "high", risk: "safe",
+      why: "Bypassing the integrated GPU removes a copy step and usually adds 5–15% FPS on the built-in screen.",
+      devices: ["laptop"], gpus: ["nvidia", "amd"], goals: ["fps"],
+      steps: ["Open your laptop's control app: Armoury Crate (ASUS), Legion Space / Vantage (Lenovo), OMEN Gaming Hub (HP), Alienware Command Center (Dell), MSI Center (MSI), Control Center (many others).", "Find <b>GPU mode</b> / <b>Display mode</b> and choose <b>Ultimate</b>, <b>Discrete</b> or <b>dGPU</b>. Restart when asked.", "If you see <b>Advanced Optimus</b> or <b>Auto</b>, that switches for you, which also works."],
+      note: "Switch back to Hybrid/Optimus when you're on battery; dGPU-only mode drains the battery much faster." },
+    { id: "vendor-mode", extra: (S) => S.gpu && S.gpu.t > 0 ? "Laptop " + S.gpu.n + " performance depends on its power limit (TGP), which varies a lot between models. In Turbo mode, the GPU Power reading in HWiNFO should come close to the maximum your laptop maker lists." : "", group: "machine", title: "Choose the right performance profile", impact: "high", risk: "safe",
+      why: "The laptop maker's profile sets CPU/GPU power limits and the fan curve, which matters more than any Windows setting.",
+      devices: ["laptop"], gpus: "*", goals: "*",
+      steps: ["In the same control app, pick a profile:", "Max FPS: <b>Turbo</b> / <b>Performance</b> (plugged in only).", "Cool &amp; quiet: <b>Balanced</b> or <b>Silent</b>, paired with a frame cap.", "Battery: <b>Silent</b> / <b>Eco</b> / <b>Quiet</b>."] },
+    { id: "airflow-laptop", group: "machine", title: "Give the intake vents room", impact: "med", risk: "safe",
+      why: "Most gaming laptops pull air from underneath. A bed, lap or soft surface blocks it and causes throttling.",
+      devices: ["laptop"], gpus: "*", goals: ["fps", "quiet"],
+      steps: ["Game on a hard, flat surface. Lifting the back 2–3 cm with a stand lowers temps by several degrees.", "Every few months, blow dust out of the vents with short bursts of compressed air (hold the fans still)."] },
+    { id: "battery-cap", group: "machine", title: "Cap FPS and refresh rate on battery", impact: "high", risk: "safe",
+      why: "Rendering frames you can't see is the biggest drain. 60 FPS at 60 Hz can double your runtime versus uncapped.",
+      devices: ["laptop"], gpus: "*", goals: ["battery"],
+      steps: {
+        nvidia: ["NVIDIA app → <b>Graphics → Global settings → Max Frame Rate</b>, or use <b>Battery Boost</b> where your driver offers it.", "Drop the display to 60 Hz in <b>Settings → System → Display → Advanced display</b>.", "Use DLSS in Performance mode to cut GPU load further."],
+        amd: ["Adrenalin → <b>Gaming → Graphics</b> → set <b>Radeon Chill</b> with a max of 30–60 FPS.", "Drop the display to 60 Hz in <b>Settings → System → Display → Advanced display</b>.", "Use FSR in Performance mode to cut GPU load further."],
+        intel: ["Use the game's own frame limiter, or RTSS, at 30–60 FPS.", "Drop the display to 60 Hz in <b>Settings → System → Display → Advanced display</b>.", "Use XeSS in Performance mode to cut GPU load further."]
+      } },
+    { id: "hybrid-battery", group: "machine", title: "Use Hybrid / Eco GPU mode on battery", impact: "high", risk: "safe",
+      why: "Lets the dedicated GPU shut off fully when you're not gaming, saving several watts.",
+      devices: ["laptop"], gpus: "*", goals: ["battery"],
+      steps: ["In your laptop's control app, set GPU mode to <b>Hybrid</b>, <b>Optimus</b>, <b>Standard</b> or <b>Eco</b>.", "Light or older games run fine on the integrated GPU and last far longer."] },
+    { id: "charge-limit", group: "machine", title: "Set a battery charge limit if you're always plugged in", impact: "low", risk: "safe",
+      why: "Sitting at 100% while hot wears the battery. Most makers let you cap it at 60–80%.",
+      devices: ["laptop"], gpus: "*", goals: "*",
+      steps: ["Look for <b>Battery Health Charging</b> / <b>Conservation mode</b> / <b>Battery Care</b> in your control app.", "Turn it off before a trip so you get a full charge."] },
+
+    // ---------- Desktop-specific ----------
+    { id: "xmp", extra: xmpNote, group: "machine", title: "Enable XMP or EXPO for your RAM", impact: "high", risk: "moderate",
+      why: "Without it, DDR5 often runs at 4800 MT/s instead of 6000, and DDR4 at 2133 instead of 3200+. CPU-bound games feel this most.",
+      devices: ["desktop"], gpus: "*", goals: ["fps"],
+      steps: ["Check your current speed: Task Manager → Performance → Memory → <b>Speed</b>.", "Restart and enter the BIOS (usually <kbd>Del</kbd> or <kbd>F2</kbd>).", "Find <b>XMP</b> (Intel boards; ASUS may call it D.O.C.P. on older AMD boards) or <b>EXPO</b> (AMD) and pick Profile 1. Save and exit.", "First boot can take a minute while memory trains. If it won't boot, it'll usually fall back; otherwise clear CMOS."] },
+    { id: "rebar", when: (S) => !(S.gpu && /^(gtx|rtx20|rdna1)$/.test(S.gpu.g)), extra: (S) => S.gpu && /^arc/.test(S.gpu.g) ? "Your <b>" + S.gpu.n + "</b> depends on this. Without Resizable BAR, Arc cards lose a large share of their performance." : "", group: "machine", title: "Turn on Resizable BAR / Smart Access Memory", impact: "med", risk: "moderate",
+      why: "Lets the CPU access all of the GPU's VRAM at once. Required for good Intel Arc performance, and helps many games on RTX 30+ and RX 6000+.",
+      devices: ["desktop"], gpus: "*", goals: ["fps"],
+      steps: {
+        nvidia: ["In the BIOS enable <b>Above 4G Decoding</b> and <b>Re-Size BAR Support</b> (CSM must be off).", "Confirm in NVIDIA Control Panel → <b>System Information → Resizable BAR: Yes</b>."],
+        amd: ["In the BIOS enable <b>Above 4G Decoding</b> and <b>Re-Size BAR Support</b> (CSM must be off).", "Confirm in Adrenalin → <b>Performance → Tuning</b> or <b>System</b>, where <b>Smart Access Memory</b> should read Enabled."],
+        intel: ["<b>Essential for Arc.</b> In the BIOS enable <b>Above 4G Decoding</b> and <b>Re-Size BAR Support</b> (CSM must be off).", "Confirm in Intel Graphics Software that Resizable BAR is enabled. Without it, Arc can lose a large share of its performance."]
+      } },
+    { id: "case-airflow", group: "machine", title: "Sort out case airflow and fan curves", impact: "med", risk: "safe",
+      why: "Front and bottom intake, rear and top exhaust. A smooth fan curve keeps noise down until the heat actually arrives.",
+      devices: ["desktop"], gpus: "*", goals: ["fps", "quiet"],
+      steps: ["Check fan direction: the side with the frame struts faces where air exits.", "Clean dust filters every month or two.", "In the BIOS fan settings (or Fan Control, a free app), set a gentle curve below ~60 °C and ramp from there."] },
+    { id: "gpu-slot", group: "machine", title: "Check the GPU is in the top PCIe x16 slot", impact: "med", risk: "safe",
+      why: "Lower full-length slots are often wired as x4, which costs real performance on modern cards.",
+      devices: ["desktop"], gpus: "*", goals: ["fps"],
+      steps: ["Open GPU-Z and look at <b>Bus Interface</b> while a game is running. You want x16 (or x8 on cards that only have x8)."] },
+
+    // ---------- In-game ----------
+    { id: "cap-vrr", extra: (S) => S.hz ? "For your " + S.hz + " Hz screen, cap at <b>" + capFor(S.hz) + " FPS</b>." : "", group: "ingame", title: "Cap your frame rate just below refresh", impact: "high", risk: "safe",
+      why: "With G-SYNC/FreeSync this keeps you inside the sync range, cuts input lag and smooths frame pacing. See the frame budget calculator below.",
+      devices: "*", gpus: "*", goals: ["fps", "quiet"],
+      steps: {
+        nvidia: ["NVIDIA Control Panel → <b>Set up G-SYNC</b> → enable it.", "Manage 3D settings → <b>Vertical sync: On</b>, <b>Max Frame Rate</b> a few FPS below refresh (see calculator).", "Turn V-Sync <i>off</i> in-game; the driver handles it."],
+        amd: ["Adrenalin → <b>Display</b> → turn on <b>AMD FreeSync</b>.", "<b>Gaming → Graphics</b>: enable <b>Frame Rate Target Control</b> or Radeon Chill a few FPS below refresh.", "Leave in-game V-Sync off."],
+        intel: ["Make sure Adaptive Sync is enabled in Intel Graphics Software and on the monitor's own menu.", "Use the game's limiter or RTSS to cap a few FPS below refresh."]
+      },
+      note: "Cool & quiet: capping lower (e.g. 90 on a 144 Hz screen) can drop GPU power and noise sharply." },
+    { id: "latency", group: "ingame", title: "Enable the low-latency mode", impact: "med", risk: "safe",
+      why: "Keeps the CPU from running too far ahead of the GPU, so your mouse feels more direct.",
+      devices: "*", gpus: "*", goals: ["fps"],
+      steps: {
+        nvidia: ["In games that support it, set <b>NVIDIA Reflex: On + Boost</b>.", "For other games, NVIDIA Control Panel → <b>Low Latency Mode: On</b>."],
+        amd: ["Turn on <b>Radeon Anti-Lag</b> in Adrenalin → Gaming → Graphics.", "Use <b>Anti-Lag 2</b> in-game where it's offered."],
+        intel: ["Enable <b>XeLL</b> (Xe Low Latency) in games that support it, usually alongside XeSS."]
+      } },
+    { id: "upscale", extra: upscaleNote, group: "ingame", title: "Use upscaling before lowering resolution", impact: "high", risk: "safe",
+      why: "Modern upscalers render at a lower resolution and reconstruct the image, giving 30–60% more FPS for a small quality cost.",
+      devices: "*", gpus: "*", goals: "*",
+      steps: {
+        nvidia: ["Turn on <b>DLSS Super Resolution</b> at <b>Quality</b> (1440p/4K) or <b>Balanced</b>.", "Frame Generation adds smoothness but also latency; use it when your base FPS is already 50–60+.", "Always run at your screen's native resolution and let DLSS scale."],
+        amd: ["Turn on <b>FSR</b> at <b>Quality</b>. On RX 9000 cards, FSR 4 looks noticeably better than FSR 3.", "Frame Generation helps when base FPS is 50–60+.", "Avoid lowering the game resolution itself; it looks much softer than FSR."],
+        intel: ["Turn on <b>XeSS</b> at <b>Quality</b>; it runs best on Arc hardware.", "Avoid lowering the game resolution itself; it looks much softer than XeSS."]
+      } },
+    { id: "settings-heavy", extra: targetNote, group: "ingame", title: "Drop the settings that cost the most", impact: "high", risk: "safe",
+      why: "A few options eat most of the frame time. Dropping them from Ultra to High is often hard to see.",
+      devices: "*", gpus: "*", goals: "*",
+      steps: ["Lower first: <b>volumetric fog/clouds</b>, <b>shadows</b>, <b>screen-space reflections</b>, <b>ray-traced GI/reflections</b>.", "Keep: <b>textures</b> (if you have the VRAM), <b>anisotropic filtering 16x</b>.", "If VRAM use is over your card's limit (watch in the overlay), drop textures one step to fix stutter."] },
+    { id: "vram", group: "ingame", title: "Keep textures within your VRAM", impact: "high", risk: "safe",
+      why: "When a game needs more video memory than the card has, it borrows system RAM and you get sudden stutter, even at high average FPS.",
+      devices: "*", gpus: "*", goals: "*", when: (S) => S.vram && S.vram <= 8 && S.tier > 0,
+      steps: ["Show <b>GPU memory usage</b> in the Afterburner/RTSS overlay or the game's own performance overlay.", "If it sits within ~0.5 GB of your card's limit, drop <b>Texture Quality</b> one step. That usually fixes the stutter with little visible change.", "Ray tracing and frame generation both use extra VRAM; turn them off first on cards with 8 GB or less."] },
+    { id: "overlays", group: "ingame", title: "Turn off overlays and background capture you don't use", impact: "low", risk: "safe",
+      why: "Each overlay hooks into the game. Instant replay recording costs a few percent continuously.",
+      devices: "*", gpus: "*", goals: "*",
+      steps: ["Windows: <b>Settings → Gaming → Captures → Record what happened</b> off.", "Disable unused overlays in Discord, Steam and your GPU software.", "Keep one overlay for FPS monitoring, not three."] },
+
+    // ---------- Advanced ----------
+    { id: "gpu-undervolt", extra: (S) => S.tier >= 4 ? "High-end cards like yours often drop 20% or more in power for a 0–3% performance change." : "", group: "advanced", title: "Undervolt the graphics card", impact: "high", risk: "advanced",
+      why: "Most GPUs run more voltage than they need. An undervolt keeps the same clocks with 10–25% less power, heat and noise.",
+      devices: "*", gpus: "*", goals: ["fps", "quiet"],
+      steps: {
+        nvidia: ["MSI Afterburner → press <kbd>Ctrl</kbd>+<kbd>F</kbd> to open the curve editor.", "Pick a point (e.g. 900 mV) and raise it to the clock you normally boost to; flatten everything to the right.", "Apply and test in a demanding game for 30 minutes. Crashes mean raise the voltage a step."],
+        amd: ["Adrenalin → <b>Performance → Tuning → Custom</b> → GPU Tuning → <b>Voltage offset</b> (or max voltage).", "Lower in small steps (e.g. −25 mV), testing between each.", "Crashes or driver timeouts mean you went too far; go back a step."],
+        intel: ["Intel Graphics Software → Performance → <b>Voltage offset</b> / tuning sliders.", "Lower in small steps and test between each. Revert if games crash."]
+      },
+      note: "Laptops: some models lock the GPU curve. Afterburner still works on many, but watch for the laptop's own control app overriding it." },
+    { id: "pbo", extra: (S) => S.cpu && S.cpu.x3d ? "Your X3D CPU: a negative Curve Optimizer helps, but raising PBO power limits gains little. Keeping it cool matters more, as it boosts higher at lower temperatures." : "", group: "advanced", title: "Tune CPU boost (Ryzen Curve Optimizer / Intel limits)", impact: "med", risk: "advanced",
+      why: "A negative Curve Optimizer offset lets Ryzen CPUs boost higher at lower temps. On recent Intel CPUs, making sure the board uses Intel's default power profile improves stability.",
+      devices: ["desktop"], gpus: "*", goals: ["fps", "quiet"],
+      steps: ["Update the BIOS first (see next item).", "Ryzen: BIOS → <b>Precision Boost Overdrive → Curve Optimizer → All cores, Negative, 10–20</b>. Stress-test with OCCT.", "Intel 13th/14th gen: choose the <b>Intel Default Settings</b> profile in BIOS for stability. Leave it there unless you know why you'd change it."] },
+    { id: "bios", group: "advanced", title: "Update the BIOS", impact: "med", risk: "advanced",
+      why: "Updates fix memory compatibility, boost behaviour and CPU microcode issues. A failed flash can brick the board, so do it carefully.",
+      devices: ["desktop", "laptop"], gpus: "*", goals: ["fps"],
+      steps: ["Download only from your motherboard or laptop maker's support page for your exact model.", "Laptop: plug in and keep it plugged in. Desktop: don't flash during a storm or with an unstable power supply.", "Use the board's built-in flash tool (EZ Flash, Q-Flash, M-Flash) from a USB stick.", "Your BIOS settings (XMP, fan curves) reset afterwards; re-enable them."] }
+  ];
+
+  const GROUPS = {
+    essentials: { name: "Essentials", note: "Do these first" },
+    machine: { name: "For your machine", note: "" },
+    ingame: { name: "In-game & driver", note: "Per game" },
+    advanced: { name: "Advanced", note: "Back up settings first" }
+  };
+  const IMPACT = { high: 0, med: 1, low: 2 };
+  const NAMES = { laptop: "Laptop", desktop: "Desktop", nvidia: "NVIDIA", amd: "AMD", intel: "Intel Arc", fps: "Max FPS", quiet: "Cool & quiet", battery: "Battery" };
+
+  const store = {
+    get(k, d) { try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch (e) { return d; } },
+    set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
+  };
+
+  const $ = (s) => document.querySelector(s);
+  const listEl = $("#list");
+  let done = store.get("fl-done", {});
+
+  const pick = (n) => document.querySelector('input[name="' + n + '"]:checked').value;
+  const applies = (field, v) => field === "*" || field.includes(v);
+  const keyFor = (p) => p.device + "|" + p.gpu + "|" + p.goal;
+
+  function profile() {
+    return { device: pick("device"), gpu: pick("gpu"), goal: pick("goal"), adv: $("#show-advanced").checked };
+  }
+
+  function syncBatteryOption() {
+    const desktop = pick("device") === "desktop";
+    const bat = $("#goal-battery");
+    bat.disabled = desktop;
+    if (desktop && bat.checked) $("#goal-fps").checked = true;
+  }
+
+  function render() {
+    syncBatteryOption();
+    const p = profile();
+    store.set("fl-profile", p);
+    if (typeof writeHash === "function") writeHash(p);
+    const key = keyFor(p);
+    const ticks = done[key] || {};
+
+    const S = getSpec();
+    const items = ITEMS.filter((it) =>
+      applies(it.devices, p.device) && applies(it.gpus, p.gpu) && applies(it.goals, p.goal) &&
+      (p.adv || it.group !== "advanced") && (!it.when || it.when(S))
+    );
+    const impOf = (it) => typeof it.impact === "function" ? it.impact(S) : it.impact;
+
+    $("#profile-label").textContent = (S.gpu ? S.gpu.n + (p.device === "laptop" && S.gpu.t > 0 ? " Laptop" : "") : NAMES[p.device] + " · " + NAMES[p.gpu]) + " · " + NAMES[p.goal];
+    $("#list-title").textContent = items.length + " changes for your setup";
+
+    listEl.innerHTML = "";
+    Object.keys(GROUPS).forEach((g) => {
+      const groupItems = items.filter((i) => i.group === g).sort((a, b) => IMPACT[impOf(a)] - IMPACT[impOf(b)]);
+      if (!groupItems.length) return;
+      const sec = document.createElement("div");
+      sec.className = "group";
+      const gName = g === "machine" ? "For your " + p.device : GROUPS[g].name;
+      sec.innerHTML = '<h3>' + gName + (GROUPS[g].note ? ' <span class="label">' + GROUPS[g].note + '</span>' : '') + '</h3>';
+      groupItems.forEach((it) => {
+        const other = p.device === "laptop" ? "Desktop:" : "Laptop:";
+        const steps = (Array.isArray(it.steps) ? it.steps : it.steps[p.gpu]).filter((st) => !st.startsWith(other));
+        let ex;
+        const d = document.createElement("details");
+        d.className = "item " + it.risk + (ticks[it.id] ? " done" : "");
+        const cbId = "cb-" + it.id;
+        d.innerHTML =
+          '<summary>' +
+            '<input type="checkbox" id="' + cbId + '" aria-label="Mark done: ' + it.title.replace(/"/g, "&quot;") + '"' + (ticks[it.id] ? " checked" : "") + '>' +
+            '<span style="display:grid;gap:2px;min-width:0"><span class="t">' + it.title + '</span><span class="why">' + it.why + '</span></span>' +
+            '<span class="chips">' + (it.when && it.id !== "rebar" ? '<span class="chip mine">Your hardware</span>' : '') + '<span class="chip ' + (impOf(it) === "high" ? "high" : "") + '">' + (impOf(it) === "med" ? "Medium" : impOf(it)) + ' impact</span><span class="chip">' + it.risk + '</span></span>' +
+          '</summary>' +
+          '<div class="body"><ol>' + steps.map((s) => "<li>" + s + "</li>").join("") + '</ol>' +
+            ((ex = it.extra ? it.extra(S) : "") ? '<p class="mine-note"><b>Your hardware:</b> ' + ex + '</p>' : '') +
+            (it.note ? '<p class="note">' + it.note + '</p>' : '') +
+          '</div>';
+        const cb = d.querySelector("input");
+        cb.addEventListener("click", (e) => e.stopPropagation());
+        cb.addEventListener("change", () => {
+          done[key] = done[key] || {};
+          if (cb.checked) done[key][it.id] = true; else delete done[key][it.id];
+          store.set("fl-done", done);
+          d.classList.toggle("done", cb.checked);
+          updateProgress(items, key);
+        });
+        sec.appendChild(d);
+      });
+      listEl.appendChild(sec);
+    });
+    // open the first unfinished item so the page shows real steps at rest
+    const first = listEl.querySelector("details.item:not(.done)");
+    if (first) first.open = true;
+    updateProgress(items, key);
+  }
+
+  function updateProgress(items, key) {
+    const ticks = done[key] || {};
+    const n = items.filter((i) => ticks[i.id]).length;
+    $("#progress-num").textContent = n + " / " + items.length;
+    $("#progress-bar").style.width = (items.length ? (n / items.length) * 100 : 0) + "%";
+  }
+
+
+  // ---------- hardware specs ----------
+  // t: performance tier (0 integrated … 5 enthusiast), v: desktop VRAM, lv: typical laptop VRAM
+  const GPUS = [
+    ["NVIDIA GeForce", [
+      ["gtx1650","GTX 1650","gtx",1,4],["gtx1660","GTX 1660 / 1660 Super / 1660 Ti","gtx",1,6],
+      ["rtx2060","RTX 2060","rtx20",2,6],["rtx2070","RTX 2070 / 2070 Super","rtx20",2,8],["rtx2080","RTX 2080 / 2080 Super / 2080 Ti","rtx20",3,8],
+      ["rtx3050","RTX 3050","rtx30",1,8,4],["rtx3060","RTX 3060","rtx30",2,12,6],["rtx3060ti","RTX 3060 Ti","rtx30",3,8],["rtx3070","RTX 3070 / 3070 Ti","rtx30",3,8],["rtx3080","RTX 3080 / 3080 Ti","rtx30",4,10,8],["rtx3090","RTX 3090 / 3090 Ti","rtx30",4,24],
+      ["rtx4050","RTX 4050 (laptop)","rtx40",2,6,6],["rtx4060","RTX 4060","rtx40",2,8],["rtx4060ti","RTX 4060 Ti","rtx40",3,8],["rtx4070","RTX 4070","rtx40",3,12,8],["rtx4070s","RTX 4070 Super / 4070 Ti","rtx40",4,12],["rtx4070tis","RTX 4070 Ti Super","rtx40",4,16],["rtx4080","RTX 4080 / 4080 Super","rtx40",5,16,12],["rtx4090","RTX 4090","rtx40",5,24,16],
+      ["rtx5050","RTX 5050","rtx50",2,8],["rtx5060","RTX 5060","rtx50",2,8],["rtx5060ti","RTX 5060 Ti","rtx50",3,16,8],["rtx5070","RTX 5070","rtx50",4,12,8],["rtx5070ti","RTX 5070 Ti","rtx50",4,16,12],["rtx5080","RTX 5080","rtx50",5,16,16],["rtx5090","RTX 5090","rtx50",5,32,24]
+    ]],
+    ["AMD Radeon", [
+      ["rx5700","RX 5600 XT / 5700 / 5700 XT","rdna1",2,8],
+      ["rx6600","RX 6600 / 6600 XT / 6650 XT","rdna2",2,8],["rx6700","RX 6700 XT / 6750 XT","rdna2",3,12],["rx6800","RX 6800 / 6800 XT","rdna2",4,16],["rx6900","RX 6900 XT / 6950 XT","rdna2",4,16],
+      ["rx7600m","RX 7600M / 7600S (laptop)","rdna3",2,8,8],["rx7600","RX 7600 / 7600 XT","rdna3",2,8],["rx7700","RX 7700 XT","rdna3",3,12],["rx7800","RX 7800 XT / 7900 GRE","rdna3",4,16],["rx7900xt","RX 7900 XT","rdna3",4,20],["rx7900xtx","RX 7900 XTX","rdna3",5,24],
+      ["rx9060","RX 9060 XT","rdna4",3,16],["rx9070","RX 9070 / 9070 XT","rdna4",4,16]
+    ]],
+    ["Intel Arc", [
+      ["arca380","Arc A380","arcA",1,6],["arca750","Arc A750 / A770","arcA",2,8],["arcb580","Arc B570 / B580","arcB",2,12]
+    ]],
+    ["Integrated graphics", [
+      ["igpu-amd","AMD Radeon 680M / 780M / 880M / 890M","igpu-amd",0,0],["igpu-intel","Intel Iris Xe / Arc integrated","igpu-intel",0,0]
+    ]]
+  ];
+  const GPU_BY_ID = {};
+  GPUS.forEach(([grp, list]) => list.forEach(([id, n, g, t, v, lv]) => {
+    GPU_BY_ID[id] = { id, n, g, t, v, lv: lv || v, brand: /^(rtx|gtx)/.test(g) ? "nvidia" : /^(rdna|igpu-amd)/.test(g) ? "amd" : "intel" };
+  }));
+  const CPUS = [
+    ["Desktop", [
+      ["i-old","Intel Core 10th / 11th gen",{v:"intel",p:"desktop",t:1}],["i-12","Intel Core 12th gen",{v:"intel",p:"desktop",t:2}],
+      ["i-rpl","Intel Core 13th / 14th gen",{v:"intel",p:"desktop",t:3,raptor:true}],["i-arl","Intel Core Ultra 200S",{v:"intel",p:"desktop",t:3}],
+      ["a-old","AMD Ryzen 1000–3000",{v:"amd",p:"desktop",t:1}],["a-5000","AMD Ryzen 5000",{v:"amd",p:"desktop",t:2}],
+      ["a-5x3d","AMD Ryzen 7 5800X3D / 5700X3D",{v:"amd",p:"desktop",t:3,x3d:true}],["a-7000","AMD Ryzen 7000 / 9000 (non-X3D)",{v:"amd",p:"desktop",t:3,am5:true}],
+      ["a-x3d","AMD Ryzen 7 7800X3D / 9800X3D",{v:"amd",p:"desktop",t:3,x3d:true,am5:true}],["a-x3d2","AMD Ryzen 9 7900X3D / 7950X3D / 9900X3D / 9950X3D",{v:"amd",p:"desktop",t:3,x3d:true,dual:true,am5:true}]
+    ]],
+    ["Laptop", [
+      ["il-old","Intel Core 10th–12th gen (laptop)",{v:"intel",p:"laptop",t:2}],["il-new","Intel Core 13th / 14th gen H / HX (laptop)",{v:"intel",p:"laptop",t:3}],
+      ["il-ultra","Intel Core Ultra (laptop)",{v:"intel",p:"laptop",t:3}],["al-mid","AMD Ryzen 5000–8000 H / HS (laptop)",{v:"amd",p:"laptop",t:2}],
+      ["al-hx","AMD Ryzen HX / AI 300 (laptop)",{v:"amd",p:"laptop",t:3}]
+    ]]
+  ];
+  const CPU_BY_ID = {};
+  CPUS.forEach(([grp, list]) => list.forEach(([id, n, f]) => { CPU_BY_ID[id] = Object.assign({ id, n }, f); }));
+  const HZ = [60, 75, 100, 120, 144, 165, 170, 180, 240, 300, 360, 480];
+  const TIERS = [
+    ["Integrated", "720p–1080p low settings; esports titles run well"],
+    ["Entry level", "1080p medium–low, 60 FPS in new games"],
+    ["Mainstream", "1080p high, 60–100+ FPS"],
+    ["Upper mid-range", "1440p high, or 1080p at high refresh"],
+    ["High end", "1440p at high refresh, or 4K with upscaling"],
+    ["Enthusiast", "4K high refresh, ray tracing on"]
+  ];
+
+  const val = (id) => document.getElementById(id).value;
+  function fillSelect(el, groups, placeholder) {
+    el.innerHTML = '<option value="">' + placeholder + '</option>' + groups.map(([g, list]) =>
+      '<optgroup label="' + g + '">' + list.map((x) => '<option value="' + x[0] + '">' + x[1] + '</option>').join("") + '</optgroup>').join("");
+  }
+  fillSelect($("#hw-gpu"), GPUS, "Not set");
+  fillSelect($("#hw-cpu"), CPUS, "Not set");
+  $("#hw-vram").innerHTML = '<option value="">Not set</option><option value="0">Shared (integrated)</option>' + [4, 6, 8, 10, 12, 16, 20, 24, 32].map((v) => '<option value="' + v + '">' + v + ' GB</option>').join("");
+  $("#hw-hz").innerHTML = '<option value="">Not set</option>' + HZ.map((h) => '<option value="' + h + '">' + h + ' Hz</option>').join("");
+  $("#hz").innerHTML = HZ.map((h) => '<option value="' + h + '"' + (h === 144 ? " selected" : "") + '>' + h + ' Hz</option>').join("");
+
+  const HW_FIELDS = ["hw-gpu", "hw-vram", "hw-cpu", "hw-ram", "hw-ramtype", "hw-ramspeed", "hw-res", "hw-hz", "hw-storage"];
+
+  function getSpec() {
+    const gpu = GPU_BY_ID[val("hw-gpu")] || null, cpu = CPU_BY_ID[val("hw-cpu")] || null;
+    const laptop = pick("device") === "laptop";
+    const vramRaw = val("hw-vram");
+    return {
+      gpu, cpu, laptop,
+      vram: vramRaw === "" ? null : Number(vramRaw),
+      ram: Number(val("hw-ram")) || null, ramType: val("hw-ramtype") || null, ramSpeed: Number(val("hw-ramspeed")) || null,
+      res: val("hw-res") || null, hz: Number(val("hw-hz")) || null, storage: val("hw-storage") || null,
+      tier: gpu ? (laptop && gpu.t >= 3 ? gpu.t - 1 : gpu.t) : null
+    };
+  }
+  const mine = (t) => ({ t });
+  const capFor = (hz) => Math.floor(hz - (hz * hz) / 3600);
+  const isDlss = (g) => /^rtx/.test(g.g);
+  const upName = (g) => isDlss(g) ? "DLSS" : /^arc|igpu-intel/.test(g.g) ? "XeSS" : "FSR";
+  function upMode(S) {
+    if (S.tier === 0) return "Performance";
+    if (S.res === "4k") return S.tier >= 5 ? "Quality" : "Performance";
+    if (S.res === "1440" || S.res === "uw") return S.tier >= 4 ? "Quality" : "Balanced";
+    return S.tier != null && S.tier <= 1 ? "Balanced" : "Quality";
+  }
+  function rtAdvice(S) {
+    if (!S.gpu) return "Only on RTX 4070-class and up";
+    const g = S.gpu.g;
+    if (/^rtx(40|50)$/.test(g) && S.tier >= 4) return mine("Path tracing (RT Overdrive) + DLSS + Frame Gen");
+    if ((isDlss(S.gpu) && S.tier >= 3) || (g === "rdna4" && S.tier >= 4)) return mine("Ray tracing: Medium preset");
+    return mine("Off");
+  }
+  function xmpNote(S) {
+    if (!S.ramSpeed || !S.ramType) return S.cpu && S.cpu.am5 ? "On Ryzen 7000/9000, 6000 MT/s is the usual sweet spot for DDR5." : "";
+    const base = S.ramType === "ddr5" ? 4800 : 2666;
+    if (S.ramSpeed <= base) return "Your RAM runs at <b>" + S.ramSpeed + " MT/s</b>, the default fallback speed. Most " + (S.ramType === "ddr5" ? "DDR5 kits are rated 5600–6400" : "DDR4 kits are rated 3200–3600") + ", so XMP/EXPO is probably off. This is likely your biggest free gain.";
+    return "Your RAM already runs at <b>" + S.ramSpeed + " MT/s</b>, so XMP/EXPO looks like it's on. You can tick this off.";
+  }
+  function upscaleNote(S) {
+    if (!S.gpu) return "";
+    const g = S.gpu.g, mode = upMode(S), res = { "1080": "1080p", "1440": "1440p", uw: "ultrawide 1440p", "4k": "4K" }[S.res];
+    const head = "Start with <b>" + upName(S.gpu) + " " + mode + "</b>" + (res ? " at " + res : "") + ". ";
+    const feat = {
+      gtx: "GTX cards don't support DLSS. Use FSR or XeSS, which run on any GPU.",
+      rtx20: "You have DLSS Super Resolution but not DLSS Frame Generation (RTX 40 and newer). Some games let you pair DLSS with FSR Frame Generation.",
+      rtx30: "You have DLSS Super Resolution but not DLSS Frame Generation (RTX 40 and newer). Some games let you pair DLSS with FSR Frame Generation.",
+      rtx40: "Your card also supports DLSS Frame Generation.",
+      rtx50: "Your card also supports DLSS Multi Frame Generation (up to 4x), best on 165 Hz+ screens with a base of 60+ FPS.",
+      rdna1: "Use FSR in games. Your card doesn't support AMD Fluid Motion Frames.",
+      rdna2: "Use FSR in games, and turn on AMD Fluid Motion Frames 2 in Adrenalin for games without built-in frame generation.",
+      rdna3: "Use FSR in games, and turn on AMD Fluid Motion Frames 2 in Adrenalin for games without built-in frame generation.",
+      rdna4: "Your card supports FSR 4, the machine-learning upscaler, which looks clearly better than FSR 3. Adrenalin can upgrade FSR 3.1 games to FSR 4.",
+      arcA: "XeSS runs its best path on Arc's XMX units, and looks better than FSR on your card.",
+      arcB: "XeSS runs its best path on Arc's XMX units. XeSS Frame Generation is available in supported games.",
+      "igpu-amd": "Integrated graphics: use Performance mode, or lower the game resolution to 720p–900p.",
+      "igpu-intel": "Integrated graphics: use Performance mode, or lower the game resolution to 720p–900p."
+    }[g] || "";
+    return head + feat;
+  }
+  function targetNote(S) {
+    if (S.tier == null) return "";
+    let t = "Your " + S.gpu.n + (S.laptop && S.tier > 0 ? " (laptop)" : "") + " is <b>" + TIERS[S.tier][0].toLowerCase() + "</b>: aim for " + TIERS[S.tier][1] + ".";
+    if (S.res === "4k" && S.tier <= 3) t += " On a 4K screen, rely on upscaling in Performance mode rather than lowering the resolution.";
+    if ((S.res === "1440" || S.res === "uw") && S.tier <= 1) t += " At 1440p, expect to use upscaling in every new game.";
+    return t;
+  }
+
+  function readout() {
+    const S = getSpec(), cells = [];
+    if (S.gpu) cells.push(["Graphics class", TIERS[S.tier][0], "Aim for " + TIERS[S.tier][1]]);
+    if (S.gpu) cells.push(["Upscaling", upName(S.gpu) + " " + upMode(S), /^rtx50/.test(S.gpu.g) ? "+ Multi Frame Generation" : /^rtx40/.test(S.gpu.g) ? "+ DLSS Frame Generation" : S.gpu.g === "rdna4" ? "FSR 4 supported" : /^rtx(20|30)$/.test(S.gpu.g) ? "No DLSS Frame Generation" : "FSR / XeSS frame gen in supported games"]);
+    if (S.hz) cells.push(["Frame cap", capFor(S.hz) + " FPS", "For your " + S.hz + " Hz screen with VRR"]);
+    if (S.ram) cells.push(["Memory", S.ram + " GB" + (S.ramSpeed ? " · " + S.ramSpeed + " MT/s" : ""), S.ram <= 8 ? '<span class="warn-text">Below what new games need</span>' : (S.ramSpeed && S.ramType && S.ramSpeed <= (S.ramType === "ddr5" ? 4800 : 2666) && !S.laptop) ? '<span class="warn-text">Running at default speed</span>' : "Enough for modern games"]);
+    if (S.cpu) cells.push(["Processor", S.cpu.n.replace(/ \(laptop\)$/, ""), S.cpu.raptor ? '<span class="warn-text">Check the stability BIOS update</span>' : S.cpu.dual ? "Keep chipset driver current" : S.cpu.x3d ? "3D V-Cache: excellent for games" : "Covered in your checklist"]);
+    const el = $("#hw-readout");
+    el.hidden = !cells.length;
+    el.innerHTML = cells.map((c) => '<div><span class="label">' + c[0] + '</span><b>' + c[1] + '</b><span>' + c[2] + '</span></div>').join("");
+    if (!cells.length) $("#hw-status").textContent = "No specs added yet. The checklist below shows general advice for your machine type.";
+    else if (!$("#hw-status").dataset.detected) $("#hw-status").innerHTML = "Specs saved in this browser. Items marked <b>Your hardware</b> below are based on them.";
+  }
+
+  function saveHw() { const o = {}; HW_FIELDS.forEach((f) => (o[f] = val(f))); store.set("fl-hw", o); }
+  function refreshAll() {
+    saveHw(); readout(); render();
+    const sel = tabsEl && tabsEl.querySelector('[aria-selected="true"]');
+    if (sel) showGame(sel.dataset.id);
+    if (val("hw-hz")) { $("#hz").value = val("hw-hz"); calc(); }
+  }
+
+  // GPU model → brand radio + VRAM default
+  $("#hw-gpu").addEventListener("change", () => {
+    const g = GPU_BY_ID[val("hw-gpu")];
+    if (g) {
+      document.getElementById("gpu-" + g.brand).checked = true;
+      $("#hw-vram").value = String(pick("device") === "laptop" ? g.lv : g.v);
+      if (/laptop\)$/.test(g.n)) $("#dev-laptop").checked = true;
+    }
+    refreshAll();
+  });
+  // CPU platform → machine radio
+  $("#hw-cpu").addEventListener("change", () => {
+    const c = CPU_BY_ID[val("hw-cpu")];
+    if (c) document.getElementById("dev-" + c.p).checked = true;
+    refreshAll();
+  });
+  ["hw-vram", "hw-ram", "hw-ramtype", "hw-res", "hw-hz", "hw-storage"].forEach((id) => document.getElementById(id).addEventListener("change", refreshAll));
+  $("#hw-ramspeed").addEventListener("change", () => {
+    const n = Number(val("hw-ramspeed"));
+    if (n && !val("hw-ramtype")) $("#hw-ramtype").value = n >= 4400 ? "ddr5" : "ddr4";
+    refreshAll();
+  });
+  $("#hz").addEventListener("change", () => { $("#hw-hz").value = $("#hz").value; saveHw(); readout(); render(); });
+  // a brand radio that disagrees with the chosen model clears the model
+  document.querySelectorAll('input[name="gpu"]').forEach((r) => r.addEventListener("change", () => {
+    const g = GPU_BY_ID[val("hw-gpu")];
+    if (g && g.brand !== pick("gpu")) { $("#hw-gpu").value = ""; $("#hw-vram").value = ""; saveHw(); readout(); }
+  }));
+  $("#hw-clear").addEventListener("click", () => {
+    HW_FIELDS.forEach((f) => (document.getElementById(f).value = ""));
+    delete $("#hw-status").dataset.detected;
+    refreshAll();
+  });
+
+  // ---------- detection ----------
+  function matchGpu(raw) {
+    const s = raw.toUpperCase();
+    let m;
+    if ((m = s.match(/RTX\s*(\d{4})\s*(TI\s*SUPER|TI|SUPER)?/))) {
+      const n = m[1], suf = (m[2] || "").replace(/\s+/g, "");
+      const map = { "2060":"rtx2060","2070":"rtx2070","2080":"rtx2080","3050":"rtx3050","3070":"rtx3070","3080":"rtx3080","3090":"rtx3090","4050":"rtx4050","4080":"rtx4080","4090":"rtx4090","5050":"rtx5050","5080":"rtx5080","5090":"rtx5090" };
+      if (n === "3060") return suf === "TI" ? "rtx3060ti" : "rtx3060";
+      if (n === "4060") return suf === "TI" ? "rtx4060ti" : "rtx4060";
+      if (n === "4070") return suf === "TISUPER" ? "rtx4070tis" : suf ? "rtx4070s" : "rtx4070";
+      if (n === "5060") return suf === "TI" ? "rtx5060ti" : "rtx5060";
+      if (n === "5070") return suf === "TI" ? "rtx5070ti" : "rtx5070";
+      return map[n] || null;
+    }
+    if ((m = s.match(/GTX\s*(16\d\d)/))) return m[1] === "1650" ? "gtx1650" : "gtx1660";
+    if ((m = s.match(/RX\s*(\d{4})\s*(XTX|XT|GRE|M|S)?/))) {
+      const n = m[1], suf = m[2] || "";
+      if (/^5[67]/.test(n)) return "rx5700";
+      if (/^66/.test(n)) return "rx6600";
+      if (/^67/.test(n)) return "rx6700";
+      if (n === "6800") return "rx6800";
+      if (/^69/.test(n)) return "rx6900";
+      if (n === "7600") return suf === "M" || suf === "S" ? "rx7600m" : "rx7600";
+      if (n === "7700") return "rx7700";
+      if (n === "7800" || (n === "7900" && suf === "GRE")) return "rx7800";
+      if (n === "7900") return suf === "XTX" ? "rx7900xtx" : "rx7900xt";
+      if (n === "9060") return "rx9060";
+      if (n === "9070") return "rx9070";
+      return null;
+    }
+    if ((m = s.match(/ARC.*?\b([AB])(\d{3})\b/))) return m[1] === "B" ? "arcb580" : m[2] === "380" ? "arca380" : "arca750";
+    if (/RADEON.*(GRAPHICS|\d{3}M)|VEGA/.test(s)) return "igpu-amd";
+    if (/IRIS|UHD|INTEL.*ARC.*GRAPHICS|INTEL.*GRAPHICS/.test(s)) return "igpu-intel";
+    return null;
+  }
+  function measureHz() {
+    return new Promise((resolve) => {
+      const times = [];
+      function tick(t) { times.push(t); if (times.length < 70) requestAnimationFrame(tick); else {
+        const d = []; for (let i = 11; i < times.length; i++) d.push(times[i] - times[i - 1]);
+        d.sort((a, b) => a - b);
+        const hz = 1000 / d[Math.floor(d.length / 2)];
+        resolve(HZ.reduce((a, b) => Math.abs(b - hz) < Math.abs(a - hz) ? b : a));
+      } }
+      requestAnimationFrame(tick);
+      setTimeout(() => resolve(null), 3000);
+    });
+  }
+  $("#hw-detect").addEventListener("click", async () => {
+    const btn = $("#hw-detect"); btn.disabled = true; btn.textContent = "Detecting…";
+    const found = [], missed = [];
+    let renderer = "";
+    try {
+      const gl = document.createElement("canvas").getContext("webgl");
+      const ext = gl && gl.getExtension("WEBGL_debug_renderer_info");
+      renderer = gl ? String(gl.getParameter(ext ? ext.UNMASKED_RENDERER_WEBGL : gl.RENDERER)) : "";
+    } catch (e) {}
+    const id = renderer ? matchGpu(renderer) : null;
+    if (id) {
+      if (/LAPTOP|MOBILE|MAX-Q/i.test(renderer) || id === "rx7600m" || id === "rtx4050") $("#dev-laptop").checked = true;
+      $("#hw-gpu").value = id; $("#hw-gpu").dispatchEvent(new Event("change"));
+      const clean = renderer.replace(/^ANGLE \((.*)\)$/, "$1").split(",").slice(-2, -1)[0] || renderer;
+      found.push("<b>" + clean.replace(/\(0x[0-9a-f]+\)|Direct3D.*|vs_.*$/gi, "").trim() + "</b>");
+      if (GPU_BY_ID[id].t === 0) missed.push("If your laptop also has a dedicated GPU, the browser may only see the integrated one. Pick the dedicated card from the list");
+    } else {
+      missed.push("Your browser hid the graphics card name" + (renderer ? " (it reported \"" + renderer.slice(0, 60) + "\")" : "") + ". Pick it from the list");
+    }
+    const w = Math.round(screen.width * (window.devicePixelRatio || 1)), h = Math.round(screen.height * (window.devicePixelRatio || 1));
+    const W = Math.max(w, h), H = Math.min(w, h);
+    const res = W >= 3800 ? "4k" : (W / H > 2.1 && H >= 1400) ? "uw" : H >= 1400 ? "1440" : "1080";
+    $("#hw-res").value = res; found.push(W + "×" + H + " display");
+    const hz = await measureHz();
+    if (hz && (!val("hw-hz") || hz > Number(val("hw-hz")))) $("#hw-hz").value = String(hz);
+    if (hz) found.push("~" + hz + " Hz");
+    btn.disabled = false; btn.textContent = "Detect again";
+    refreshAll();
+    $("#hw-status").dataset.detected = "1";
+    $("#hw-status").innerHTML = "Found " + found.join(", ") + ". " + (missed.length ? missed.join(". ") + ". " : "") +
+      "The browser can't see your CPU, RAM or storage, so add those below. Refresh rate is measured from this browser window and may read low if your display or battery saver limits it.";
+  });
+
+  // restore saved specs
+  const savedHw = store.get("fl-hw", null);
+  if (savedHw) HW_FIELDS.forEach((f) => { if (savedHw[f] != null) document.getElementById(f).value = savedHw[f]; });
+  if (val("hw-hz")) $("#hz").value = val("hw-hz");
+
+  // restore profile
+  const saved = store.get("fl-profile", null);
+  if (saved) {
+    ["device", "gpu", "goal"].forEach((n) => { const el = document.getElementById(({device:"dev-",gpu:"gpu-",goal:"goal-"})[n] + saved[n]); if (el) el.checked = true; });
+    $("#show-advanced").checked = !!saved.adv;
+  }
+
+  document.querySelectorAll('.profile input').forEach((el) => el.addEventListener("change", render));
+  $("#reset").addEventListener("click", () => { delete done[keyFor(profile())]; store.set("fl-done", done); render(); });
+
+
+  // ---------- game guides ----------
+  const GAMES = [
+    { id: "cs2", name: "Counter-Strike 2", bound: "CPU",
+      summary: "Competitive shooter where high, stable FPS and visibility matter more than looks. Most players run low detail with a few exceptions that help spotting.",
+      rows: [
+        ["Boost Player Contrast", "Enabled", "Makes player models stand out from the background."],
+        ["Wait for Vertical Sync", "Disabled", "Use a driver-level cap with VRR instead (see Frame budget)."],
+        ["Multisampling Anti-Aliasing", (S) => S.tier === 0 ? mine("None or 2x MSAA") : "4x MSAA", "Cheap in CS2 and removes shimmer on edges at range."],
+        ["Shader / Particle Detail", "Low", "Smoke and effects are clearer and cheaper on Low."],
+        ["Texture Filtering", "Anisotropic 16x", "Almost free on any modern GPU."],
+        ["Ambient Occlusion", "Disabled", "Costs FPS and darkens corners where players hide."],
+        ["FidelityFX Super Resolution", (S) => S.tier != null && S.tier <= 1 ? mine("Balanced") : "Disabled (Highest Quality)", (S) => S.tier != null && S.tier <= 1 ? "Your GPU benefits from upscaling here. Balanced is a fair trade for steadier FPS." : "Upscaling blurs distant heads; only use it on very weak GPUs."],
+        ["NVIDIA Reflex Low Latency", "Enabled + Boost", "Lowers input lag.", "nvidia"],
+        ["Max Frames Per Second", (S) => S.hz ? mine(capFor(S.hz) + " (with G-SYNC/FreeSync) or 0") : "Just below refresh, or 0 (uncapped)", "Capped with VRR feels smoother; uncapped gives the lowest latency on a fast CPU."]
+      ] },
+    { id: "valorant", name: "Valorant", bound: "CPU",
+      summary: "Light on the GPU, heavy on CPU and RAM speed. Even modest laptops can hold 200+ FPS, so focus on low latency and stable frame times.",
+      rows: [
+        ["Multithreaded Rendering", "On", "Spreads work across CPU cores; big gain on most systems."],
+        ["Material / Texture / Detail Quality", "Low", "Little visual loss and the clearest image for spotting."],
+        ["Anti-Aliasing", (S) => S.tier === 0 ? mine("None or MSAA 2x") : "MSAA 2x or 4x", "Low cost and keeps edges clean."],
+        ["Improve Clarity", "Off", "Sharpening that costs FPS for little benefit."],
+        ["Bloom / Distortion / Cast Shadows", "Off", "Removes visual noise around abilities."],
+        ["NVIDIA Reflex Low Latency", "On + Boost", "Lowers input lag.", "nvidia"],
+        ["Limit FPS Always", (S) => S.hz ? mine("On, " + capFor(S.hz) + " FPS, or off") : "Cap slightly below refresh, or off", "Cap with VRR for smoothness; uncapped if you want the lowest possible latency."]
+      ] },
+    { id: "fortnite", name: "Fortnite", bound: "Both",
+      summary: "Can be very light or very heavy depending on settings. Lumen and Nanite look great but cost a lot of FPS; competitive players turn them off.",
+      rows: [
+        ["Rendering Mode", (S) => S.tier == null ? "DirectX 12 (Performance mode on low-end laptops)" : S.tier <= 1 ? mine("Performance mode") : mine("DirectX 12"), "Performance mode gives a big FPS boost on weak hardware at the cost of visuals."],
+        ["Nanite Virtualized Geometry", "Off (competitive)", "High GPU cost; detail mostly not needed for play."],
+        ["Global Illumination / Reflections", "Off", "These enable Lumen, the most expensive settings in the game."],
+        ["Shadows", "Off", "Large FPS gain and fewer dark areas."],
+        ["View Distance", "Epic or Far", "Helps you see players and builds at range; modest cost."],
+        ["Textures", (S) => !S.vram ? "Medium–High" : mine(S.vram <= 4 ? "Low" : S.vram <= 6 ? "Medium" : S.vram <= 8 ? "High (Medium if you see stutter)" : "Epic"), "Set to what your VRAM allows; drop if you see stutter."],
+        ["Temporal Super Resolution / DLSS", (S) => S.gpu ? mine((isDlss(S.gpu) ? "DLSS " : "TSR ") + upMode(S)) : "Quality", "Better image than lowering 3D resolution."],
+        ["Low Latency Mode", "On + Boost", "NVIDIA Reflex; lowers input lag.", "nvidia"]
+      ] },
+    { id: "cyberpunk", name: "Cyberpunk 2077", bound: "GPU",
+      summary: "A heavy single-player game where upscaling and a few expensive options decide your frame rate. Aim for a stable 60+ rather than maximum FPS.",
+      rows: [
+        ["Resolution Scaling", (S) => S.gpu ? mine(upName(S.gpu) + " " + upMode(S)) : "DLSS / FSR / XeSS Quality", "The biggest single FPS gain with little visible loss."],
+        ["Frame Generation", (S) => !S.gpu ? "On if base FPS is 50+" : S.tier === 0 ? mine("Off") : mine(S.gpu.g === "rtx50" ? "DLSS Multi Frame Gen (2x–4x)" : S.gpu.g === "rtx40" ? "DLSS Frame Generation" : "FSR Frame Generation"), (S) => S.gpu && S.gpu.g === "rtx50" ? "Use 3x or 4x only on 165 Hz+ screens and with a base of 60+ FPS." : "Adds smoothness; adds latency if your base FPS is under about 50."],
+        ["Texture Quality", (S) => !S.vram ? "High on 10 GB+, Medium on 8 GB" : mine(S.vram >= 10 ? "High" : S.vram >= 8 ? "Medium (High at 1080p)" : "Low or Medium"), "Exceeding VRAM causes stutter rather than lower average FPS."],
+        ["Screen Space Reflections", "Medium or High", "Psycho and Ultra cost a lot of FPS."],
+        ["Volumetric Fog Resolution", "Medium", "Expensive at High and Ultra."],
+        ["Volumetric Cloud Quality", "Medium", "Hard to tell apart from High in play."],
+        ["Cascaded Shadows Range", "Medium", "Distant shadow detail is rarely noticeable."],
+        ["Crowd Density", (S) => S.cpu ? mine(S.cpu.t <= 1 ? "Low" : "Medium") : "Medium", "Reduces CPU load in busy city areas."],
+        ["Ray Tracing / Path Tracing", rtAdvice, "Use with upscaling and frame generation; otherwise leave off."]
+      ] }
+  ];
+  const tabsEl = $("#game-tabs"), panelEl = $("#game-panel");
+  function showGame(id) {
+    const g = GAMES.find((x) => x.id === id) || GAMES[0];
+    tabsEl.querySelectorAll(".tab").forEach((b) => { const on = b.dataset.id === g.id; b.setAttribute("aria-selected", on); b.tabIndex = on ? 0 : -1; });
+    const boundText = g.bound === "Both" ? "Can be <b>CPU or GPU</b>-limited" : "Usually <b>" + g.bound + "</b>-limited";
+    panelEl.setAttribute("aria-labelledby", "tab-" + g.id);
+    panelEl.innerHTML =
+      '<div class="game-head"><h3>' + g.name + '</h3><span class="bound">' + boundText + '</span><p>' + g.summary + '</p></div>' +
+      '<div class="table-wrap game-table"><table><thead><tr><th>Setting</th><th>Set to</th><th>Why</th></tr></thead><tbody>' +
+      g.rows.filter((r) => !r[3] || r[3] === pick("gpu")).map((r) => {
+        const S = getSpec(), v = typeof r[1] === "function" ? r[1](S) : r[1], why = typeof r[2] === "function" ? r[2](S) : r[2];
+        const val = typeof v === "object" ? v.t + ' <span class="chip mine">Yours</span>' : v;
+        return '<tr><td>' + r[0] + '</td><td class="set">' + val + '</td><td>' + why + '</td></tr>';
+      }).join("") +
+      '</tbody></table></div>' +
+      '<p style="font-size:0.82rem;color:var(--muted)">Menu names change with game updates. If a setting is missing, the closest equivalent works the same way.</p>';
+    store.set("fl-game", g.id);
+  }
+  GAMES.forEach((g) => {
+    const b = document.createElement("button");
+    b.type = "button"; b.className = "tab"; b.role = "tab"; b.id = "tab-" + g.id; b.dataset.id = g.id;
+    b.setAttribute("aria-controls", "game-panel"); b.textContent = g.name;
+    b.addEventListener("click", () => showGame(g.id));
+    b.addEventListener("keydown", (e) => {
+      if (e.key !== "ArrowRight" && e.key !== "ArrowLeft") return;
+      const i = GAMES.indexOf(g), n = GAMES[(i + (e.key === "ArrowRight" ? 1 : GAMES.length - 1)) % GAMES.length];
+      showGame(n.id); document.getElementById("tab-" + n.id).focus();
+    });
+    tabsEl.appendChild(b);
+  });
+  showGame(store.get("fl-game", "cs2"));
+
+  // ---------- setup links: #laptop-nvidia-fps ----------
+  const SETUP_RE = /^#(laptop|desktop)-(nvidia|amd|intel)-(fps|quiet|battery)$/;
+  function applyHash() {
+    const m = location.hash.match(SETUP_RE);
+    if (!m) return false;
+    document.getElementById("dev-" + m[1]).checked = true;
+    document.getElementById("gpu-" + m[2]).checked = true;
+    document.getElementById("goal-" + m[3]).checked = true;
+    return true;
+  }
+  function writeHash(p) {
+    const code = p.device + "-" + p.gpu + "-" + p.goal;
+    $("#setup-code").textContent = code;
+    if (location.hash === "#" + code) return;
+    try { history.replaceState(null, "", "#" + code); } catch (e) { /* leave the address alone */ }
+  }
+  window.addEventListener("hashchange", () => { if (applyHash()) render(); });
+
+  // frame budget calculator
+  function calc() {
+    const hz = Number($("#hz").value);
+    const cap = Math.floor(hz - (hz * hz) / 3600);
+    $("#budget").innerHTML = (1000 / hz).toFixed(2) + " <small>ms</small>";
+    $("#cap").innerHTML = cap + " <small>fps</small>";
+    $("#captime").innerHTML = (1000 / cap).toFixed(2) + " <small>ms</small>";
+  }
+  $("#hz").addEventListener("change", calc);
+  readout();
+
+  applyHash();
+  render();
+  calc();
+})();
+</script>
+</body>
+</html>

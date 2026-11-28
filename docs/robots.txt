@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://nchain85-boop.github.io/framerate-lab/sitemap.xml
