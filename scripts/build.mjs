@@ -14,12 +14,13 @@ const SITE = "https://nchain85-boop.github.io/framerate-lab/";
 const REPO = "https://github.com/nchain85-boop/framerate-lab";
 const ctx = {};
 vm.runInNewContext(readFileSync(src("data.js"), "utf8"), ctx);
-const { GAMES, REVIEWED, LAPTOPS } = ctx.FL;
+const { GAMES, REVIEWED, LAPTOPS, BOARDS } = ctx.FL;
 const reviewedText = new Date(REVIEWED + "T12:00:00Z").toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
 
 const esc = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 const strip = (s) => String(s).replace(/<[^>]+>/g, "");
-const issueUrl = (title) => REPO + "/issues/new?title=" + encodeURIComponent(title);
+const issueUrl = (title) => REPO + "/issues/new?template=correction.yml&title=" + encodeURIComponent(title);
+const REQUEST_URL = REPO + "/issues/new?template=guide-request.yml";
 
 const FONTS = "https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,500..800&family=IBM+Plex+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap";
 
@@ -65,8 +66,8 @@ function header(base) {
       <a href="${h("hardware")}">Hardware</a>
       <a href="${h("checklist")}">Checklist</a>
       <a href="${h("games")}">Games</a>
-      <a href="${h("laptops")}">Laptops</a>
-      <a href="${h("temps")}">Temperatures</a>
+      <a href="${h("test")}">Test</a>
+      <a href="${h("brands")}">Brands</a>
       <a href="${h("standards")}">Our standards</a>
     </nav>
     <a class="hdr-cta" href="${h("hardware")}">Tune my machine</a>
@@ -109,14 +110,15 @@ function footer(base) {
         <p>Free, independent tuning guides for gaming laptops and desktops, personalised to your hardware.</p>
       </div>
       <div><h4>Game guides</h4><ul>${GAMES.map((g) => `<li><a href="${base}games/${g.slug}/">${esc(g.name)}</a></li>`).join("")}</ul></div>
-      <div><h4>Laptop guides</h4><ul>${LAPTOPS.map((l) => `<li><a href="${base}laptops/${l.slug}/">${esc(l.name)}</a></li>`).join("")}</ul></div>
+      <div><h4>Brand guides</h4><ul>${LAPTOPS.map((l) => `<li><a href="${base}laptops/${l.slug}/">${esc(l.name)}</a></li>`).join("")}${BOARDS.map((b) => `<li><a href="${base}motherboards/${b.slug}/">${esc(b.name)} motherboards</a></li>`).join("")}</ul></div>
       <div><h4>Tune</h4><ul>
         <li><a href="${h("hardware")}">Your hardware</a></li><li><a href="${h("checklist")}">Checklist</a></li>
-        <li><a href="${h("frame-budget")}">Frame budget</a></li><li><a href="${h("temps")}">Temperatures</a></li><li><a href="${h("tools")}">Tools</a></li>
+        <li><a href="${h("test")}">Throttling check</a></li><li><a href="${h("test")}">Benchmark comparison</a></li><li><a href="${h("frame-budget")}">Frame budget</a></li><li><a href="${h("temps")}">Temperatures</a></li><li><a href="${h("tools")}">Tools</a></li>
       </ul></div>
       <div><h4>Project</h4><ul>
         <li><a href="${h("standards")}">Our standards</a></li>
         <li><a href="${issueUrl("Correction: ")}">Report an error</a></li>
+        <li><a href="${REQUEST_URL}">Request a guide</a></li>
         <li><a href="${REPO}">Source on GitHub</a></li>
         <li><a href="${REPO}/commits/main">Change history</a></li>
       </ul></div>
@@ -132,6 +134,7 @@ function footer(base) {
 // ---------- main page ----------
 rmSync(out("games"), { recursive: true, force: true });
 rmSync(out("laptops"), { recursive: true, force: true });
+rmSync(out("motherboards"), { recursive: true, force: true });
 mkdirSync(out(""), { recursive: true });
 const mainDesc = "Free personalised tuning for gaming laptops and desktops. Enter or detect your specs and get the Windows, driver, BIOS and in-game settings that matter for your exact hardware.";
 const mainLd = [
@@ -143,10 +146,13 @@ let page = readFileSync(src("page.html"), "utf8")
   .replace("<!--FOOTER-->", footer(""))
   .replace("<!--STANDARDS-->", standards())
   .replace("<!--REVIEWED-->", reviewedText)
-  .replace("<!--BRANDS-->", LAPTOPS.map((l) => `<a class="brand-card" href="laptops/${l.slug}/"><b>${esc(l.name)}</b><span>${esc(l.app)}</span></a>`).join("") + `<a class="brand-card" href="#checklist"><b>Brand not listed?</b><span>The checklist covers any laptop</span></a>`);
+  .replace("<!--BRANDS-->", LAPTOPS.map((l) => `<a class="brand-card" href="laptops/${l.slug}/"><b>${esc(l.name)}</b><span>${esc(l.app)}</span></a>`).join("") + `<a class="brand-card" href="#checklist"><b>Brand not listed?</b><span>The checklist covers any laptop</span></a>`)
+  .replace("<!--BOARDS-->", BOARDS.map((b) => `<a class="brand-card" href="motherboards/${b.slug}/"><b>${esc(b.name)}</b><span>${esc(b.bios)}</span></a>`).join(""))
+  .replace("<!--REQUEST-->", REQUEST_URL);
 writeFileSync(out("index.html"), head({ title: "Framerate Lab: tune your gaming laptop or PC", desc: mainDesc, path: "", base: "", jsonld: mainLd }) + "\n" + page + "\n</body>\n</html>\n");
 copyFileSync(src("styles.css"), out("styles.css"));
 copyFileSync(src("data.js"), out("data.js"));
+copyFileSync(src("tools.js"), out("tools.js"));
 // static files (favicon, social image, robots.txt, search engine verification) copied as-is
 for (const f of readdirSync(src("static"))) copyFileSync(src("static/" + f), out(f));
 
@@ -345,6 +351,111 @@ ${footer(base)}
   writeFileSync(out(path + "index.html"), html);
 }
 
+
+// ---------- motherboard pages ----------
+for (const b of BOARDS) {
+  const base = "../../";
+  const path = `motherboards/${b.slug}/`;
+  const title = `${b.name} motherboard BIOS settings for gaming: XMP/EXPO, Resizable BAR and fans`;
+  const desc = `Where ${b.name}'s ${b.bios} keeps XMP/EXPO, Resizable BAR, CSM, fan curves, Intel default power settings and BIOS updates on ${b.lines} boards.`;
+  const first = (t) => t.split(/(?<=\.)\s/)[0];
+  const faq = [
+    [`How do I enable XMP or EXPO on ${b.name === "ASUS" || b.name === "MSI" ? "an" : "a"} ${b.name} motherboard?`, `${b.enter} Then: ${b.xmp} Save with F10 and restart. The first boot can take a minute while the memory trains.`],
+    [`How do I turn on Resizable BAR on ${b.name === "ASUS" || b.name === "MSI" ? "an" : "a"} ${b.name} board?`, `Turn off CSM first (${b.csm.replace(/\.$/, "")}), then ${b.rebar.charAt(0).toLowerCase() + b.rebar.slice(1)} Windows must be installed in UEFI mode on a GPT drive.`],
+    [`How do I update the BIOS on ${b.name === "ASUS" || b.name === "MSI" ? "an" : "a"} ${b.name} motherboard?`, `Download the file for your exact board model and revision from ${b.name}'s support site, copy it to a USB stick, then use ${first(b.flash).replace(/\.$/, "")}. Don't turn the PC off while it flashes. Your settings reset afterwards.`]
+  ];
+  const ld = [
+    { "@context": "https://schema.org", "@type": "Article", headline: title, description: desc, dateModified: REVIEWED, author: { "@type": "Organization", name: "Framerate Lab", url: SITE }, publisher: { "@type": "Organization", name: "Framerate Lab", url: SITE }, mainEntityOfPage: SITE + path, image: SITE + "og.png" },
+    { "@context": "https://schema.org", "@type": "FAQPage", mainEntity: faq.map(([q, a]) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: a } })) },
+    { "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: [
+      { "@type": "ListItem", position: 1, name: "Framerate Lab", item: SITE },
+      { "@type": "ListItem", position: 2, name: "Motherboard guides", item: SITE + "#boards" },
+      { "@type": "ListItem", position: 3, name: b.name, item: SITE + path } ] }
+  ];
+  const ref = [
+    ["Enter the BIOS", b.enter, "Changes only apply after you save (usually F10) and restart."],
+    ["XMP / EXPO", b.xmp, "Runs your RAM at its rated speed instead of the slow default. Start with Profile 1."],
+    ["Resizable BAR", b.rebar, "Lets the CPU access all of the graphics card's memory. Essential for Intel Arc; helps many games on RTX 30+ and RX 6000+."],
+    ["CSM (must be off)", b.csm, "Resizable BAR needs UEFI boot with CSM disabled."],
+    ["Fan curves", b.fans, "Keep fans quiet at low temperatures and ramp from about 60 °C."],
+    ["Intel 13th/14th gen power", b.intel, "Intel's default settings plus the latest microcode prevent the instability these CPUs can suffer."],
+    ["BIOS update", b.flash, "Use your exact model's file. Settings reset afterwards."]
+  ];
+  const others = BOARDS.filter((o) => o.id !== b.id);
+  const html = `${head({ title, desc, path, base, jsonld: ld })}
+${header(base)}
+<main id="main">
+  <section class="hero game-hero" aria-labelledby="b-title">
+    <div class="wrap">
+      <nav class="crumbs" aria-label="Breadcrumb"><a href="${base}">Framerate Lab</a><span aria-hidden="true">/</span><a href="${base}#boards">Motherboard guides</a><span aria-hidden="true">/</span><span>${esc(b.name)}</span></nav>
+      <span class="eyebrow">Motherboard guide · ${esc(b.lines)}</span>
+      <h1 id="b-title">${esc(b.name)} BIOS settings <em>for gaming</em></h1>
+      <p class="lede">Where ${esc(b.name)}'s ${esc(b.bios)} keeps the settings that matter for games: memory speed, Resizable BAR, fans and updates. Menu names vary between boards and BIOS versions, so use these as a map.</p>
+      <div class="meta-row"><span>Reviewed <b>${reviewedText}</b></span><span>BIOS: <b>${esc(b.bios)}</b></span></div>
+    </div>
+  </section>
+
+  <div class="section wrap">
+    <div class="article">
+      <div class="article-main">
+        <section aria-labelledby="ref">
+          <h2 id="ref">Where everything is</h2>
+          <div class="table-wrap game-table">
+            <table>
+              <thead><tr><th>Setting</th><th>Where to find it</th><th>Why it matters</th></tr></thead>
+              <tbody>
+            ${ref.map((r) => `<tr><td>${r[0]}</td><td class="set">${esc(r[1])}</td><td>${esc(r[2])}</td></tr>`).join("\n            ")}
+              </tbody>
+            </table>
+          </div>
+        </section>
+        <section aria-labelledby="safe">
+          <h2 id="safe">Before you start</h2>
+          <div class="panel" style="box-shadow:none">
+            <ol style="margin:0;padding-left:1.2em;display:grid;gap:8px">
+              <li>Take a photo of any screen you change, so you can put it back.</li>
+              <li>Change one thing at a time, save, and check Windows starts and games run normally.</li>
+              <li>If the PC won't start after a change, wait: most boards retry with safe settings after a few attempts. If not, clear CMOS using your manual's steps.</li>
+              <li>Run a stress test (OCCT or 3DMark) after enabling XMP/EXPO.</li>
+            </ol>
+          </div>
+        </section>
+        <section aria-labelledby="tips">
+          <h2 id="tips">${esc(b.name)}-specific tips</h2>
+          <ul class="tips">${b.tips.map((t) => `<li>${esc(t)}</li>`).join("")}</ul>
+        </section>
+        <section aria-labelledby="faq">
+          <h2 id="faq">Common questions</h2>
+          <div class="faq">
+            ${faq.map(([q, a]) => `<details><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join("\n            ")}
+          </div>
+        </section>
+      </div>
+      <aside class="aside-card" style="display:grid;gap:16px">
+        <div class="panel">
+          <span class="eyebrow">Full tune-up</span>
+          <h3>Your desktop, step by step</h3>
+          <p class="fine">Get a checklist for your exact graphics card, processor and RAM, including which of these BIOS settings you still need.</p>
+          <a class="btn primary" href="${base}#hardware">Start my checklist <span aria-hidden="true">→</span></a>
+        </div>
+        <div class="panel">
+          <span class="label">Other motherboard brands</span>
+          <div class="other-games">${others.map((o) => `<a href="${base}motherboards/${o.slug}/"><span>${esc(o.name)}</span><span aria-hidden="true">→</span></a>`).join("")}</div>
+        </div>
+        <p class="fine">Menu different on your board? <a href="${issueUrl(`Correction: ${b.name} motherboard guide`)}">Report it on GitHub</a>.</p>
+      </aside>
+    </div>
+  </div>
+${standards()}
+</main>
+${footer(base)}
+</body>
+</html>
+`;
+  mkdirSync(out(path), { recursive: true });
+  writeFileSync(out(path + "index.html"), html);
+}
+
 // ---------- 404 ----------
 writeFileSync(out("404.html"), `${head({ title: "Page not found · Framerate Lab", desc: "This page doesn't exist.", path: "404.html", base: "/framerate-lab/" })}
 ${header("/framerate-lab/")}
@@ -362,10 +473,10 @@ ${footer("/framerate-lab/")}
 `);
 
 // ---------- sitemap ----------
-const urls = ["", ...GAMES.map((g) => `games/${g.slug}/`), ...LAPTOPS.map((l) => `laptops/${l.slug}/`)];
+const urls = ["", ...GAMES.map((g) => `games/${g.slug}/`), ...LAPTOPS.map((l) => `laptops/${l.slug}/`), ...BOARDS.map((b) => `motherboards/${b.slug}/`)];
 writeFileSync(out("sitemap.xml"), `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 ${urls.map((u) => `  <url><loc>${SITE}${u}</loc><lastmod>${REVIEWED}</lastmod></url>`).join("\n")}
 </urlset>
 `);
-console.log(`Built index + ${GAMES.length} game pages + ${LAPTOPS.length} laptop pages + 404 + sitemap (reviewed ${REVIEWED})`);
+console.log(`Built index + ${GAMES.length} game pages + ${LAPTOPS.length} laptop pages + ${BOARDS.length} motherboard pages + 404 + sitemap (reviewed ${REVIEWED})`);

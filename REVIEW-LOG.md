@@ -35,3 +35,14 @@ Each review lists what was checked, what changed and the sources used. Only chan
 
 ### Not re-checked this round
 HP and ASUS battery charge-limit menus; Alienware and Acer graphics switch locations (already worded as varying by model). Cyberpunk 2077 Crowd Density has no published performance figures; the recommendation stays at Medium. Game settings are checked against several independent guides because publishers rarely document their menus.
+
+## 28 November 2026: motherboard guides (new)
+
+| Setting | Confirmed from | Worded as "on most boards" or "names vary" |
+| --- | --- | --- |
+| ASUS Intel Default Settings / Performance Preferences | [ASUS FAQ](https://www.asus.com/us/support/faq/1053456/), [ComputerBase](https://www.computerbase.de/2024-07/asus-mainboard-intel-default-settings/), [FPS Review](https://www.thefpsreview.com/2024/04/22/intel-core-i9-14900k-may-perform-up-to-11-slower-on-asus-new-intel-baseline-profile/) | ReBAR and CSM menu paths |
+| ASUS XMP / EXPO / DOCP | [ASUS FAQ](https://www.asus.com/support/faq/1042256/) | |
+| MSI XMP/EXPO in EZ Mode | [MSI](https://www.msi.com/blog/how-to-speed-up-your-ram-with-overclocking-the-ultimate-guide-to-enabling-xmp-and-expo) | ReBAR path ([Aftershock](https://aftershockpc.com.au/knowledge-hub/guides/how-to-optimise-your-msi-bios-settings)), CSM path |
+| Gigabyte Resizable BAR and CSM | [Gigabyte](https://www.gigabyte.com/WebPage/785/NVIDIA_resizable_bar.html) | XMP menu names, Intel defaults location |
+| ASRock Resizable BAR (C.A.M.) and CSM | [ASRock FAQ](https://asrock.com/support/faq.kr.asp?id=498) | XMP path ([Corsair](https://help.corsair.com/hc/en-us/articles/360025282412-Run-DRAM-at-its-Rated-Speed-with-XMP)), fan menu |
+| Resizable BAR requirements (Above 4G, CSM off, UEFI) | [Intel](https://www.intel.com/content/www/us/en/support/articles/000090831.html) | |

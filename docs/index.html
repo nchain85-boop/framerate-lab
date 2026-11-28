@@ -33,8 +33,8 @@
       <a href="#hardware">Hardware</a>
       <a href="#checklist">Checklist</a>
       <a href="#games">Games</a>
-      <a href="#laptops">Laptops</a>
-      <a href="#temps">Temperatures</a>
+      <a href="#test">Test</a>
+      <a href="#brands">Brands</a>
       <a href="#standards">Our standards</a>
     </nav>
     <a class="hdr-cta" href="#hardware">Tune my machine</a>
@@ -99,6 +99,7 @@
         <div class="f"><label for="hw-brand">Laptop brand</label><select id="hw-brand"></select></div>
       </div>
       <div class="readout" id="hw-readout" hidden></div>
+      <div class="advisor" id="hw-advice" hidden></div>
     </section>
   </div>
 
@@ -149,12 +150,16 @@
             <span class="label" id="profile-label">Laptop · NVIDIA · Max FPS</span>
             <h3 id="list-title">Your tune-up checklist</h3>
           </div>
+          <div style="display:flex;gap:14px;align-items:center;flex-wrap:wrap">
+          <button class="btn" id="copy-list" type="button">Copy as text</button>
           <div class="legend" aria-label="Risk key">
             <span><i class="dot safe"></i>Safe</span>
             <span><i class="dot moderate"></i>Moderate</span>
             <span><i class="dot advanced"></i>Advanced</span>
           </div>
+          </div>
         </div>
+        <div id="copy-fallback" hidden><p class="fine">Your browser blocked copying. Select the text below and copy it.</p><textarea id="copy-text" rows="8" style="width:100%;font:inherit;font-size:.85rem;padding:10px;border-radius:6px;border:1px solid var(--line-strong);background:var(--bg);color:var(--fg)" readonly></textarea></div>
         <div id="list" style="display:grid;gap:26px"></div>
       </div>
     </div>
@@ -173,14 +178,67 @@
     </div>
   </div>
 
-  <div class="band" id="laptops">
+  <div class="section wrap" id="test">
+    <div class="sec-head">
+      <span class="step" aria-hidden="true">04</span>
+      <span class="eyebrow">Step 4</span>
+      <h2>Test your results</h2>
+      <p>Check whether your PC slows down from heat, and prove your changes helped. Files are read in your browser and never uploaded. Both tools open with sample data so you can see what you'll get.</p>
+    </div>
+    <div class="panel" style="gap:22px">
+      <div class="tabs" role="tablist" aria-label="Test tools" id="test-tabs">
+        <button type="button" class="tab" role="tab" id="tab-th" aria-controls="panel-th" aria-selected="true">Throttling check</button>
+        <button type="button" class="tab" role="tab" id="tab-cmp" aria-controls="panel-cmp" aria-selected="false" tabindex="-1">Before &amp; after benchmark</button>
+      </div>
+
+      <div role="tabpanel" id="panel-th" aria-labelledby="tab-th" class="tool-panel">
+        <div class="tool-intro">
+          <ol class="how">
+            <li>Open <b>HWiNFO</b> in Sensors-only mode and click the logging button (the green +) to start a CSV log.</li>
+            <li>Play your usual game for 10–20 minutes, then stop logging.</li>
+            <li>Drop the CSV file here.</li>
+          </ol>
+          <div class="dz-col">
+            <label class="dropzone" id="th-drop"><input type="file" accept=".csv,.CSV,text/csv" class="sr-only"><b>Drop a HWiNFO log</b><span>or click to choose a .csv file</span></label>
+            <div class="dz-actions"><button class="btn" type="button" id="th-sample">Show sample log</button><span class="fine" id="th-status" aria-live="polite">Showing the sample log</span></div>
+          </div>
+        </div>
+        <div id="th-result" class="tool-result" aria-live="polite"></div>
+      </div>
+
+      <div role="tabpanel" id="panel-cmp" aria-labelledby="tab-cmp" class="tool-panel" hidden>
+        <div class="tool-intro">
+          <ol class="how">
+            <li>Record the same 60-second scene with <b>CapFrameX</b>, <b>PresentMon</b> or <b>NVIDIA FrameView</b> before you change anything.</li>
+            <li>Make your changes, then record the same scene again.</li>
+            <li>Drop both files here.</li>
+          </ol>
+          <div class="dz-col">
+            <div class="dz-pair">
+              <label class="dropzone small" id="cmp-before"><input type="file" accept=".csv,.json,.txt" class="sr-only"><b>Before</b><span class="dz-status">Drop or choose a file</span></label>
+              <label class="dropzone small" id="cmp-after"><input type="file" accept=".csv,.json,.txt" class="sr-only"><b>After</b><span class="dz-status">Drop or choose a file</span></label>
+            </div>
+            <div class="dz-actions"><button class="btn" type="button" id="cmp-sample">Show sample runs</button><span class="fine">CapFrameX .json/.csv, PresentMon or FrameView .csv</span></div>
+          </div>
+        </div>
+        <div id="cmp-result" class="tool-result" aria-live="polite"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="band" id="brands">
+
     <div class="section wrap">
       <div class="sec-head plain">
-        <span class="eyebrow">Laptop guides</span>
-        <h2>Find the settings in your laptop's app</h2>
-        <p>Every gaming laptop brand hides its performance modes, graphics switch and battery limit in a different place. Pick yours for exact menu paths.</p>
+        <span class="eyebrow">Brand guides</span>
+        <h2>Find the settings on your machine</h2>
+        <p>Every laptop app and motherboard BIOS hides the important settings in a different place. Pick yours for exact menu paths.</p>
       </div>
+      <h3 class="sub-head" id="laptops">Laptops <span class="label">Performance mode, graphics switch, battery limit</span></h3>
       <div class="brand-grid"><a class="brand-card" href="laptops/asus-rog-tuf/"><b>ASUS ROG &amp; TUF</b><span>Armoury Crate</span></a><a class="brand-card" href="laptops/lenovo-legion-loq/"><b>Lenovo Legion &amp; LOQ</b><span>Legion Space or Lenovo Vantage</span></a><a class="brand-card" href="laptops/hp-omen-victus/"><b>HP OMEN &amp; Victus</b><span>OMEN Gaming Hub</span></a><a class="brand-card" href="laptops/dell-alienware/"><b>Dell Alienware</b><span>Alienware Command Center (AWCC)</span></a><a class="brand-card" href="laptops/msi/"><b>MSI</b><span>MSI Center</span></a><a class="brand-card" href="laptops/acer-predator-nitro/"><b>Acer Predator &amp; Nitro</b><span>PredatorSense or NitroSense</span></a><a class="brand-card" href="laptops/razer-blade/"><b>Razer Blade</b><span>Razer Synapse</span></a><a class="brand-card" href="#checklist"><b>Brand not listed?</b><span>The checklist covers any laptop</span></a></div>
+      <h3 class="sub-head" id="boards">Desktop motherboards <span class="label">XMP/EXPO, Resizable BAR, fans, BIOS updates</span></h3>
+      <div class="brand-grid"><a class="brand-card" href="motherboards/asus/"><b>ASUS</b><span>UEFI BIOS Utility</span></a><a class="brand-card" href="motherboards/msi/"><b>MSI</b><span>Click BIOS</span></a><a class="brand-card" href="motherboards/gigabyte/"><b>Gigabyte</b><span>UEFI DualBIOS</span></a><a class="brand-card" href="motherboards/asrock/"><b>ASRock</b><span>UEFI Setup Utility</span></a></div>
+      <p class="fine" style="margin-top:16px">Don't see your brand or game? <a href="https://github.com/nchain85-boop/framerate-lab/issues/new?template=guide-request.yml">Request a guide</a>.</p>
     </div>
   </div>
 
@@ -274,7 +332,7 @@
         <div class="standard"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l9 16H3z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M12 10v4M12 16.5v.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><h3>Every change labelled by risk</h3><p>Safe, Moderate or Advanced, with what to do if something goes wrong. Advanced tweaks stay hidden until you ask for them.</p></div>
         <div class="standard"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M3.5 10h17M8 3v4M16 3v4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><h3>Reviewed and dated</h3><p>Each guide shows when it was last reviewed, currently 28 November 2026. Settings paths are written for Windows 11 and current driver apps.</p></div>
         <div class="standard"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M6 18L18 6" stroke="currentColor" stroke-width="1.8"/></svg><h3>Independent</h3><p>No ads, sponsors or affiliate links, and no tracking. Not affiliated with NVIDIA, AMD, Intel, Microsoft or any game publisher.</p></div>
-        <div class="standard"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5M14 4l-4 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><h3>Open and correctable</h3><p>All advice is public on GitHub. If a menu has moved or something is wrong, <a href="https://github.com/nchain85-boop/framerate-lab/issues/new?title=Correction%3A%20">report it</a> and it gets fixed.</p></div>
+        <div class="standard"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5M14 4l-4 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><h3>Open and correctable</h3><p>All advice is public on GitHub. If a menu has moved or something is wrong, <a href="https://github.com/nchain85-boop/framerate-lab/issues/new?template=correction.yml&title=Correction%3A%20">report it</a> and it gets fixed.</p></div>
       </div>
     </div>
   </div>
@@ -287,14 +345,15 @@
         <p>Free, independent tuning guides for gaming laptops and desktops, personalised to your hardware.</p>
       </div>
       <div><h4>Game guides</h4><ul><li><a href="games/cs2-best-settings/">Counter-Strike 2</a></li><li><a href="games/valorant-best-settings/">Valorant</a></li><li><a href="games/fortnite-best-settings/">Fortnite</a></li><li><a href="games/cyberpunk-2077-best-settings/">Cyberpunk 2077</a></li><li><a href="games/apex-legends-best-settings/">Apex Legends</a></li><li><a href="games/marvel-rivals-best-settings/">Marvel Rivals</a></li><li><a href="games/warzone-best-settings/">Call of Duty: Warzone</a></li><li><a href="games/elden-ring-best-settings/">Elden Ring</a></li><li><a href="games/minecraft-best-settings/">Minecraft</a></li></ul></div>
-      <div><h4>Laptop guides</h4><ul><li><a href="laptops/asus-rog-tuf/">ASUS ROG &amp; TUF</a></li><li><a href="laptops/lenovo-legion-loq/">Lenovo Legion &amp; LOQ</a></li><li><a href="laptops/hp-omen-victus/">HP OMEN &amp; Victus</a></li><li><a href="laptops/dell-alienware/">Dell Alienware</a></li><li><a href="laptops/msi/">MSI</a></li><li><a href="laptops/acer-predator-nitro/">Acer Predator &amp; Nitro</a></li><li><a href="laptops/razer-blade/">Razer Blade</a></li></ul></div>
+      <div><h4>Brand guides</h4><ul><li><a href="laptops/asus-rog-tuf/">ASUS ROG &amp; TUF</a></li><li><a href="laptops/lenovo-legion-loq/">Lenovo Legion &amp; LOQ</a></li><li><a href="laptops/hp-omen-victus/">HP OMEN &amp; Victus</a></li><li><a href="laptops/dell-alienware/">Dell Alienware</a></li><li><a href="laptops/msi/">MSI</a></li><li><a href="laptops/acer-predator-nitro/">Acer Predator &amp; Nitro</a></li><li><a href="laptops/razer-blade/">Razer Blade</a></li><li><a href="motherboards/asus/">ASUS motherboards</a></li><li><a href="motherboards/msi/">MSI motherboards</a></li><li><a href="motherboards/gigabyte/">Gigabyte motherboards</a></li><li><a href="motherboards/asrock/">ASRock motherboards</a></li></ul></div>
       <div><h4>Tune</h4><ul>
         <li><a href="#hardware">Your hardware</a></li><li><a href="#checklist">Checklist</a></li>
-        <li><a href="#frame-budget">Frame budget</a></li><li><a href="#temps">Temperatures</a></li><li><a href="#tools">Tools</a></li>
+        <li><a href="#test">Throttling check</a></li><li><a href="#test">Benchmark comparison</a></li><li><a href="#frame-budget">Frame budget</a></li><li><a href="#temps">Temperatures</a></li><li><a href="#tools">Tools</a></li>
       </ul></div>
       <div><h4>Project</h4><ul>
         <li><a href="#standards">Our standards</a></li>
-        <li><a href="https://github.com/nchain85-boop/framerate-lab/issues/new?title=Correction%3A%20">Report an error</a></li>
+        <li><a href="https://github.com/nchain85-boop/framerate-lab/issues/new?template=correction.yml&title=Correction%3A%20">Report an error</a></li>
+        <li><a href="https://github.com/nchain85-boop/framerate-lab/issues/new?template=guide-request.yml">Request a guide</a></li>
         <li><a href="https://github.com/nchain85-boop/framerate-lab">Source on GitHub</a></li>
         <li><a href="https://github.com/nchain85-boop/framerate-lab/commits/main">Change history</a></li>
       </ul></div>
@@ -441,6 +500,7 @@
     if (S.cpu) cells.push(["Processor", S.cpu.n.replace(/ \(laptop\)$/, "").replace(/^(AMD|Intel) /, "").split(" / ")[0] + (S.cpu.n.includes(" / ") ? " class" : ""), S.cpu.raptor ? '<span class="warn-text">Check the stability BIOS update</span>' : S.cpu.dual ? "Keep chipset driver current" : S.cpu.x3d ? "3D V-Cache: excellent for games" : "Covered in your checklist"]);
     const el = $("#hw-readout");
     el.hidden = !cells.length;
+    adviseUpgrades(S);
     el.innerHTML = cells.map((c) => '<div><span class="label">' + c[0] + '</span><b>' + c[1] + '</b><span>' + c[2] + '</span></div>').join("");
     if (!cells.length) $("#hw-status").textContent = "No specs added yet. The checklist below shows general advice for your machine type.";
     else if (!$("#hw-status").dataset.detected) $("#hw-status").innerHTML = "Specs saved in this browser. Items marked <b>Your hardware</b> below are based on them.";
@@ -551,6 +611,44 @@
 
   document.querySelectorAll('.profile input').forEach((el) => el.addEventListener("change", render));
   $("#reset").addEventListener("click", () => { delete done[keyFor(profile())]; store.set("fl-done", done); render(); });
+
+
+  // ---------- upgrade advisor ----------
+  function adviseUpgrades(S) {
+    const out = [];
+    const desktop = !S.laptop;
+    if (S.storage === "hdd") out.push(["Move your games to an SSD", "The biggest single fix for long loads and texture stutter. A 1 TB NVMe drive is one of the cheapest upgrades you can make.", "high"]);
+    if (S.ram && S.ram <= 8) out.push(["Upgrade to 16 GB of RAM", (S.laptop ? "Check first that your laptop's memory isn't soldered. " : "") + "Use a matched pair of sticks so memory runs in dual channel.", "high"]);
+    if (desktop && S.ramSpeed && S.ramType && S.ramSpeed <= (S.ramType === "ddr5" ? 4800 : 2666)) out.push(["Turn on XMP/EXPO before buying anything", "Your RAM is running at its slow default speed. Enabling its profile in the BIOS is free.", "free"]);
+    if (S.gpu) {
+      if (S.tier === 0) out.push([S.laptop ? "Integrated graphics are the main limit" : "Add a graphics card", S.laptop ? "A laptop's graphics can't be upgraded, so settings matter most: use upscaling and a 1080p or lower render resolution." : "Even an entry-level current card is a huge step up from integrated graphics.", "high"]);
+      else if (desktop && (S.tier <= 1 || (S.vram != null && S.vram <= 4))) out.push(["Your graphics card is the main limit", "A current mainstream card, such as the RTX 5060 or RX 9060 XT class, would be a large step up. Check your power supply's wattage and connectors first.", "high"]);
+      if (desktop && S.cpu && S.cpu.t <= 1 && S.tier >= 3) out.push(["Your processor is likely holding back your graphics card", "CPU-heavy games like CS2, Valorant and Warzone will gain the most from a newer platform. Check GPU usage while playing: below about 90% confirms it.", "med"]);
+      if (S.res === "4k" && S.tier <= 3 && S.tier > 0) out.push(["Your screen resolution is ambitious for this card", "Nothing to buy: rely on upscaling in Performance mode at 4K.", "info"]);
+    }
+    if (!out.length && (S.gpu || S.ram || S.storage)) out.push(["No obvious weak spot", "Your parts are well balanced for gaming. Work through the checklist, then test your results in step 4.", "ok"]);
+    const el = $("#hw-advice");
+    el.hidden = !out.length;
+    el.innerHTML = out.length ? '<h4>Upgrade advisor</h4><ul>' + out.map(([t, w, lv]) => '<li class="adv-' + lv + '"><b>' + t + '</b><span>' + w + '</span></li>').join("") + '</ul>' : "";
+  }
+
+  // ---------- copy checklist as text ----------
+  $("#copy-list").addEventListener("click", () => {
+    const strip = (h) => h.replace(/<[^>]+>/g, "").replace(/&amp;/g, "&").replace(/&lt;/g, "<").replace(/&gt;/g, ">");
+    let txt = "Framerate Lab checklist: " + $("#profile-label").textContent + "\n" + location.href.split("#")[0] + "\n";
+    listEl.querySelectorAll(".group").forEach((g) => {
+      txt += "\n" + g.querySelector("h3").firstChild.textContent.trim().toUpperCase() + "\n";
+      g.querySelectorAll(".item").forEach((it) => {
+        txt += (it.querySelector("input").checked ? "[x] " : "[ ] ") + it.querySelector(".t").textContent + "\n";
+        it.querySelectorAll(".body li").forEach((li, i) => { txt += "    " + (i + 1) + ". " + strip(li.innerHTML) + "\n"; });
+        const mn = it.querySelector(".mine-note"); if (mn) txt += "    Your hardware: " + strip(mn.innerHTML).replace(/^Your hardware:\s*/, "") + "\n";
+      });
+    });
+    const btn = $("#copy-list"), fb = $("#copy-fallback");
+    const done = () => { btn.textContent = "Copied"; setTimeout(() => (btn.textContent = "Copy as text"), 1800); };
+    const fallback = () => { fb.hidden = false; const ta = $("#copy-text"); ta.value = txt; ta.focus(); ta.select(); };
+    try { navigator.clipboard.writeText(txt).then(() => { fb.hidden = true; done(); }, fallback); } catch (e) { fallback(); }
+  });
 
 
   const tabsEl = $("#game-tabs"), panelEl = $("#game-panel");
@@ -666,6 +764,7 @@
   calc();
 })();
 </script>
+<script src="tools.js"></script>
 
 </body>
 </html>

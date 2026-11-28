@@ -1,0 +1,26 @@
+name: Report a correction
+description: A menu has moved, a setting is renamed, or something on the site is wrong.
+title: "Correction: "
+labels: ["correction"]
+body:
+  - type: input
+    id: page
+    attributes:
+      label: Which page?
+      placeholder: e.g. https://nchain85-boop.github.io/framerate-lab/laptops/msi/
+    validations:
+      required: true
+  - type: textarea
+    id: wrong
+    attributes:
+      label: What's wrong?
+      description: Quote the text from the site if you can.
+    validations:
+      required: true
+  - type: textarea
+    id: right
+    attributes:
+      label: What should it say?
+      description: Include your model, app or game version, and a source or screenshot if you have one.
+    validations:
+      required: true

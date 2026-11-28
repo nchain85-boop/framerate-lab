@@ -45,7 +45,7 @@
       why: "8 GB isn't enough for most games released since 2020 alongside Windows, a browser and Discord. You'll see stutter as Windows swaps to disk.",
       devices: "*", gpus: "*", goals: "*", when: (S) => S.ram && S.ram <= 8,
       steps: ["Buy a <b>matched pair</b> of sticks (2×8 GB or 2×16 GB), so memory runs in dual channel.", "Laptop: look up your exact model first. Many thin laptops have RAM soldered to the board and can't be upgraded.", "Match the type (DDR4 or DDR5) and speed your system supports."] },
-    { id: "intel-microcode", group: "essentials", title: "Install the Intel 13th/14th gen stability fix", impact: "high", risk: "moderate",
+    { id: "intel-microcode", note: "Exact menu paths for <a href=\"#brands\">ASUS, MSI, Gigabyte and ASRock motherboards</a>.",  group: "essentials", title: "Install the Intel 13th/14th gen stability fix", impact: "high", risk: "moderate",
       why: "Intel found these desktop CPUs can request too much voltage, which causes crashes and can permanently degrade the chip. Intel fixed it in stages; the current fix is microcode 0x12F (May 2025), delivered by a BIOS update. It prevents further damage but can't repair a chip that has already degraded.",
       devices: ["desktop"], gpus: "*", goals: "*", when: (S) => S.cpu && S.cpu.raptor,
       steps: ["Open HWiNFO → your CPU → check <b>Microcode Update Revision</b>. If it's below <code>12F</code>, update.", "Download the latest BIOS for your exact motherboard from the maker's site and flash it with the board's built-in tool.", "After updating, choose the <b>Intel Default Settings</b> power profile in the BIOS if offered.", "Already getting crashes such as \"out of video memory\" during shader compilation? Intel extended the warranty on affected chips: boxed CPUs are claimed through Intel, tray CPUs and prebuilt PCs through the seller."] },
@@ -94,11 +94,11 @@
       steps: ["Look for <b>Battery Health Charging</b> / <b>Conservation mode</b> / <b>Battery Care</b> in your control app.", "Turn it off before a trip so you get a full charge."] },
 
     // ---------- Desktop-specific ----------
-    { id: "xmp", extra: xmpNote, group: "machine", title: "Enable XMP or EXPO for your RAM", impact: "high", risk: "moderate",
+    { id: "xmp", note: "Exact menu paths for <a href=\"#brands\">ASUS, MSI, Gigabyte and ASRock motherboards</a>.",  extra: xmpNote, group: "machine", title: "Enable XMP or EXPO for your RAM", impact: "high", risk: "moderate",
       why: "Without it, DDR5 often runs at 4800 MT/s instead of 6000, and DDR4 at 2133 instead of 3200+. CPU-bound games feel this most.",
       devices: ["desktop"], gpus: "*", goals: ["fps"],
       steps: ["Check your current speed: Task Manager → Performance → Memory → <b>Speed</b>.", "Restart and enter the BIOS (usually <kbd>Del</kbd> or <kbd>F2</kbd>).", "Find <b>XMP</b> (Intel boards; ASUS may call it D.O.C.P. on older AMD boards) or <b>EXPO</b> (AMD) and pick Profile 1. Save and exit.", "First boot can take a minute while memory trains. If it won't boot, it'll usually fall back; otherwise clear CMOS."] },
-    { id: "rebar", when: (S) => !(S.gpu && /^(gtx|rtx20|rdna1)$/.test(S.gpu.g)), extra: (S) => S.gpu && /^arc/.test(S.gpu.g) ? "Your <b>" + S.gpu.n + "</b> depends on this. Without Resizable BAR, Arc cards lose a large share of their performance." : "", group: "machine", title: "Turn on Resizable BAR / Smart Access Memory", impact: "med", risk: "moderate",
+    { id: "rebar", note: "Exact menu paths for <a href=\"#brands\">ASUS, MSI, Gigabyte and ASRock motherboards</a>.",  when: (S) => !(S.gpu && /^(gtx|rtx20|rdna1)$/.test(S.gpu.g)), extra: (S) => S.gpu && /^arc/.test(S.gpu.g) ? "Your <b>" + S.gpu.n + "</b> depends on this. Without Resizable BAR, Arc cards lose a large share of their performance." : "", group: "machine", title: "Turn on Resizable BAR / Smart Access Memory", impact: "med", risk: "moderate",
       why: "Lets the CPU access all of the GPU's VRAM at once. Required for good Intel Arc performance, and helps many games on RTX 30+ and RX 6000+.",
       devices: ["desktop"], gpus: "*", goals: ["fps"],
       steps: {
@@ -168,7 +168,7 @@
       why: "A negative Curve Optimizer offset lets Ryzen CPUs boost higher at lower temps. On recent Intel CPUs, making sure the board uses Intel's default power profile improves stability.",
       devices: ["desktop"], gpus: "*", goals: ["fps", "quiet"],
       steps: ["Update the BIOS first (see next item).", "Ryzen: BIOS → <b>Precision Boost Overdrive → Curve Optimizer → All cores, Negative, 10–20</b>. Stress-test with OCCT.", "Intel 13th/14th gen: choose the <b>Intel Default Settings</b> profile in BIOS for stability. Leave it there unless you know why you'd change it."] },
-    { id: "bios", group: "advanced", title: "Update the BIOS", impact: "med", risk: "advanced",
+    { id: "bios", note: "Exact menu paths for <a href=\"#brands\">ASUS, MSI, Gigabyte and ASRock motherboards</a>.",  group: "advanced", title: "Update the BIOS", impact: "med", risk: "advanced",
       why: "Updates fix memory compatibility, boost behaviour and CPU microcode issues. A failed flash can brick the board, so do it carefully.",
       devices: ["desktop", "laptop"], gpus: "*", goals: ["fps"],
       steps: ["Download only from your motherboard or laptop maker's support page for your exact model.", "Laptop: plug in and keep it plugged in. Desktop: don't flash during a storm or with an unstable power supply.", "Use the board's built-in flash tool (EZ Flash, Q-Flash, M-Flash) from a USB stick.", "Your BIOS settings (XMP, fan curves) reset afterwards; re-enable them."] }
@@ -590,7 +590,49 @@
   const LAPTOP_BY_ID = {};
   LAPTOPS.forEach((l) => { LAPTOP_BY_ID[l.id] = l; });
 
+
+  // ---------- motherboard brands (desktop BIOS) ----------
+  // Paths confirmed against vendor support pages where marked in REVIEW-LOG.md; others are worded "on most boards".
+  const BOARDS = [
+    { id: "asus", slug: "asus", name: "ASUS", lines: "ROG, TUF Gaming, Prime and ProArt", bios: "UEFI BIOS Utility",
+      enter: "Press Delete (or F2) while the PC starts. F7 switches between EZ Mode and Advanced Mode.",
+      xmp: "Ai Tweaker → Ai Overclock Tuner → XMP I or XMP II (Intel), EXPO I or EXPO II (AMD; DOCP on older boards). In EZ Mode, use the XMP/EXPO drop-down.",
+      rebar: "Advanced → PCI Subsystem Settings → Above 4G Decoding: Enabled, then Re-Size BAR Support: Enabled or Auto.",
+      csm: "Boot → CSM (Compatibility Support Module) → Launch CSM: Disabled.",
+      fans: "Q-Fan Control (F6 in EZ Mode), or Monitor → Q-Fan Configuration.",
+      intel: "Updated BIOS versions apply Intel Default Settings automatically. The Performance Preferences option lets you check or restore it; avoid the Advanced OC Profile unless you know why you want it.",
+      flash: "Tool → ASUS EZ Flash 3 Utility. Many boards also have USB BIOS FlashBack, a rear button that flashes from a USB stick.",
+      tips: ["Intel Default Settings can be a few percent slower than ASUS's old out-of-the-box limits (up to about 11% on a Core i9-14900K in one test), but it's the stable configuration.", "A BIOS update resets your settings. Re-enable XMP/EXPO and check your fan curves afterwards."] },
+    { id: "msi", slug: "msi", name: "MSI", lines: "MEG, MPG, MAG and PRO", bios: "Click BIOS",
+      enter: "Press Delete while the PC starts. F7 switches between EZ Mode and Advanced Mode; recent versions can search settings.",
+      xmp: "In EZ Mode, click the XMP (Intel) or EXPO (AMD) button, then press F10 to save. MSI recommends EZ Mode for this.",
+      rebar: "Settings → Advanced → PCI Subsystem Settings → Above 4G Decoding (called 'Above 4G memory/Crypto Currency mining' on some boards) and Re-Size BAR Support. The location varies by board, so use search if it isn't there.",
+      csm: "Settings → Advanced → Windows OS Configuration → BIOS UEFI/CSM Mode: UEFI (on most boards).",
+      fans: "Hardware Monitor, where each fan has its own Smart Fan curve.",
+      intel: "Recent BIOS versions use Intel's default power settings. On first boot, Click BIOS asks for your cooler type (CPU Cooler Tuning); choose the one that matches your cooler.",
+      flash: "M-Flash in the BIOS. Many boards also have a Flash BIOS Button on the rear panel.",
+      tips: ["If the PC won't boot after enabling XMP/EXPO, it usually retries with safe settings after a few attempts. If not, clear CMOS using the manual's steps.", "Turn on one change at a time and test, so you know which one causes a problem."] },
+    { id: "gigabyte", slug: "gigabyte", name: "Gigabyte", lines: "AORUS, Gaming X, Aero and Eagle", bios: "UEFI DualBIOS",
+      enter: "Press Delete while the PC starts. F2 switches between Easy Mode and Advanced Mode.",
+      xmp: "In Easy Mode, the XMP/EXPO setting. In Advanced Mode: Tweaker → Extreme Memory Profile (X.M.P.) or EXPO → Profile 1 (names vary by BIOS version).",
+      rebar: "Advanced Mode → Settings → Above 4G Decoding: Enabled, then Re-Size BAR Support: Auto.",
+      csm: "Boot → CSM Support: Disabled.",
+      fans: "Smart Fan 6 (F6) on recent boards; Smart Fan 5 on older ones.",
+      intel: "Updated BIOS versions add Intel's default power profiles. Look under Tweaker for the Intel Default Settings option after updating.",
+      flash: "Q-Flash (F8 in the BIOS). Many boards also have Q-Flash Plus, a rear button that flashes from a USB stick.",
+      tips: ["Recheck Above 4G Decoding and CSM after a reboot; some users find CSM turns itself back on, which disables Resizable BAR.", "BIOS files are specific to each board model and revision. Download from your exact model's support page."] },
+    { id: "asrock", slug: "asrock", name: "ASRock", lines: "Taichi, Steel Legend, Phantom Gaming and Pro", bios: "UEFI Setup Utility",
+      enter: "Press Delete or F2 while the PC starts. F6 switches between Easy Mode and Advanced Mode on most boards.",
+      xmp: "OC Tweaker → DRAM Configuration → Load XMP Setting (Intel) or Load EXPO Setting (AMD) → Profile 1.",
+      rebar: "Advanced → Chipset Configuration → Above 4G Decoding: Enabled. Re-Size BAR Support (called C.A.M. on some boards) then appears below it.",
+      csm: "Boot → CSM: Disabled.",
+      fans: "H/W Monitor, where FAN-Tastic Tuning sets fan curves (on most boards).",
+      intel: "Updated BIOS versions add Intel's default power profiles for 13th and 14th gen. Check OC Tweaker after updating.",
+      flash: "Tool → Instant Flash. Many boards also have BIOS Flashback, a rear button that flashes from a USB stick.",
+      tips: ["Some older boards gained Resizable BAR only through a later (sometimes beta) BIOS. Match the file to your exact model.", "Windows must be installed in UEFI mode on a GPT drive for Resizable BAR to work with CSM off."] }
+  ];
+
   const REVIEWED = "2026-11-28";
-  root.FL = { REVIEWED, LAPTOPS, LAPTOP_BY_ID, ITEMS, GROUPS, IMPACT, NAMES, GPUS, GPU_BY_ID, CPUS, CPU_BY_ID, HZ, TIERS, GAMES,
+  root.FL = { REVIEWED, LAPTOPS, LAPTOP_BY_ID, BOARDS, ITEMS, GROUPS, IMPACT, NAMES, GPUS, GPU_BY_ID, CPUS, CPU_BY_ID, HZ, TIERS, GAMES,
     mine, capFor, isDlss, upName, upMode, rtAdvice, xmpNote, upscaleNote, targetNote, matchGpu };
 })(typeof window !== "undefined" ? window : globalThis);

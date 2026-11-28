@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ASUS motherboard BIOS settings for gaming: XMP/EXPO, Resizable BAR and fans</title>
+<meta name="description" content="Where ASUS's UEFI BIOS Utility keeps XMP/EXPO, Resizable BAR, CSM, fan curves, Intel default power settings and BIOS updates on ROG, TUF Gaming, Prime and ProArt boards.">
+<link rel="canonical" href="https://nchain85-boop.github.io/framerate-lab/motherboards/asus/">
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#0a0d12">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Framerate Lab">
+<meta property="og:title" content="ASUS motherboard BIOS settings for gaming: XMP/EXPO, Resizable BAR and fans">
+<meta property="og:description" content="Where ASUS's UEFI BIOS Utility keeps XMP/EXPO, Resizable BAR, CSM, fan curves, Intel default power settings and BIOS updates on ROG, TUF Gaming, Prime and ProArt boards.">
+<meta property="og:url" content="https://nchain85-boop.github.io/framerate-lab/motherboards/asus/">
+<meta property="og:image" content="https://nchain85-boop.github.io/framerate-lab/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,500..800&family=IBM+Plex+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap">
+<link rel="stylesheet" href="../../styles.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"ASUS motherboard BIOS settings for gaming: XMP/EXPO, Resizable BAR and fans","description":"Where ASUS's UEFI BIOS Utility keeps XMP/EXPO, Resizable BAR, CSM, fan curves, Intel default power settings and BIOS updates on ROG, TUF Gaming, Prime and ProArt boards.","dateModified":"2026-11-28","author":{"@type":"Organization","name":"Framerate Lab","url":"https://nchain85-boop.github.io/framerate-lab/"},"publisher":{"@type":"Organization","name":"Framerate Lab","url":"https://nchain85-boop.github.io/framerate-lab/"},"mainEntityOfPage":"https://nchain85-boop.github.io/framerate-lab/motherboards/asus/","image":"https://nchain85-boop.github.io/framerate-lab/og.png"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How do I enable XMP or EXPO on an ASUS motherboard?","acceptedAnswer":{"@type":"Answer","text":"Press Delete (or F2) while the PC starts. F7 switches between EZ Mode and Advanced Mode. Then: Ai Tweaker → Ai Overclock Tuner → XMP I or XMP II (Intel), EXPO I or EXPO II (AMD; DOCP on older boards). In EZ Mode, use the XMP/EXPO drop-down. Save with F10 and restart. The first boot can take a minute while the memory trains."}},{"@type":"Question","name":"How do I turn on Resizable BAR on an ASUS board?","acceptedAnswer":{"@type":"Answer","text":"Turn off CSM first (Boot → CSM (Compatibility Support Module) → Launch CSM: Disabled), then advanced → PCI Subsystem Settings → Above 4G Decoding: Enabled, then Re-Size BAR Support: Enabled or Auto. Windows must be installed in UEFI mode on a GPT drive."}},{"@type":"Question","name":"How do I update the BIOS on an ASUS motherboard?","acceptedAnswer":{"@type":"Answer","text":"Download the file for your exact board model and revision from ASUS's support site, copy it to a USB stick, then use Tool → ASUS EZ Flash 3 Utility. Don't turn the PC off while it flashes. Your settings reset afterwards."}}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Framerate Lab","item":"https://nchain85-boop.github.io/framerate-lab/"},{"@type":"ListItem","position":2,"name":"Motherboard guides","item":"https://nchain85-boop.github.io/framerate-lab/#boards"},{"@type":"ListItem","position":3,"name":"ASUS","item":"https://nchain85-boop.github.io/framerate-lab/motherboards/asus/"}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="../../" aria-label="Framerate Lab home"><svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><rect x="1" y="1" width="24" height="24" rx="6" fill="none" stroke="currentColor" stroke-width="2"/><polyline points="5,17 9,12 13,15 17,8 21,10" fill="none" stroke="var(--ip-accent)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="brand-name">Framerate Lab</span></a>
+    <nav class="main" aria-label="Main">
+      <a href="../../#hardware">Hardware</a>
+      <a href="../../#checklist">Checklist</a>
+      <a href="../../#games">Games</a>
+      <a href="../../#test">Test</a>
+      <a href="../../#brands">Brands</a>
+      <a href="../../#standards">Our standards</a>
+    </nav>
+    <a class="hdr-cta" href="../../#hardware">Tune my machine</a>
+  </div>
+</header>
+<main id="main">
+  <section class="hero game-hero" aria-labelledby="b-title">
+    <div class="wrap">
+      <nav class="crumbs" aria-label="Breadcrumb"><a href="../../">Framerate Lab</a><span aria-hidden="true">/</span><a href="../../#boards">Motherboard guides</a><span aria-hidden="true">/</span><span>ASUS</span></nav>
+      <span class="eyebrow">Motherboard guide · ROG, TUF Gaming, Prime and ProArt</span>
+      <h1 id="b-title">ASUS BIOS settings <em>for gaming</em></h1>
+      <p class="lede">Where ASUS's UEFI BIOS Utility keeps the settings that matter for games: memory speed, Resizable BAR, fans and updates. Menu names vary between boards and BIOS versions, so use these as a map.</p>
+      <div class="meta-row"><span>Reviewed <b>28 November 2026</b></span><span>BIOS: <b>UEFI BIOS Utility</b></span></div>
+    </div>
+  </section>
+
+  <div class="section wrap">
+    <div class="article">
+      <div class="article-main">
+        <section aria-labelledby="ref">
+          <h2 id="ref">Where everything is</h2>
+          <div class="table-wrap game-table">
+            <table>
+              <thead><tr><th>Setting</th><th>Where to find it</th><th>Why it matters</th></tr></thead>
+              <tbody>
+            <tr><td>Enter the BIOS</td><td class="set">Press Delete (or F2) while the PC starts. F7 switches between EZ Mode and Advanced Mode.</td><td>Changes only apply after you save (usually F10) and restart.</td></tr>
+            <tr><td>XMP / EXPO</td><td class="set">Ai Tweaker → Ai Overclock Tuner → XMP I or XMP II (Intel), EXPO I or EXPO II (AMD; DOCP on older boards). In EZ Mode, use the XMP/EXPO drop-down.</td><td>Runs your RAM at its rated speed instead of the slow default. Start with Profile 1.</td></tr>
+            <tr><td>Resizable BAR</td><td class="set">Advanced → PCI Subsystem Settings → Above 4G Decoding: Enabled, then Re-Size BAR Support: Enabled or Auto.</td><td>Lets the CPU access all of the graphics card's memory. Essential for Intel Arc; helps many games on RTX 30+ and RX 6000+.</td></tr>
+            <tr><td>CSM (must be off)</td><td class="set">Boot → CSM (Compatibility Support Module) → Launch CSM: Disabled.</td><td>Resizable BAR needs UEFI boot with CSM disabled.</td></tr>
+            <tr><td>Fan curves</td><td class="set">Q-Fan Control (F6 in EZ Mode), or Monitor → Q-Fan Configuration.</td><td>Keep fans quiet at low temperatures and ramp from about 60 °C.</td></tr>
+            <tr><td>Intel 13th/14th gen power</td><td class="set">Updated BIOS versions apply Intel Default Settings automatically. The Performance Preferences option lets you check or restore it; avoid the Advanced OC Profile unless you know why you want it.</td><td>Intel's default settings plus the latest microcode prevent the instability these CPUs can suffer.</td></tr>
+            <tr><td>BIOS update</td><td class="set">Tool → ASUS EZ Flash 3 Utility. Many boards also have USB BIOS FlashBack, a rear button that flashes from a USB stick.</td><td>Use your exact model's file. Settings reset afterwards.</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+        <section aria-labelledby="safe">
+          <h2 id="safe">Before you start</h2>
+          <div class="panel" style="box-shadow:none">
+            <ol style="margin:0;padding-left:1.2em;display:grid;gap:8px">
+              <li>Take a photo of any screen you change, so you can put it back.</li>
+              <li>Change one thing at a time, save, and check Windows starts and games run normally.</li>
+              <li>If the PC won't start after a change, wait: most boards retry with safe settings after a few attempts. If not, clear CMOS using your manual's steps.</li>
+              <li>Run a stress test (OCCT or 3DMark) after enabling XMP/EXPO.</li>
+            </ol>
+          </div>
+        </section>
+        <section aria-labelledby="tips">
+          <h2 id="tips">ASUS-specific tips</h2>
+          <ul class="tips"><li>Intel Default Settings can be a few percent slower than ASUS's old out-of-the-box limits (up to about 11% on a Core i9-14900K in one test), but it's the stable configuration.</li><li>A BIOS update resets your settings. Re-enable XMP/EXPO and check your fan curves afterwards.</li></ul>
+        </section>
+        <section aria-labelledby="faq">
+          <h2 id="faq">Common questions</h2>
+          <div class="faq">
+            <details><summary>How do I enable XMP or EXPO on an ASUS motherboard?</summary><p>Press Delete (or F2) while the PC starts. F7 switches between EZ Mode and Advanced Mode. Then: Ai Tweaker → Ai Overclock Tuner → XMP I or XMP II (Intel), EXPO I or EXPO II (AMD; DOCP on older boards). In EZ Mode, use the XMP/EXPO drop-down. Save with F10 and restart. The first boot can take a minute while the memory trains.</p></details>
+            <details><summary>How do I turn on Resizable BAR on an ASUS board?</summary><p>Turn off CSM first (Boot → CSM (Compatibility Support Module) → Launch CSM: Disabled), then advanced → PCI Subsystem Settings → Above 4G Decoding: Enabled, then Re-Size BAR Support: Enabled or Auto. Windows must be installed in UEFI mode on a GPT drive.</p></details>
+            <details><summary>How do I update the BIOS on an ASUS motherboard?</summary><p>Download the file for your exact board model and revision from ASUS's support site, copy it to a USB stick, then use Tool → ASUS EZ Flash 3 Utility. Don't turn the PC off while it flashes. Your settings reset afterwards.</p></details>
+          </div>
+        </section>
+      </div>
+      <aside class="aside-card" style="display:grid;gap:16px">
+        <div class="panel">
+          <span class="eyebrow">Full tune-up</span>
+          <h3>Your desktop, step by step</h3>
+          <p class="fine">Get a checklist for your exact graphics card, processor and RAM, including which of these BIOS settings you still need.</p>
+          <a class="btn primary" href="../../#hardware">Start my checklist <span aria-hidden="true">→</span></a>
+        </div>
+        <div class="panel">
+          <span class="label">Other motherboard brands</span>
+          <div class="other-games"><a href="../../motherboards/msi/"><span>MSI</span><span aria-hidden="true">→</span></a><a href="../../motherboards/gigabyte/"><span>Gigabyte</span><span aria-hidden="true">→</span></a><a href="../../motherboards/asrock/"><span>ASRock</span><span aria-hidden="true">→</span></a></div>
+        </div>
+        <p class="fine">Menu different on your board? <a href="https://github.com/nchain85-boop/framerate-lab/issues/new?template=correction.yml&title=Correction%3A%20ASUS%20motherboard%20guide">Report it on GitHub</a>.</p>
+      </aside>
+    </div>
+  </div>
+  <div class="band" id="standards">
+    <div class="section wrap">
+      <div class="sec-head plain">
+        <span class="eyebrow">Our standards</span>
+        <h2>How this guide stays trustworthy</h2>
+        <p>Bad tuning advice can cost you stability or hardware. These are the rules every recommendation here follows.</p>
+      </div>
+      <div class="standards">
+        <div class="standard"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l9 16H3z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M12 10v4M12 16.5v.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><h3>Every change labelled by risk</h3><p>Safe, Moderate or Advanced, with what to do if something goes wrong. Advanced tweaks stay hidden until you ask for them.</p></div>
+        <div class="standard"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M3.5 10h17M8 3v4M16 3v4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><h3>Reviewed and dated</h3><p>Each guide shows when it was last reviewed, currently 28 November 2026. Settings paths are written for Windows 11 and current driver apps.</p></div>
+        <div class="standard"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M6 18L18 6" stroke="currentColor" stroke-width="1.8"/></svg><h3>Independent</h3><p>No ads, sponsors or affiliate links, and no tracking. Not affiliated with NVIDIA, AMD, Intel, Microsoft or any game publisher.</p></div>
+        <div class="standard"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5M14 4l-4 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><h3>Open and correctable</h3><p>All advice is public on GitHub. If a menu has moved or something is wrong, <a href="https://github.com/nchain85-boop/framerate-lab/issues/new?template=correction.yml&title=Correction%3A%20">report it</a> and it gets fixed.</p></div>
+      </div>
+    </div>
+  </div>
+</main>
+<footer class="site">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <a class="brand" href="../../"><svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><rect x="1" y="1" width="24" height="24" rx="6" fill="none" stroke="currentColor" stroke-width="2"/><polyline points="5,17 9,12 13,15 17,8 21,10" fill="none" stroke="var(--ip-accent)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Framerate Lab</span></a>
+        <p>Free, independent tuning guides for gaming laptops and desktops, personalised to your hardware.</p>
+      </div>
+      <div><h4>Game guides</h4><ul><li><a href="../../games/cs2-best-settings/">Counter-Strike 2</a></li><li><a href="../../games/valorant-best-settings/">Valorant</a></li><li><a href="../../games/fortnite-best-settings/">Fortnite</a></li><li><a href="../../games/cyberpunk-2077-best-settings/">Cyberpunk 2077</a></li><li><a href="../../games/apex-legends-best-settings/">Apex Legends</a></li><li><a href="../../games/marvel-rivals-best-settings/">Marvel Rivals</a></li><li><a href="../../games/warzone-best-settings/">Call of Duty: Warzone</a></li><li><a href="../../games/elden-ring-best-settings/">Elden Ring</a></li><li><a href="../../games/minecraft-best-settings/">Minecraft</a></li></ul></div>
+      <div><h4>Brand guides</h4><ul><li><a href="../../laptops/asus-rog-tuf/">ASUS ROG &amp; TUF</a></li><li><a href="../../laptops/lenovo-legion-loq/">Lenovo Legion &amp; LOQ</a></li><li><a href="../../laptops/hp-omen-victus/">HP OMEN &amp; Victus</a></li><li><a href="../../laptops/dell-alienware/">Dell Alienware</a></li><li><a href="../../laptops/msi/">MSI</a></li><li><a href="../../laptops/acer-predator-nitro/">Acer Predator &amp; Nitro</a></li><li><a href="../../laptops/razer-blade/">Razer Blade</a></li><li><a href="../../motherboards/asus/">ASUS motherboards</a></li><li><a href="../../motherboards/msi/">MSI motherboards</a></li><li><a href="../../motherboards/gigabyte/">Gigabyte motherboards</a></li><li><a href="../../motherboards/asrock/">ASRock motherboards</a></li></ul></div>
+      <div><h4>Tune</h4><ul>
+        <li><a href="../../#hardware">Your hardware</a></li><li><a href="../../#checklist">Checklist</a></li>
+        <li><a href="../../#test">Throttling check</a></li><li><a href="../../#test">Benchmark comparison</a></li><li><a href="../../#frame-budget">Frame budget</a></li><li><a href="../../#temps">Temperatures</a></li><li><a href="../../#tools">Tools</a></li>
+      </ul></div>
+      <div><h4>Project</h4><ul>
+        <li><a href="../../#standards">Our standards</a></li>
+        <li><a href="https://github.com/nchain85-boop/framerate-lab/issues/new?template=correction.yml&title=Correction%3A%20">Report an error</a></li>
+        <li><a href="https://github.com/nchain85-boop/framerate-lab/issues/new?template=guide-request.yml">Request a guide</a></li>
+        <li><a href="https://github.com/nchain85-boop/framerate-lab">Source on GitHub</a></li>
+        <li><a href="https://github.com/nchain85-boop/framerate-lab/commits/main">Change history</a></li>
+      </ul></div>
+    </div>
+    <div class="foot-base">
+      <span>Last reviewed 28 November 2026. Nothing you enter leaves your browser.</span>
+      <span>Not affiliated with NVIDIA, AMD, Intel, Microsoft or any game publisher. Trademarks belong to their owners.</span>
+    </div>
+  </div>
+</footer>
+</body>
+</html>
