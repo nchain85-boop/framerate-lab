@@ -118,6 +118,7 @@ function footer(base) {
         <li><a href="${h("standards")}">Our standards</a></li>
         <li><a href="${issueUrl("Correction: ")}">Report an error</a></li>
         <li><a href="${REPO}">Source on GitHub</a></li>
+        <li><a href="${REPO}/commits/main">Change history</a></li>
       </ul></div>
     </div>
     <div class="foot-base">
@@ -272,7 +273,7 @@ for (const l of LAPTOPS) {
   const prio = [
     ["Max FPS", "Plugged in", l.perf.fps, l.gpu.dgpu, "Frame cap just below refresh; game on a hard surface"],
     ["Cool & quiet", "Plugged in", l.perf.quiet, l.gpu.hybrid, "Frame cap well below refresh (e.g. 90 on 144 Hz)"],
-    ["Battery", "Unplugged", l.perf.battery, l.gpu.hybrid, "60 Hz display, 30–60 FPS cap, upscaling on Performance"]
+    ["Battery", "Unplugged", l.perf.battery, l.gpu.eco || l.gpu.hybrid, "60 Hz display, 30–60 FPS cap, upscaling on Performance"]
   ];
   const html = `${head({ title, desc, path, base, jsonld: ld })}
 ${header(base)}

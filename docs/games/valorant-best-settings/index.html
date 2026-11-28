@@ -22,7 +22,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,500..800&family=IBM+Plex+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap">
 <link rel="stylesheet" href="../../styles.css">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Valorant best settings for FPS and low input lag","description":"The Valorant settings that matter for FPS, frame pacing and visibility, with what each one does. Reviewed 28 November 2026. Personalise them for your GPU, VRAM and monitor.","dateModified":"2026-11-28","author":{"@type":"Organization","name":"Framerate Lab","url":"https://nchain85-boop.github.io/framerate-lab/"},"publisher":{"@type":"Organization","name":"Framerate Lab","url":"https://nchain85-boop.github.io/framerate-lab/"},"mainEntityOfPage":"https://nchain85-boop.github.io/framerate-lab/games/valorant-best-settings/","image":"https://nchain85-boop.github.io/framerate-lab/og.png"}</script>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Why doesn't lowering settings raise my FPS in Valorant?","acceptedAnswer":{"@type":"Answer","text":"Because the CPU and RAM are the limit, not the graphics card. Turning on Multithreaded Rendering, enabling XMP/EXPO for your RAM and closing background apps help more than any graphics setting."}},{"@type":"Question","name":"Should I cap FPS in Valorant?","acceptedAnswer":{"@type":"Answer","text":"With a G-SYNC or FreeSync monitor, capping a few FPS below refresh gives the smoothest result. Without adaptive sync, many competitive players leave it uncapped for the lowest latency."}},{"@type":"Question","name":"Is NVIDIA Reflex worth turning on?","acceptedAnswer":{"@type":"Answer","text":"Yes, set it to On + Boost. It reduces system latency without lowering FPS in any meaningful way."}}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Why doesn't lowering settings raise my FPS in Valorant?","acceptedAnswer":{"@type":"Answer","text":"Because the CPU and RAM are the limit, not the graphics card. Turning on Multithreaded Rendering (on CPUs with 8+ threads), enabling XMP/EXPO for your RAM and closing background apps help more than any graphics setting."}},{"@type":"Question","name":"Should I cap FPS in Valorant?","acceptedAnswer":{"@type":"Answer","text":"With a G-SYNC or FreeSync monitor, capping a few FPS below refresh gives the smoothest result. Without adaptive sync, many competitive players leave it uncapped for the lowest latency."}},{"@type":"Question","name":"Is NVIDIA Reflex worth turning on?","acceptedAnswer":{"@type":"Answer","text":"Yes, set it to On + Boost. It reduces system latency without lowering FPS in any meaningful way."}}]}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Framerate Lab","item":"https://nchain85-boop.github.io/framerate-lab/"},{"@type":"ListItem","position":2,"name":"Game guides","item":"https://nchain85-boop.github.io/framerate-lab/#games"},{"@type":"ListItem","position":3,"name":"Valorant","item":"https://nchain85-boop.github.io/framerate-lab/games/valorant-best-settings/"}]}</script>
 </head>
 <body>
@@ -62,10 +62,11 @@
             <table>
               <thead><tr><th>Setting</th><th>Set to</th><th>Why</th></tr></thead>
               <tbody>
-            <tr><td>Multithreaded Rendering</td><td class="set">On</td><td>Spreads work across CPU cores; big gain on most systems.</td></tr>
+            <tr><td>Multithreaded Rendering</td><td class="set">On (CPUs with 8+ threads)</td><td>Riot recommends it for CPUs with 8 or more threads. It usually raises FPS; if your 1% lows get worse, try it off.</td></tr>
             <tr><td>Material / Texture / Detail Quality</td><td class="set">Low</td><td>Little visual loss and the clearest image for spotting.</td></tr>
             <tr><td>Anti-Aliasing</td><td class="set">MSAA 2x or 4x</td><td>Low cost and keeps edges clean.</td></tr>
-            <tr><td>Improve Clarity</td><td class="set">Off</td><td>Sharpening that costs FPS for little benefit.</td></tr>
+            <tr><td>Improve Clarity</td><td class="set">Off</td><td>Can cost up to a third of your FPS. Turn it on only with plenty of headroom.</td></tr>
+            <tr><td>Experimental Sharpening</td><td class="set">Off</td><td>Large performance cost for a small visual change.</td></tr>
             <tr><td>Bloom / Distortion / Cast Shadows</td><td class="set">Off</td><td>Removes visual noise around abilities.</td></tr>
             <tr><td>NVIDIA Reflex Low Latency <span class="chip">NVIDIA only</span></td><td class="set">On + Boost</td><td>Lowers input lag.</td></tr>
             <tr><td>Limit FPS Always</td><td class="set">Cap slightly below refresh, or off</td><td>Cap with VRR for smoothness; uncapped if you want the lowest possible latency.</td></tr>
@@ -87,7 +88,7 @@
         <section aria-labelledby="faq">
           <h2 id="faq">Common questions</h2>
           <div class="faq">
-            <details><summary>Why doesn't lowering settings raise my FPS in Valorant?</summary><p>Because the CPU and RAM are the limit, not the graphics card. Turning on Multithreaded Rendering, enabling XMP/EXPO for your RAM and closing background apps help more than any graphics setting.</p></details>
+            <details><summary>Why doesn't lowering settings raise my FPS in Valorant?</summary><p>Because the CPU and RAM are the limit, not the graphics card. Turning on Multithreaded Rendering (on CPUs with 8+ threads), enabling XMP/EXPO for your RAM and closing background apps help more than any graphics setting.</p></details>
             <details><summary>Should I cap FPS in Valorant?</summary><p>With a G-SYNC or FreeSync monitor, capping a few FPS below refresh gives the smoothest result. Without adaptive sync, many competitive players leave it uncapped for the lowest latency.</p></details>
             <details><summary>Is NVIDIA Reflex worth turning on?</summary><p>Yes, set it to On + Boost. It reduces system latency without lowering FPS in any meaningful way.</p></details>
           </div>
@@ -141,6 +142,7 @@
         <li><a href="../../#standards">Our standards</a></li>
         <li><a href="https://github.com/nchain85-boop/framerate-lab/issues/new?title=Correction%3A%20">Report an error</a></li>
         <li><a href="https://github.com/nchain85-boop/framerate-lab">Source on GitHub</a></li>
+        <li><a href="https://github.com/nchain85-boop/framerate-lab/commits/main">Change history</a></li>
       </ul></div>
     </div>
     <div class="foot-base">

@@ -22,7 +22,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,500..800&family=IBM+Plex+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap">
 <link rel="stylesheet" href="../../styles.css">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Call of Duty: Warzone best settings for FPS and low input lag","description":"The Call of Duty: Warzone settings that matter for FPS, frame pacing and visibility, with what each one does. Reviewed 28 November 2026. Personalise them for your GPU, VRAM and monitor.","dateModified":"2026-11-28","author":{"@type":"Organization","name":"Framerate Lab","url":"https://nchain85-boop.github.io/framerate-lab/"},"publisher":{"@type":"Organization","name":"Framerate Lab","url":"https://nchain85-boop.github.io/framerate-lab/"},"mainEntityOfPage":"https://nchain85-boop.github.io/framerate-lab/games/warzone-best-settings/","image":"https://nchain85-boop.github.io/framerate-lab/og.png"}</script>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Why does Warzone stutter after an update?","acceptedAnswer":{"@type":"Answer","text":"The game installs shaders in the background after updates and driver changes. Let the shader installation finish from the main menu before you judge performance."}},{"@type":"Question","name":"What should VRAM Scale Target be?","acceptedAnswer":{"@type":"Answer","text":"Around 80–90%. Higher values let the game use almost all your video memory, which can cause stutter or crashes when other apps also need some."}},{"@type":"Question","name":"Should I turn off On-Demand Texture Streaming?","acceptedAnswer":{"@type":"Answer","text":"Yes for most players. It downloads higher-quality textures while you play, which uses bandwidth and storage and can cause hitches."}}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Why does Warzone stutter after an update?","acceptedAnswer":{"@type":"Answer","text":"The game installs shaders in the background after updates and driver changes. Let the shader installation finish from the main menu before you judge performance."}},{"@type":"Question","name":"What should VRAM Scale Target be?","acceptedAnswer":{"@type":"Answer","text":"Around 70–80. Higher values let the game use almost all your video memory, which can cause stutter or crashes when other apps also need some. If stutter builds up over several matches, lower it."}},{"@type":"Question","name":"What should On-Demand Texture Streaming be set to?","acceptedAnswer":{"@type":"Answer","text":"Minimal for most players. It downloads higher-quality textures while you play, which uses bandwidth and storage and can cause hitches."}}]}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Framerate Lab","item":"https://nchain85-boop.github.io/framerate-lab/"},{"@type":"ListItem","position":2,"name":"Game guides","item":"https://nchain85-boop.github.io/framerate-lab/#games"},{"@type":"ListItem","position":3,"name":"Call of Duty: Warzone","item":"https://nchain85-boop.github.io/framerate-lab/games/warzone-best-settings/"}]}</script>
 </head>
 <body>
@@ -65,9 +65,9 @@
             <tr><td>Display Mode</td><td class="set">Fullscreen Exclusive</td><td>Lowest latency and best frame pacing.</td></tr>
             <tr><td>NVIDIA Reflex Low Latency <span class="chip">NVIDIA only</span></td><td class="set">On + Boost</td><td>Lowers input lag.</td></tr>
             <tr><td>Upscaling / Sharpening</td><td class="set">DLSS / FSR / XeSS Quality</td><td>The biggest single FPS gain with little visible loss.</td></tr>
-            <tr><td>VRAM Scale Target</td><td class="set">80–90</td><td>Leaves headroom so the game doesn't run out of video memory.</td></tr>
+            <tr><td>VRAM Scale Target</td><td class="set">70–80</td><td>Leaves headroom; lower it if stutter builds up over several matches.</td></tr>
             <tr><td>Texture Resolution</td><td class="set">Normal on 8 GB, High on 12 GB+</td><td>Too high for your VRAM causes stutter.</td></tr>
-            <tr><td>On-Demand Texture Streaming</td><td class="set">Off</td><td>Avoids hitches from downloading textures mid-match.</td></tr>
+            <tr><td>On-Demand Texture Streaming</td><td class="set">Minimal</td><td>Fewer hitches from downloading textures mid-match.</td></tr>
             <tr><td>Shadow Quality / Spot Shadows</td><td class="set">Low</td><td>Large FPS gain on every map.</td></tr>
             <tr><td>Screen Space Reflections</td><td class="set">Off</td><td>Costly and adds little in play.</td></tr>
             <tr><td>Ambient Occlusion</td><td class="set">Off</td><td>Costs FPS and darkens areas where players hide.</td></tr>
@@ -92,8 +92,8 @@
           <h2 id="faq">Common questions</h2>
           <div class="faq">
             <details><summary>Why does Warzone stutter after an update?</summary><p>The game installs shaders in the background after updates and driver changes. Let the shader installation finish from the main menu before you judge performance.</p></details>
-            <details><summary>What should VRAM Scale Target be?</summary><p>Around 80–90%. Higher values let the game use almost all your video memory, which can cause stutter or crashes when other apps also need some.</p></details>
-            <details><summary>Should I turn off On-Demand Texture Streaming?</summary><p>Yes for most players. It downloads higher-quality textures while you play, which uses bandwidth and storage and can cause hitches.</p></details>
+            <details><summary>What should VRAM Scale Target be?</summary><p>Around 70–80. Higher values let the game use almost all your video memory, which can cause stutter or crashes when other apps also need some. If stutter builds up over several matches, lower it.</p></details>
+            <details><summary>What should On-Demand Texture Streaming be set to?</summary><p>Minimal for most players. It downloads higher-quality textures while you play, which uses bandwidth and storage and can cause hitches.</p></details>
           </div>
         </section>
       </div>
@@ -145,6 +145,7 @@
         <li><a href="../../#standards">Our standards</a></li>
         <li><a href="https://github.com/nchain85-boop/framerate-lab/issues/new?title=Correction%3A%20">Report an error</a></li>
         <li><a href="https://github.com/nchain85-boop/framerate-lab">Source on GitHub</a></li>
+        <li><a href="https://github.com/nchain85-boop/framerate-lab/commits/main">Change history</a></li>
       </ul></div>
     </div>
     <div class="foot-base">

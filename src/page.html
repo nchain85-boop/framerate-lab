@@ -355,7 +355,7 @@
   function readout() {
     const S = getSpec(), cells = [];
     if (S.gpu) cells.push(["Graphics class", TIERS[S.tier][0], "Aim for " + TIERS[S.tier][1]]);
-    if (S.gpu) cells.push(["Upscaling", upName(S.gpu) + " " + upMode(S), /^rtx50/.test(S.gpu.g) ? "+ Multi Frame Generation" : /^rtx40/.test(S.gpu.g) ? "+ DLSS Frame Generation" : S.gpu.g === "rdna4" ? "FSR 4 supported" : /^rtx(20|30)$/.test(S.gpu.g) ? "No DLSS Frame Generation" : "FSR / XeSS frame gen in supported games"]);
+    if (S.gpu) cells.push(["Upscaling", upName(S.gpu) + " " + upMode(S), /^rtx50/.test(S.gpu.g) ? "+ Multi Frame Generation" : /^rtx40/.test(S.gpu.g) ? "+ DLSS Frame Generation" : S.gpu.g === "rdna4" ? "FSR 4 supported" : (S.gpu.g === "rdna3" && !S.laptop) ? "FSR 4.1 with Adrenalin 26.6.2+" : /^rtx(20|30)$/.test(S.gpu.g) ? "No DLSS Frame Generation" : "FSR / XeSS frame gen in supported games"]);
     if (S.hz) cells.push(["Frame cap", capFor(S.hz) + " FPS", "For your " + S.hz + " Hz screen with VRR"]);
     if (S.ram) cells.push(["Memory", S.ram + " GB" + (S.ramSpeed ? " · " + S.ramSpeed + " MT/s" : ""), S.ram <= 8 ? '<span class="warn-text">Below what new games need</span>' : (S.ramSpeed && S.ramType && S.ramSpeed <= (S.ramType === "ddr5" ? 4800 : 2666) && !S.laptop) ? '<span class="warn-text">Running at default speed</span>' : "Enough for modern games"]);
     if (S.cpu) cells.push(["Processor", S.cpu.n.replace(/ \(laptop\)$/, "").replace(/^(AMD|Intel) /, "").split(" / ")[0] + (S.cpu.n.includes(" / ") ? " class" : ""), S.cpu.raptor ? '<span class="warn-text">Check the stability BIOS update</span>' : S.cpu.dual ? "Keep chipset driver current" : S.cpu.x3d ? "3D V-Cache: excellent for games" : "Covered in your checklist"]);

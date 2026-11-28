@@ -22,7 +22,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,500..800&family=IBM+Plex+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap">
 <link rel="stylesheet" href="../../styles.css">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Razer Blade gaming laptop settings: performance mode, MUX switch and battery","description":"Where Razer Synapse hides the performance modes, graphics (MUX) switch, battery charge limit and fan controls on Blade 14, Blade 16 and Blade 18 laptops, and what to pick for FPS, quiet or battery life.","dateModified":"2026-11-28","author":{"@type":"Organization","name":"Framerate Lab","url":"https://nchain85-boop.github.io/framerate-lab/"},"publisher":{"@type":"Organization","name":"Framerate Lab","url":"https://nchain85-boop.github.io/framerate-lab/"},"mainEntityOfPage":"https://nchain85-boop.github.io/framerate-lab/laptops/razer-blade/","image":"https://nchain85-boop.github.io/framerate-lab/og.png"}</script>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Which performance mode should I use for gaming on a Razer laptop?","acceptedAnswer":{"@type":"Answer","text":"Plugged in, use Performance, or Custom with CPU and GPU boost raised in Razer Synapse (Razer Synapse → System → Performance). For lower noise, Balanced or Silent with a frame cap is usually only a little slower. On battery, use Silent."}},{"@type":"Question","name":"How do I switch to the dedicated GPU only (MUX switch)?","acceptedAnswer":{"@type":"Answer","text":"Open Razer Synapse → System → Performance → GPU Mode and choose Discrete. Needs a restart on models without Advanced Optimus. Switch back to Optimus for better battery life."}},{"@type":"Question","name":"How do I stop my Razer laptop charging to 100%?","acceptedAnswer":{"@type":"Answer","text":"Look in Razer Synapse → System → Battery for Battery Health Optimizer, which lets you set a charge limit such as 80%. It helps the battery last longer if the laptop is plugged in most of the time."}}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Which performance mode should I use for gaming on a Razer laptop?","acceptedAnswer":{"@type":"Answer","text":"Plugged in, use Custom with CPU and GPU set to High in Razer Synapse (Razer Synapse → Performance). For lower noise, Balanced with a frame cap is usually only a little slower. On battery, use Balanced."}},{"@type":"Question","name":"How do I switch to the dedicated GPU only (MUX switch)?","acceptedAnswer":{"@type":"Answer","text":"Open Razer Synapse → Performance → GPU Mode, or NVIDIA Control Panel → Manage Display Mode on Advanced Optimus models and choose NVIDIA GPU only (Discrete). Changing GPU mode in Synapse needs a restart. Switch back to Optimus for better battery life."}},{"@type":"Question","name":"How do I stop my Razer laptop charging to 100%?","acceptedAnswer":{"@type":"Answer","text":"Look in Razer Synapse → System → Battery for Battery Health Optimizer, with a charge limit between 50% and 80%. It helps the battery last longer if the laptop is plugged in most of the time."}}]}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Framerate Lab","item":"https://nchain85-boop.github.io/framerate-lab/"},{"@type":"ListItem","position":2,"name":"Laptop guides","item":"https://nchain85-boop.github.io/framerate-lab/#laptops"},{"@type":"ListItem","position":3,"name":"Razer Blade","item":"https://nchain85-boop.github.io/framerate-lab/laptops/razer-blade/"}]}</script>
 </head>
 <body>
@@ -61,9 +61,9 @@
             <table>
               <thead><tr><th>Setting</th><th>Where to find it</th><th>Options</th></tr></thead>
               <tbody>
-            <tr><td>Performance mode</td><td class="set">Razer Synapse → System → Performance</td><td>Silent, Balanced, Performance and Custom (CPU and GPU boost levels) on most models</td></tr>
-            <tr><td>Graphics mode (MUX)</td><td class="set">Razer Synapse → System → Performance → GPU Mode</td><td>Optimus (hybrid) and Discrete (Advanced Optimus on some models)</td></tr>
-            <tr><td>Battery charge limit</td><td class="set">Razer Synapse → System → Battery</td><td>Battery Health Optimizer, which lets you set a charge limit such as 80%</td></tr>
+            <tr><td>Performance mode</td><td class="set">Razer Synapse → Performance</td><td>Balanced (default) and Custom, where you set CPU and GPU levels. On battery, usually only Balanced is offered</td></tr>
+            <tr><td>Graphics mode (MUX)</td><td class="set">Razer Synapse → Performance → GPU Mode, or NVIDIA Control Panel → Manage Display Mode on Advanced Optimus models</td><td>Optimus (hybrid) and NVIDIA GPU only</td></tr>
+            <tr><td>Battery charge limit</td><td class="set">Razer Synapse → System → Battery</td><td>Battery Health Optimizer, with a charge limit between 50% and 80%</td></tr>
             <tr><td>Fans</td><td class="set">Razer Synapse</td><td>Manual fan speed control in Synapse.</td></tr>
             <tr><td>Shortcut</td><td class="set">Keyboard</td><td>Blade laptops have no dedicated mode key; change modes in Synapse.</td></tr>
               </tbody>
@@ -73,22 +73,22 @@
         <section aria-labelledby="prio">
           <h2 id="prio">What to choose</h2>
           <div class="priority-grid">
-            <div class="priority"><h3>Max FPS</h3><dl><dt>Power</dt><dd>Plugged in</dd><dt>Performance mode</dt><dd>Performance, or Custom with CPU and GPU boost raised</dd><dt>Graphics mode</dt><dd>Discrete</dd><dt>Also</dt><dd style="font-weight:400">Frame cap just below refresh; game on a hard surface</dd></dl></div>
-            <div class="priority"><h3>Cool & quiet</h3><dl><dt>Power</dt><dd>Plugged in</dd><dt>Performance mode</dt><dd>Balanced or Silent</dd><dt>Graphics mode</dt><dd>Optimus</dd><dt>Also</dt><dd style="font-weight:400">Frame cap well below refresh (e.g. 90 on 144 Hz)</dd></dl></div>
-            <div class="priority"><h3>Battery</h3><dl><dt>Power</dt><dd>Unplugged</dd><dt>Performance mode</dt><dd>Silent</dd><dt>Graphics mode</dt><dd>Optimus</dd><dt>Also</dt><dd style="font-weight:400">60 Hz display, 30–60 FPS cap, upscaling on Performance</dd></dl></div>
+            <div class="priority"><h3>Max FPS</h3><dl><dt>Power</dt><dd>Plugged in</dd><dt>Performance mode</dt><dd>Custom with CPU and GPU set to High</dd><dt>Graphics mode</dt><dd>NVIDIA GPU only (Discrete)</dd><dt>Also</dt><dd style="font-weight:400">Frame cap just below refresh; game on a hard surface</dd></dl></div>
+            <div class="priority"><h3>Cool & quiet</h3><dl><dt>Power</dt><dd>Plugged in</dd><dt>Performance mode</dt><dd>Balanced</dd><dt>Graphics mode</dt><dd>Optimus</dd><dt>Also</dt><dd style="font-weight:400">Frame cap well below refresh (e.g. 90 on 144 Hz)</dd></dl></div>
+            <div class="priority"><h3>Battery</h3><dl><dt>Power</dt><dd>Unplugged</dd><dt>Performance mode</dt><dd>Balanced</dd><dt>Graphics mode</dt><dd>Optimus</dd><dt>Also</dt><dd style="font-weight:400">60 Hz display, 30–60 FPS cap, upscaling on Performance</dd></dl></div>
           </div>
         </section>
         <section aria-labelledby="tips">
           <h2 id="tips">Razer-specific tips</h2>
           <ul class="tips"><li>Blades are thin, so they're especially sensitive to the surface they sit on. Lifting the back a little helps.</li><li>Turn on Battery Health Optimizer if your Blade spends most of its time plugged in.</li></ul>
-          <p class="fine" style="margin-top:14px">Menu names vary between models and app versions. Needs a restart on models without Advanced Optimus.</p>
+          <p class="fine" style="margin-top:14px">Menu names vary between models and app versions. Changing GPU mode in Synapse needs a restart.</p>
         </section>
         <section aria-labelledby="faq">
           <h2 id="faq">Common questions</h2>
           <div class="faq">
-            <details><summary>Which performance mode should I use for gaming on a Razer laptop?</summary><p>Plugged in, use Performance, or Custom with CPU and GPU boost raised in Razer Synapse (Razer Synapse → System → Performance). For lower noise, Balanced or Silent with a frame cap is usually only a little slower. On battery, use Silent.</p></details>
-            <details><summary>How do I switch to the dedicated GPU only (MUX switch)?</summary><p>Open Razer Synapse → System → Performance → GPU Mode and choose Discrete. Needs a restart on models without Advanced Optimus. Switch back to Optimus for better battery life.</p></details>
-            <details><summary>How do I stop my Razer laptop charging to 100%?</summary><p>Look in Razer Synapse → System → Battery for Battery Health Optimizer, which lets you set a charge limit such as 80%. It helps the battery last longer if the laptop is plugged in most of the time.</p></details>
+            <details><summary>Which performance mode should I use for gaming on a Razer laptop?</summary><p>Plugged in, use Custom with CPU and GPU set to High in Razer Synapse (Razer Synapse → Performance). For lower noise, Balanced with a frame cap is usually only a little slower. On battery, use Balanced.</p></details>
+            <details><summary>How do I switch to the dedicated GPU only (MUX switch)?</summary><p>Open Razer Synapse → Performance → GPU Mode, or NVIDIA Control Panel → Manage Display Mode on Advanced Optimus models and choose NVIDIA GPU only (Discrete). Changing GPU mode in Synapse needs a restart. Switch back to Optimus for better battery life.</p></details>
+            <details><summary>How do I stop my Razer laptop charging to 100%?</summary><p>Look in Razer Synapse → System → Battery for Battery Health Optimizer, with a charge limit between 50% and 80%. It helps the battery last longer if the laptop is plugged in most of the time.</p></details>
           </div>
         </section>
       </div>
@@ -140,6 +140,7 @@
         <li><a href="../../#standards">Our standards</a></li>
         <li><a href="https://github.com/nchain85-boop/framerate-lab/issues/new?title=Correction%3A%20">Report an error</a></li>
         <li><a href="https://github.com/nchain85-boop/framerate-lab">Source on GitHub</a></li>
+        <li><a href="https://github.com/nchain85-boop/framerate-lab/commits/main">Change history</a></li>
       </ul></div>
     </div>
     <div class="foot-base">
