@@ -11,6 +11,7 @@ Live site: https://nchain85-boop.github.io/framerate-lab/
 | `src/data.js` | All content: checklist items, the GPU/CPU database, game guides and the reviewed date (`REVIEWED`). Most edits happen here. |
 | `src/page.html` | Main page markup and the interactive script. |
 | `src/styles.css` | Shared styles for every page. |
+| `src/static/` | Files copied to the site unchanged: favicon, social preview image, robots.txt, Google Search Console verification file. |
 | `scripts/build.mjs` | Builds `docs/`: the main page, one page per game (with FAQ and article structured data), 404 and sitemap. |
 | `docs/` | The built site GitHub Pages serves. Don't edit it by hand; rebuild instead. |
 

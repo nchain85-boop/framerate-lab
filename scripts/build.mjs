@@ -3,7 +3,7 @@
 //   src/styles.css shared styles
 //   src/data.js    checklist items, hardware database and game guides (shared with the browser)
 // Run: node scripts/build.mjs
-import { readFileSync, writeFileSync, mkdirSync, copyFileSync, rmSync, existsSync } from "node:fs";
+import { readFileSync, writeFileSync, mkdirSync, copyFileSync, rmSync, readdirSync } from "node:fs";
 import vm from "node:vm";
 
 const root = new URL("..", import.meta.url);
@@ -146,6 +146,8 @@ let page = readFileSync(src("page.html"), "utf8")
 writeFileSync(out("index.html"), head({ title: "Framerate Lab: tune your gaming laptop or PC", desc: mainDesc, path: "", base: "", jsonld: mainLd }) + "\n" + page + "\n</body>\n</html>\n");
 copyFileSync(src("styles.css"), out("styles.css"));
 copyFileSync(src("data.js"), out("data.js"));
+// static files (favicon, social image, robots.txt, search engine verification) copied as-is
+for (const f of readdirSync(src("static"))) copyFileSync(src("static/" + f), out(f));
 
 // ---------- game pages ----------
 const S0 = {}; // no hardware: default recommendations
