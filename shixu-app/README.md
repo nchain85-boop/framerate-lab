@@ -9,7 +9,10 @@ npm install
 npm run dev            # http://localhost:5173
 npm run build          # dist/ (multi-file)
 npm run build:single   # dist-single/index.html — one self-contained file
+npm run build:pages    # ../docs/shixu — the GitHub Pages copy (commit it after building)
 ```
+
+Live (once on the Pages branch): https://nchain85-boop.github.io/framerate-lab/shixu/
 
 On a desktop browser the app renders inside an iPhone-sized frame. Below 500 px wide it fills the screen and uses the device safe areas.
 
